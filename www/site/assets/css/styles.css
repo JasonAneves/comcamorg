@@ -1,0 +1,20 @@
+@import "../../paginas/01-topo/01-topo.css";
+@import "../../paginas/02-logo-menu/02-logo-menu.css";
+@import "../../paginas/03-banner/03-banner.css";
+@import "../../paginas/04-numeros-covid/04-numeros-covid.css";
+@import "../../paginas/13-numeros-vacinacao/13-numeros-vacinacao.css";
+@import "../../paginas/14-numeros-vacinacao-progressao/14-numeros-vacinacao-progressao.css";
+@import "../../paginas/05-graficos/05-graficos.css";
+@import "../../paginas/12-ocupacao/12-ocupacao.css";
+@import "../../paginas/06-transparencia-covid/06-transparencia-covid.css";
+@import "../../paginas/07-noticias/07-noticias.css";
+@import "../../paginas/08-videos/08-videos.css";
+@import "../../paginas/09-orientacoes/09-orientacoes.css";
+@import "../../paginas/10-materiais-publicitarios/10-materiais-publicitarios.css";
+@import "../../paginas/11-rodape/11-rodape.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Muli:wght@900&family=Roboto+Condensed:wght@700&family=Roboto:wght@100;300&display=swap');
+
+.no-padding{
+	padding: 0 !important;
+}

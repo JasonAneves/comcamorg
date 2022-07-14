@@ -1,0 +1,26 @@
+version: "3"
+
+services:
+  portal-padrao:
+    image: webdevops/php-apache:alpine-php7
+    container_name: portal-padrao
+    restart: always
+    ports:
+      - "4500:80"
+    volumes:
+      - .:/app/portal-padrao
+    depends_on:
+      - db-portal-padrao
+
+  db-portal-padrao:
+    image: mysql:5.7
+    container_name: database-portal-padrao
+    tty: true
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./privado/resources:/docker-entrypoint-initdb.d
