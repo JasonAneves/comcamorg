@@ -1,20 +1,20 @@
 version: "3"
 
 services:
-  portal-padrao:
+  portal-comcam:
     image: webdevops/php-apache:alpine-php7
-    container_name: portal-padrao
+    container_name: portal-comcam
     restart: always
     ports:
       - "4500:80"
     volumes:
-      - .:/app/portal-padrao
+      - .:/app/portal-comcam
     depends_on:
-      - db-portal-padrao
+      - db-portal-comcam
 
-  db-portal-padrao:
+  db-portal-comcam:
     image: mysql:5.7
-    container_name: database-portal-padrao
+    container_name: database-portal-comcam
     tty: true
     command: --default-authentication-plugin=mysql_native_password
     restart: always

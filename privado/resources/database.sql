@@ -5,21 +5,22 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
--- Criando estrutura do banco de dados para default_php_db
--- Este script serve apenas para fins de desenvolvimento e gerar
--- um banco de dados minimamente utilizavel
--- para o funcionamento do projeto Sistema Padrao PHP
-CREATE DATABASE IF NOT EXISTS `default_db_php` /*!40100 DEFAULT CHARACTER SET utf8 */;
-USE `default_db_php`;
+/*
+    Criando estrutura do banco de dados para portal_comcam.
+    Este script vai gerar um banco de dados
+    para o funcionamento do projeto Portal ComCam.
+*/
 
--- Criando estrutura para tabela default_db_php.cliente
+CREATE DATABASE IF NOT EXISTS `db_portal_comcam` /*!40100 DEFAULT CHARACTER SET utf8 */;
+USE `db_portal_comcam`;
+
+-- Criando estrutura para tabela cliente
 CREATE TABLE IF NOT EXISTS `cliente` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
     `id_municipio` int(10) unsigned NOT NULL,
     `razao_social` varchar(255) NOT NULL DEFAULT '',
     `nome_fantasia` varchar(255) DEFAULT NULL,
     `cnpj` varchar(45) DEFAULT NULL,
-    `total_populacao` varchar(45) DEFAULT NULL,
     `logo` varchar(255) NOT NULL,
     `status_registro` char(1) NOT NULL DEFAULT 'A',
     PRIMARY KEY (`id`),
@@ -27,13 +28,13 @@ CREATE TABLE IF NOT EXISTS `cliente` (
     CONSTRAINT `fk_cliente_municipio1` FOREIGN KEY (`id_municipio`) REFERENCES `municipio` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.cliente
+-- Inserindo dados para a tabela cliente
 /*!40000 ALTER TABLE `cliente` DISABLE KEYS */;
-INSERT INTO `cliente` (`id`, `id_municipio`, `razao_social`, `nome_fantasia`, `cnpj`, `total_populacao`, `logo`, `status_registro`) VALUES
-    (1003, 4115200, 'Padrão', 'Padrão', '14.376.039/0001-12', '400', 'brasao.png', 'A');
+INSERT INTO `cliente` (`id`, `id_municipio`, `razao_social`, `nome_fantasia`, `cnpj`, `logo`, `status_registro`) VALUES
+    (1003, 4115200, 'Padrão', 'Padrão', '14.376.039/0001-12', 'brasao.png', 'A');
 /*!40000 ALTER TABLE `cliente` ENABLE KEYS */;
 
--- Criando estrutura para tabela default_db_php.cliente_configuracao
+-- Criando estrutura para tabela cliente_configuracao
 CREATE TABLE IF NOT EXISTS `cliente_configuracao` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
     `id_cliente` int(10) unsigned NOT NULL,
@@ -56,13 +57,13 @@ CREATE TABLE IF NOT EXISTS `cliente_configuracao` (
     CONSTRAINT `fk_cliente_configuracao_municipio1` FOREIGN KEY (`id_municipio`) REFERENCES `municipio` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.cliente_configuracao
+-- Inserindo dados para a tabela cliente_configuracao
 /*!40000 ALTER TABLE `cliente_configuracao` DISABLE KEYS */;
 INSERT INTO `cliente_configuracao` (`id`, `id_cliente`, `id_municipio`, `endereco`, `complemento`, `bairro`, `cep`, `email`, `telefone`, `telefone2`, `facebook`, `instagram`, `checks`, `status_registro`) VALUES
     (1003, 1003, 4115200, 'Av. Cerro Azul, 864', 'Sobreloja', 'Zona 02', '87010-000', 'contato@ingadigital.com.br', '(44) 3222-2925', '(44) 3305-1660', '', '', '', 'A');
 /*!40000 ALTER TABLE `cliente_configuracao` ENABLE KEYS */;
 
--- Criando estrutura para tabela default_db_php.usuario
+-- Criando estrutura para tabela usuario
 CREATE TABLE IF NOT EXISTS `usuario` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
     `id_cliente` int(11) unsigned NOT NULL,
@@ -80,13 +81,13 @@ CREATE TABLE IF NOT EXISTS `usuario` (
     CONSTRAINT `FK_usuario_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.usuario
+-- Inserindo dados para a tabela usuario
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
 INSERT INTO `usuario` (`id`, `id_cliente`, `usuario`, `email`, `senha`, `master`, `permissao_log`, `foto`, `data_validade`, `recupera_senha`, `status_registro`) VALUES
     (1, 1003,'Deverson','deverson@deverson','$2a$12$rWle3B9E0JxbV6O9AJzX3edemESOh.TsvolySWauC1BMrN/R5ONnO','S','S',NULL,'2040-12-31','','A');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 
--- Criando estrutura para tabela default_db_php.controle_log_acesso
+-- Criando estrutura para tabela controle_log_acesso
 CREATE TABLE IF NOT EXISTS `controle_log_acesso` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
     `id_cliente` int(10) unsigned NOT NULL,
@@ -105,7 +106,7 @@ CREATE TABLE IF NOT EXISTS `controle_log_acesso` (
     CONSTRAINT `fk_log_acesso_usuario1` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Criando estrutura para tabela default_db_php.controle_menu
+-- Criando estrutura para tabela controle_menu
 CREATE TABLE IF NOT EXISTS `controle_menu` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
     `id_menu` int(10) unsigned DEFAULT NULL,
@@ -121,17 +122,20 @@ CREATE TABLE IF NOT EXISTS `controle_menu` (
     CONSTRAINT `FK_controle_menu_controle_menu` FOREIGN KEY (`id_menu`) REFERENCES `controle_menu` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.controle_menu
+-- Inserindo dados para a tabela controle_menu
 /*!40000 ALTER TABLE `controle_menu` DISABLE KEYS */;
 INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `link`, `ordem`, `mapa_site`, `status_registro`) VALUES
     (1, NULL,'Configurações','','fa fa-cogs',NULL,2,'0','A'),
-    (2, 1,'Cliente','configuracao/cliente','fa fa-user',NULL,1,'0','A'),
-    (3, 1,'Usuários do Sistema','configuracao/usuario','fa fa-users',NULL,2,'0','A'),
-    (4, NULL,'Imprensa','imprensa','fa fa-book',NULL,1,'0','A'),
-    (5, 4,'Artigo','imprensa/artigo','fa fa-book',NULL,1,'0','A');
+    (2, NULL,'Imprensa','imprensa','fa fa-bullhorn',NULL,1,'0','A'),
+    (3, 1,'Cliente','configuracao/cliente','fa fa-user',NULL,1,'0','A'),
+    (4, 1,'Usuários','configuracao/usuario','fa fa-users',NULL,2,'0','A'),
+    (5, 2, 'Download', 'imprensa/download', 'fa fa-download', NULL, 1, '0', 'A'),
+    (6, 5, 'Categoria', 'imprensa/download/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
+    (7, 5, 'Sub-categoria', 'imprensa/download/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
+    (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A');
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
--- Criando estrutura para tabela default_db_php.controle_menu_usuario
+-- Criando estrutura para tabela controle_menu_usuario
 CREATE TABLE IF NOT EXISTS `controle_menu_usuario` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
     `id_menu` int(10) unsigned NOT NULL,
@@ -145,17 +149,20 @@ CREATE TABLE IF NOT EXISTS `controle_menu_usuario` (
     CONSTRAINT `fk_menu_usuario_usuario1` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.controle_menu_usuario
+-- Inserindo dados para a tabela controle_menu_usuario
 /*!40000 ALTER TABLE `controle_menu_usuario` DISABLE KEYS */;
 INSERT INTO `controle_menu_usuario` (`id`, `id_menu`, `id_usuario`, `cadastrar`, `excluir`) VALUES
     (1, 1, 1, 'S', 'S'),
     (2, 2, 1, 'S', 'S'),
     (3, 3, 1, 'S', 'S'),
     (4, 4, 1, 'S', 'S'),
-    (5, 5, 1, 'S', 'S');
+    (5, 5, 1, 'S', 'S'),
+    (6, 6, 1, 'S', 'S'),
+    (7, 7, 1, 'S', 'S'),
+    (8, 8, 1, 'S', 'S');
 /*!40000 ALTER TABLE `controle_menu_usuario` ENABLE KEYS */;
 
--- default_db_php.artigo definition
+-- Criando estrutura para tabela artigo
 CREATE TABLE `artigo` (
     `id` int unsigned NOT NULL AUTO_INCREMENT,
     `id_cliente` int unsigned NOT NULL,
@@ -167,13 +174,7 @@ CREATE TABLE `artigo` (
     CONSTRAINT `fk_artigo_cliente1` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
--- Inserindo dados para a tabela default_db_php.artigo
-/*!40000 ALTER TABLE `controle_menu_usuario` DISABLE KEYS */;
-INSERT INTO default_db_php.artigo (id_cliente,titulo,artigo,status_registro) VALUES
-    (1003,'Lorem ipsum dolor sit amet','<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tortor dui, egestas sed lobortis id, auctor eget justo.</p>','A');
-/*!40000 ALTER TABLE `artigo` ENABLE KEYS */;
-
--- default_db_php.artigo_anexo definition
+-- Criando estrutura para tabela artigo_anexo
 CREATE TABLE `artigo_anexo` (
     `id` int NOT NULL AUTO_INCREMENT,
     `id_artigo` int unsigned NOT NULL,
@@ -185,7 +186,7 @@ CREATE TABLE `artigo_anexo` (
     CONSTRAINT `fk_artigo_anexo_artigo1` FOREIGN KEY (`id_artigo`) REFERENCES `artigo` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
--- default_db_php.artigo_foto definition
+-- Criando estrutura para tabela artigo_foto
 CREATE TABLE `artigo_foto` (
     `id` int NOT NULL AUTO_INCREMENT,
     `id_artigo` int unsigned NOT NULL,
@@ -198,7 +199,7 @@ CREATE TABLE `artigo_foto` (
     CONSTRAINT `fk_artigo_foto_artigo1` FOREIGN KEY (`id_artigo`) REFERENCES `artigo` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
--- default_db_php.artigo_link definition
+-- Criando estrutura para tabela artigo_link
 CREATE TABLE `artigo_link` (
 `id` int NOT NULL AUTO_INCREMENT,
 `id_artigo` int unsigned NOT NULL,
@@ -210,7 +211,7 @@ KEY `fk_artigo_link_artigo1_idx` (`id_artigo`),
 CONSTRAINT `fk_artigo_link_artigo1` FOREIGN KEY (`id_artigo`) REFERENCES `artigo` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
--- default_db_php.artigo_video definition
+-- Criando estrutura para tabela artigo_video
 CREATE TABLE `artigo_video` (
     `id` int NOT NULL AUTO_INCREMENT,
     `id_artigo` int unsigned NOT NULL,
@@ -220,9 +221,9 @@ CREATE TABLE `artigo_video` (
     PRIMARY KEY (`id`),
     KEY `fk_artigo_video_artigo1_idx` (`id_artigo`),
     CONSTRAINT `fk_artigo_video_artigo1` FOREIGN KEY (`id_artigo`) REFERENCES `artigo` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
--- Criando estrutura para tabela default_db_php.estado
+-- Criando estrutura para tabela estado
 CREATE TABLE IF NOT EXISTS `estado` (
     `id` int(10) NOT NULL,
     `id_pais` int(10) NOT NULL DEFAULT '76',
@@ -234,7 +235,7 @@ CREATE TABLE IF NOT EXISTS `estado` (
     CONSTRAINT `FK_estado_pais` FOREIGN KEY (`id_pais`) REFERENCES `pais` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.estado
+-- Inserindo dados para a tabela estado
 /*!40000 ALTER TABLE `estado` DISABLE KEYS */;
 INSERT INTO `estado` (`id`, `id_pais`, `nome`, `uf`, `status_registro`) VALUES
     (11, 76, 'Rondônia', 'RO', 'A'),
@@ -266,7 +267,7 @@ INSERT INTO `estado` (`id`, `id_pais`, `nome`, `uf`, `status_registro`) VALUES
     (53, 76, 'Distrito Federal', 'DF', 'A');
 /*!40000 ALTER TABLE `estado` ENABLE KEYS */;
 
--- Criando estrutura para tabela default_db_php.municipio
+-- Criando estrutura para tabela municipio
 CREATE TABLE IF NOT EXISTS `municipio` (
     `id` int(10) unsigned NOT NULL,
     `id_estado` int(10) NOT NULL,
@@ -277,7 +278,7 @@ CREATE TABLE IF NOT EXISTS `municipio` (
     CONSTRAINT `FK_municipio_estado` FOREIGN KEY (`id_estado`) REFERENCES `estado` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.municipio
+-- Inserindo dados para a tabela municipio
 /*!40000 ALTER TABLE `municipio` DISABLE KEYS */;
 INSERT INTO `municipio` (`id`, `id_estado`, `nome`, `status_registro`) VALUES
     (1100015, 11, 'ALTA FLORESTA D OESTE', 'A'),
@@ -5852,7 +5853,7 @@ INSERT INTO `municipio` (`id`, `id_estado`, `nome`, `status_registro`) VALUES
     (5300108, 53, 'BRASILIA', 'A');
 /*!40000 ALTER TABLE `municipio` ENABLE KEYS */;
 
--- Criando estrutura para tabela default_db_php.pais
+-- Criando estrutura para tabela pais
 CREATE TABLE IF NOT EXISTS `pais` (
     `id` int(10) NOT NULL,
     `nome` varchar(255) CHARACTER SET latin1 NOT NULL,
@@ -5860,7 +5861,7 @@ CREATE TABLE IF NOT EXISTS `pais` (
     PRIMARY KEY (`id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela default_db_php.pais
+-- Inserindo dados para a tabela pais
 /*!40000 ALTER TABLE `pais` DISABLE KEYS */;
 INSERT INTO `pais` (`id`, `nome`, `status_registro`) VALUES
     (4, 'AFEGANISTÃO', 'A'),
