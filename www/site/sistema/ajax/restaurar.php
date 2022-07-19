@@ -1,28 +1,14 @@
 <?php
-include "../../../privado/config_cliente.php";
-include "../../../privado/sistema/conexao.php";
+include "../../../../privado/config_cliente.php";
+include "../../../../privado/sistema/conexao.php";
 
-$stConf = Conexao::chamar()->query("SELECT *
-									  FROM chave_seguranca
-									 WHERE id_cliente = '$idCliente'");
+$stRecupera = Conexao::chamar()->prepare("UPDATE $tabela SET status_registro = 'A' WHERE id = :id");
+$stRecupera->bindValue("id", $id, PDO::PARAM_INT);
+$recupera = $stRecupera->execute();
 
-$conf = $stConf->fetch(PDO::FETCH_ASSOC);
-
-if (crypt($chave, $conf['chave']) === $conf['chave']) {
-
-	$stRecupera = Conexao::chamar()->prepare("UPDATE $tabela SET status_registro = :status_registro WHERE id = :id");
-	$recupera = $stRecupera->execute(array("status_registro" => "A", "id" => $id));
-
-	if($recupera) {
-
-		logAcesso("R", $tela, $id);
-		echo "sucesso";
-	} else {
-
-		echo "erro";
-	}
-
+if ($recupera) {
+	logAcesso("R", $tela, $id);
+	echo "sucesso";
 } else {
-
-	echo "invalido";
+	echo "erro";
 }

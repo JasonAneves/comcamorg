@@ -566,3 +566,9 @@ input.error, select.error, textarea.error { border: solid 2px #900; background: 
 .label-permissao {
 	font-weight: 400;
 }
+
+.card-form .limpa-filtro {
+	position: absolute;
+	right: 0;
+	padding: 10px;
+}
