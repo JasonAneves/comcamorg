@@ -1,5 +1,6 @@
 <?php
-function excluir($ids, $tb, $tabelas = "", $relacionamentos = "", $chave = "") {
+function excluir($ids, $tb, $tabelas = "", $relacionamentos = "", $chave = "")
+{
 
 	$id_usuario = $_COOKIE['id_usuario'];
 	$id_menu = secure($_REQUEST['tela']);
@@ -8,17 +9,17 @@ function excluir($ids, $tb, $tabelas = "", $relacionamentos = "", $chave = "") {
 	$arrayTabelas = array();
 	$arrayRelacionamentos = array();
 
-	if(is_array($ids))
+	if (is_array($ids))
 		$arrayIds = $ids;
 	else
 		$arrayIds[] = $ids;
 
-	if(is_array($tabelas))
+	if (is_array($tabelas))
 		$arrayTabelas = $tabelas;
-	else if($tabelas != "")
+	else if ($tabelas != "")
 		$arrayTabelas[] = $tabelas;
 
-	if(is_array($relacionamentos))
+	if (is_array($relacionamentos))
 		$arrayRelacionamentos = $relacionamentos;
 	else
 		$arrayRelacionamentos[] = $relacionamentos;
@@ -30,49 +31,52 @@ function excluir($ids, $tb, $tabelas = "", $relacionamentos = "", $chave = "") {
 													 AND id_usuario = :id_usuario
 												   LIMIT 1");
 
-	$stValidaAcesso->execute(array("id_menu" => $id_menu , "id_usuario" => $id_usuario));
+	$stValidaAcesso->execute(array("id_menu" => $id_menu, "id_usuario" => $id_usuario));
 	$usuario_acesso = $stValidaAcesso->fetch(PDO::FETCH_ASSOC);
 
-	if($usuario_acesso['excluir'] == 'S'){
-			foreach ($arrayIds as $idExcluir) {
-				try {
-					if(count($arrayTabelas) > 0) {
-						foreach ($arrayTabelas as $indice => $tabela) {
-							if($tabela == 'controle_menu_usuario'){
-								
-								$stExcluir = Conexao::chamar()->prepare("DELETE FROM $tabela WHERE id_usuario = :id");
-								$x = $stExcluir->execute(array("id" => $idExcluir));
+	if ($usuario_acesso['excluir'] == 'S') {
+		foreach ($arrayIds as $idExcluir) {
+			try {
+				if (count($arrayTabelas) > 0) {
+					foreach ($arrayTabelas as $indice => $tabela) {
+						if ($tabela == 'controle_menu_usuario') {
 
-								$stConf = Conexao::chamar()->prepare("SELECT COUNT(id) total FROM $tabela WHERE ".$arrayRelacionamentos[$indice]." = :id_relacionamento");
-								$stConf->execute(array("id_relacionamento" => $idExcluir));
-								$totalConf = $stConf->fetch(PDO::FETCH_ASSOC);
-							} else {
-								$stConf = Conexao::chamar()->prepare("SELECT COUNT(id) total FROM $tabela WHERE ".$arrayRelacionamentos[$indice]." = :id_relacionamento AND status_registro = :status_registro");
-								$stConf->execute(array("id_relacionamento" => $idExcluir, "status_registro" => "A"));
-								$totalConf = $stConf->fetch(PDO::FETCH_ASSOC);
-							}
+							$stExcluir = Conexao::chamar()->prepare("DELETE FROM $tabela WHERE id_usuario = :id");
+							$x = $stExcluir->execute(array("id" => $idExcluir));
 
-							if($totalConf['total'] > 0) {
-								$erro = 1;
-								break;
-							} else {
-								$erro = 0;
-							}
+							$stConf = Conexao::chamar()->prepare("SELECT COUNT(id) total FROM $tabela WHERE " . $arrayRelacionamentos[$indice] . " = :id_relacionamento");
+							$stConf->execute(array("id_relacionamento" => $idExcluir));
+							$totalConf = $stConf->fetch(PDO::FETCH_ASSOC);
+						} else {
+							$stConf = Conexao::chamar()->prepare("SELECT COUNT(id) total FROM $tabela WHERE " . $arrayRelacionamentos[$indice] . " = :id_relacionamento AND status_registro = :status_registro");
+							$stConf->execute(array("id_relacionamento" => $idExcluir, "status_registro" => "A"));
+							$totalConf = $stConf->fetch(PDO::FETCH_ASSOC);
+						}
+
+						if ($totalConf['total'] > 0) {
+							$erro = 1;
+							break;
+						} else {
+							$erro = 0;
 						}
 					}
-
-					if($erro == 0) {
-						$stExcluir = Conexao::chamar()->prepare("UPDATE $tb SET status_registro = :status_registro WHERE id = :id");
-						$x = $stExcluir->execute(array("status_registro" => "I", "id" => $idExcluir));
-					}
-				} catch(PDOException $e) {
-					echo "<script>console.log('Erro: ".addslashes($e->getMessage())."')</script>";
-					$erro = 2;
-					break;
 				}
+
+				if ($erro == 0) {
+					$stExcluir = Conexao::chamar()->prepare("UPDATE $tb SET status_registro = :status_registro WHERE id = :id");
+					$x = $stExcluir->execute(array("status_registro" => "I", "id" => $idExcluir));
+					if ($x) {
+						logAcesso("E", $id_menu, $idExcluir);
+					}
+				}
+			} catch (PDOException $e) {
+				echo "<script>console.log('Erro: " . addslashes($e->getMessage()) . "')</script>";
+				$erro = 2;
+				break;
 			}
+		}
 	} else {
-		$erro = 3;	
+		$erro = 3;
 	}
 
 	switch ($erro) {
