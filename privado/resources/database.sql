@@ -129,10 +129,11 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
     (2, NULL,'Imprensa','imprensa','fa fa-bullhorn',NULL,1,'0','A'),
     (3, 1,'Cliente','configuracao/cliente','fa fa-user',NULL,1,'0','A'),
     (4, 1,'Usuários','configuracao/usuario','fa fa-users',NULL,2,'0','A'),
-    (5, 2, 'Download', 'imprensa/download', 'fa fa-download', NULL, 1, '0', 'A'),
+    (5, 2, 'Download', 'imprensa/download', 'fa fa-download', NULL, 2, '0', 'A'),
     (6, 5, 'Categoria', 'imprensa/download/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
     (7, 5, 'Sub-categoria', 'imprensa/download/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
-    (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A');
+    (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
+    (9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A');
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
 -- Criando estrutura para tabela controle_menu_usuario
@@ -159,7 +160,8 @@ INSERT INTO `controle_menu_usuario` (`id`, `id_menu`, `id_usuario`, `cadastrar`,
     (5, 5, 1, 'S', 'S'),
     (6, 6, 1, 'S', 'S'),
     (7, 7, 1, 'S', 'S'),
-    (8, 8, 1, 'S', 'S');
+    (8, 8, 1, 'S', 'S'),
+    (9, 9, 1, 'S', 'S');
 /*!40000 ALTER TABLE `controle_menu_usuario` ENABLE KEYS */;
 
 -- Criando estrutura para tabela artigo
@@ -6150,6 +6152,23 @@ CREATE TABLE IF NOT EXISTS `download` (
   CONSTRAINT `fk_download_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `fk_download_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `download_categoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `fk_download_subcategoria` FOREIGN KEY (`id_subcategoria`) REFERENCES `download_subcategoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela banner
+CREATE TABLE IF NOT EXISTS `banner` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `titulo` varchar(255) NOT NULL,
+  `link_banner` varchar(255) DEFAULT NULL,
+  `data_inicial` date DEFAULT NULL,
+  `hora_inicial` time DEFAULT NULL,
+  `data_limite` date DEFAULT NULL,
+  `hora_limite` time DEFAULT NULL,
+  `foto` varchar(255) NOT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `FK_banner_cliente` (`id_cliente`),
+  CONSTRAINT `FK_banner_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Criando estrutura para tabela link_categoria
