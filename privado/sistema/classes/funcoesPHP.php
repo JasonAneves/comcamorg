@@ -658,14 +658,11 @@ function resumo_artigo($texto, $c)
 
 function idVideo($video)
 {
-
 	$url = parse_url($video);
 	if ($url['host'] == "youtube.com" || $url['host'] == "www.youtube.com") {
-
 		parse_str(parse_url($video, PHP_URL_QUERY), $array);
 		return $array['v'];
 	} else if ($url['host'] == "youtu.be") {
-
 		$array = explode("/", $video);
 		return array_pop($array);
 	}
@@ -673,7 +670,6 @@ function idVideo($video)
 
 function video($link)
 {
-
 	//Por: Jonathan Rodrigues Carvalho - 03/03/2014
 	$url = parse_url($link);
 	if ($url['host'] == "vimeo.com") {
@@ -684,7 +680,7 @@ function video($link)
 		$embed = "//player.vimeo.com/video/$id?byline=0&amp;portrait=0&amp;badge=0";
 	} else {
 		$id = idVideo($link);
-		$hash = file_get_contents("http://youtube.com/get_video_info?video_id=$id");
+		$hash = file_get_contents("https://www.youtube.com/watch?v=$id");
 		parse_str($hash, $arr);
 		if (!empty($arr['iurl'])) $img = $arr['iurl'];
 		else if (!empty($id)) $img = "http://i1.ytimg.com/vi/$id/default.jpg";
