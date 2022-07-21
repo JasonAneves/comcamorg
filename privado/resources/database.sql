@@ -133,7 +133,8 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
     (6, 5, 'Categoria', 'imprensa/download/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
     (7, 5, 'Sub-categoria', 'imprensa/download/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
     (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
-    (9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A');
+    (9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A'),
+    (10, 2, 'Eventos', 'imprensa/evento', 'fa fa-calendar-check-o', NULL, 3, '0', 'A');
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
 -- Criando estrutura para tabela controle_menu_usuario
@@ -161,7 +162,8 @@ INSERT INTO `controle_menu_usuario` (`id`, `id_menu`, `id_usuario`, `cadastrar`,
     (6, 6, 1, 'S', 'S'),
     (7, 7, 1, 'S', 'S'),
     (8, 8, 1, 'S', 'S'),
-    (9, 9, 1, 'S', 'S');
+    (9, 9, 1, 'S', 'S'),
+    (10, 10, 1, 'S', 'S');
 /*!40000 ALTER TABLE `controle_menu_usuario` ENABLE KEYS */;
 
 -- Criando estrutura para tabela artigo
@@ -6169,6 +6171,48 @@ CREATE TABLE IF NOT EXISTS `banner` (
   PRIMARY KEY (`id`),
   KEY `FK_banner_cliente` (`id_cliente`),
   CONSTRAINT `FK_banner_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela evento
+CREATE TABLE IF NOT EXISTS `evento` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `data` date NOT NULL,
+    `local` varchar(255) NOT NULL,
+    `valor` varchar(255) DEFAULT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `artigo` text DEFAULT NULL,
+    `observacao` text DEFAULT NULL,
+    `foto` varchar(255) NOT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_evento_cliente` (`id_cliente`),
+    CONSTRAINT `FK_evento_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela evento_foto
+CREATE TABLE IF NOT EXISTS `evento_foto` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_evento` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `credito` varchar(255) DEFAULT NULL,
+    `legenda` varchar(255) DEFAULT NULL,
+    `foto` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_evento_foto_evento` (`id_evento`),
+    CONSTRAINT `FK_evento_foto_evento` FOREIGN KEY (`id_evento`) REFERENCES `evento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela evento_video
+CREATE TABLE IF NOT EXISTS `evento_video` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_evento` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `link` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_evento_video_evento` (`id_evento`),
+    CONSTRAINT `FK_evento_video_evento` FOREIGN KEY (`id_evento`) REFERENCES `evento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Criando estrutura para tabela link_categoria
