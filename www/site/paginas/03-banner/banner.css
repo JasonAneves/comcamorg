@@ -1,0 +1,62 @@
+#owl-banner .item {
+    color: #FFF;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    text-align: center;
+  }
+  
+  .owl-theme .owl-nav {
+    margin-top: 10px;
+    position: relative;
+    bottom: 60%;
+  }
+  
+  .owl-next{
+    position: relative;
+    left: 25%;
+  }
+  
+  .owl-prev{
+    position: relative;
+    right: 25%;
+  }
+  
+  .owl-dots {
+    position: relative;
+    bottom: 128px;
+  }
+  
+  .owl-theme .owl-dots .owl-dot.active span,
+  .owl-theme .owl-dots .owl-dot:hover span {
+    background: #ffffff;
+  }
+  
+  #owl-banner{
+    height: 424px;
+  }
+  
+  .owl-dots button{
+    background: transparent;
+    border: none;
+  }
+  
+  
+  @media(max-width: 1024px){
+    .owl-theme .owl-nav{
+      bottom: 15vh;
+    }
+    #owl-banner {
+      height: 167px;
+    }
+    .responsivo-altura img{
+      height: 304px !important;
+      object-fit: cover;
+  }
+  }
+  
+  @media(max-width: 768px){
+    .owl-theme .owl-nav{
+      bottom: 200px;
+    }
+  }

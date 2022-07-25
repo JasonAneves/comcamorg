@@ -1,0 +1,159 @@
+.noticia-artigo {
+    font: normal normal normal 16px/35px Roboto;
+    letter-spacing: 0px;
+    color: #3F4E55;
+    padding: 17px;
+}
+
+.noticia-foto img {
+    width: 720px;
+    height: 496px;
+    object-fit: cover;
+}
+
+.titulo-noticia h1 {
+    font: normal normal 600 55px/66px Fira Sans;
+    letter-spacing: 0px;
+    color: #3F4E55;
+    padding: 14px 6px;
+}
+
+.titulo-noticia-destaque h1::after{
+    content: "";
+    position: absolute;
+    display: block;
+    width: 99px;
+    height: 3px;
+    background: #3C61A7;
+    bottom: 0;
+    left: 40px;
+}
+
+
+.titulo-noticia-destaque{
+    display: flex;
+    justify-content: center;
+}
+.titulo-noticia-destaque h1{
+    font: italic normal 300 36px/48px Segoe UI;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.titulo-noticia-destaque h2{
+    font: italic normal 600 36px/48px Segoe UI;
+    letter-spacing: -1.8px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.imagem-geral img{
+    width: 90%;
+    transition: 0.5s ease-out;
+}
+
+.seta-copa{
+    width: 34% !important;
+    position: relative;
+    left: 24%;
+    border: 10%;
+    bottom: 50%;
+}
+
+.seta-engenharia{
+    width: 34% !important;
+    position: relative;
+    left: 24%;
+    border: 10%;
+    bottom: 50%;
+}
+
+.imagem-copa:hover .copa-cocam{
+    filter: brightness(0.7);
+}
+
+.imagem-engenharia:hover .engenharia-foto{
+    filter: brightness(0.7);
+}
+
+.imagem-copa:hover .seta-copa{
+    transform: scale(1.1);
+}
+.imagem-engenharia:hover .seta-engenharia{
+    transform: scale(1.1);
+}
+
+.noticia-geral{
+    padding: 40px 0;
+}
+
+.copa-engenharia{
+    background: url(../../assets/images/fundo-egenharia-copa.svg);
+}
+
+.imagem-geral{
+    margin-top: 54px;
+}
+
+@media(max-width: 1024px){
+    .noticia{
+        flex-direction: column !important;
+    }
+}
+
+@media(max-width: 768px){
+    .noticia-foto img {
+        width: 662px;
+    }
+    .noticia{
+        flex-direction: column !important;
+    }
+    .imagem-geral{
+        flex-direction: column;
+    }
+    .seta-engenharia{
+        bottom: 146px;
+    }
+    .seta-copa{
+        bottom: 153px;
+    }
+}
+
+@media(max-width: 475px){
+    .noticia-foto img {
+        width: 375px;
+    }
+    .noticia{
+        flex-direction: column !important;
+    }
+    .seta-copa {
+        bottom: 93px;
+    }
+    .seta-engenharia {
+        bottom: 92px;
+    }
+  
+}
+
+@media(max-width: 425px){
+    .noticia-foto img {
+        width: 289px;
+    }
+}
+
+@media(max-width: 375px){
+    .seta-engenharia {
+        bottom: 85px;
+    }
+    .seta-copa {
+        bottom: 80px;
+    }
+}
