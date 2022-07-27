@@ -1,0 +1,171 @@
+.geral-topo {
+    background-color: #3F4E55;
+    height: auto;
+}
+
+.logo-carlopolis img {
+    width: 56%;
+}
+
+.pesquisa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.topo-logo-busca {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.modalDialog {
+    position: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 99999;
+    opacity: 0;
+    display: none;
+    -webkit-transition: display 400ms ease-in;
+    -moz-transition: display 400ms ease-in;
+    transition: display 400ms ease-in;
+    pointer-events: none;
+}
+
+.modalDialog:target {
+    opacity: 1;
+    pointer-events: auto;
+    display: block;
+}
+
+.modalDialog>div {
+    position: absolute;
+    width: 50%;
+    top: 50%;
+    left: 25%;
+}
+
+.close {
+    background: #606061;
+    color: #ffffff;
+    line-height: 25px;
+    position: absolute;
+    right: -12px;
+    text-align: center;
+    top: -10px;
+    width: 24px;
+    text-decoration: none;
+    font-weight: bold;
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    border-radius: 12px;
+    -moz-box-shadow: 1px 1px 3px #000;
+    -webkit-box-shadow: 1px 1px 3px #000;
+    box-shadow: 1px 1px 3px #000;
+}
+
+.close:hover {
+    background: #00d9ff;
+}
+
+.overlay-content button {
+    background: #0094a5;
+    border: none;
+    color: #ffff;
+    height: 66px;
+    width: 19%;
+    border-radius: 0rem 1rem 1rem 0rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+}
+
+.responsivo fa {
+    color: green;
+}
+
+.close {
+    opacity: 1;
+}
+
+#btn-hidden-pesquisa {
+    font-size: 23px;
+}
+
+.overlay-content input {
+    height: 66px;
+    width: 85%;
+    border: none;
+    border-radius: 1rem 0rem 0rem 1rem;
+    padding: 1rem;
+    border: solid 4px #ffffff;
+    font-size: 25px;
+}
+
+.overlay-content i {
+    margin-left: -4px;
+}
+
+.busca {
+    display: flex;
+}
+
+.input-group-addon {
+    background: transparent;
+}
+
+#ipt-pesquisa {
+    height: 55px;
+    border-right: none;
+    font: normal normal 300 16px/16px Roboto;
+    letter-spacing: 0px;
+    color: #3C61A7;
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+}
+
+.fa-search:before {
+    font-size: 27px;
+    padding: 7px;
+    color: #d3d6d9;
+}
+
+.fa-search:before {
+    position: absolute;
+    z-index: 999;
+    left: 86%;
+    top: 10%;
+}
+
+.modal-header {
+    background-color: #363F49;
+}
+
+.modal-title {
+    color: #fff;
+}
+
+.modal-footer {
+    background-color: #0094a5;
+}
+
+.topo-logo {
+    padding: 10px 0;
+}
+
+@media(max-width: 768px) {
+    .topo-logo-busca {
+        flex-direction: column;
+        grid-gap: 2rem;
+    }
+}
+
+@media(max-width: 600px){
+    .logo-carlopolis img {
+        width: 91%;
+    }
+}

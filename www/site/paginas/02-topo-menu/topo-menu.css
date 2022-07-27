@@ -1,0 +1,245 @@
+.navbar-default {
+    background-color: transparent;
+    border-color: none;
+}
+
+.navbar-default .navbar-collapse,
+.navbar-default .navbar-form {
+    border-color: none;
+}
+
+.navbar-default {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.menu-topo-nav {
+    display: flex;
+    flex-direction: row;
+    grid-gap: 4rem;
+}
+
+.dropdown-toggle {
+    padding: 0;
+}
+
+.navbar {
+    position: relative;
+    min-height: 50px;
+    margin-bottom: 0px;
+    border: 1px solid transparent;
+}
+
+.fundo-container {
+    background-color: #FFFFFF;
+}
+
+.home {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.dropdown img {
+    height: 15px;
+}
+
+.navbar-default .navbar-nav>li>a {
+    font: normal normal normal 16px/19px Roboto;
+    letter-spacing: 0px;
+    color: #3F4E55;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 13px 5px;
+}
+
+.dropdown-menu>li>a:focus,
+.dropdown-menu>li>a:hover {
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #363f49;
+}
+
+.dropdown-menu>li>a {
+    font: normal normal bold 13px/20px "Roboto";
+}
+
+.navbar-default .navbar-nav>.open>a,
+.navbar-default .navbar-nav>.open>a:focus,
+.navbar-default .navbar-nav>.open>a:hover {
+    color: #363F49;
+    background-color: #fff;
+    ;
+    font-weight: 600;
+    text-align: center;
+}
+
+.nav:before {
+    display: none;
+}
+
+.navbar-default .navbar-nav>li>a:focus,
+.navbar-default .navbar-nav>li>a:hover {
+    color: #333;
+    background-color: #FFF;
+    transition: 0.3s;
+}
+
+.overlay-content input {
+    height: 66px;
+    width: 85%;
+    border: none;
+    border-radius: 1rem 0rem 0rem 1rem;
+    padding: 1rem;
+    border: solid 4px #ffffff;
+    font-size: 25px;
+}
+
+.overlay-content i {
+    margin-left: -4px;
+}
+
+.busca {
+    display: flex;
+}
+
+.nav>li>a:focus,
+.nav>li>a:hover {
+    text-decoration: none;
+    background-color: #f9f8d2;
+}
+
+@media (max-width: 1024px) {
+    .topo-menu {
+        display: flex;
+        align-items: center;
+        height: 213px;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .fa-chevron-down {
+        display: none;
+    }
+
+    .overlay-content input {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .menu-topo-nav {
+        grid-gap: 0 1rem;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-topo-nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        grid-gap: 0;
+    }
+
+    .navbar-default .navbar-nav>li>a {
+        font-size: 12px;
+    }
+
+    .navbar-default .navbar-nav .open .dropdown-menu>li>a {
+        color: #fff;
+        font-size: 15px;
+        font: italic normal 600 20px/56px Segoe UI;
+        transition: 0.3s ease-out;
+    }
+
+    .navbar-default .navbar-nav .open .dropdown-menu>li>a:focus,
+    .navbar-default .navbar-nav .open .dropdown-menu>li>a:hover {
+        color: #e8895c;
+        background-color: transparent;
+    }
+}
+
+@media (max-width: 768px) {
+    .responsivo {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .menu-topo-nav {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-topo-nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navbar-nav .open .dropdown-menu {
+        position: static;
+        float: none;
+        width: auto;
+        margin-top: 0;
+        background-color: transparent;
+        border: 0;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        text-align: center;
+        position: relative;
+        left: -5px;
+    }
+
+    .overlay-content {
+        width: 460px;
+        position: relative;
+        right: 54px;
+    }
+
+    .close {
+        right: -110px;
+        top: -26px;
+    }
+}
+
+@media (max-width: 414px) {
+    .overlay-content {
+        width: 307px;
+    }
+
+    .overlay-content input {
+        font-size: 14px;
+    }
+
+    .close {
+        right: -55px;
+        top: -26px;
+    }
+}
+
+@media (max-width: 375px) {
+    .overlay-content {
+        width: 327px;
+        position: relative;
+        right: 54px;
+    }
+
+    .overlay-content input {
+        font-size: 12px;
+    }
+
+    .close {
+        right: -33px;
+        top: -26px;
+    }
+}
+
+@media (max-width: 375px) {
+    .overlay-content {
+        width: 271px;
+    }
+}

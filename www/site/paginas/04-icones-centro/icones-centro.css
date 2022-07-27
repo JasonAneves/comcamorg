@@ -1,0 +1,203 @@
+.div-icones-centro {
+  position: relative;
+  height: 100%;
+  padding: 26px;
+
+}
+
+.icones-centro-geral {
+  background-color: #EFEFEF;
+  height: 35vh;
+}
+
+.icones-centros {
+  position: absolute;
+  width: 89%;
+  top: -50px;
+  z-index: 990;
+  right: 57px;
+}
+
+.div-icone p {
+  transition: 0.5s all;
+}
+
+.div-icone img {
+  transition: 0.2s all;
+}
+
+.div-h1 h1 {
+  font-family: 'Segoe UI, Black', sans-serif;
+  text-align: center;
+  margin: 38px 0 16px 0;
+  font-weight: bold;
+  font-size: 38px;
+}
+
+.div-icones.ico-1 {
+  background: #FFFFFF 0% 0% no-repeat padding-box;
+  box-shadow: 0px 7px 14px #0000000f;
+  border-radius: 32px 32px 32px 32px;
+  opacity: 1;
+  margin-bottom: 15px;
+}
+
+.div-icones.ico-2 {
+  background: #FFFFFF 0% 0% no-repeat padding-box;
+  box-shadow: 0px 7px 14px #0000000f;
+  border-radius: 0px 0px 32px 32px;
+  opacity: 1;
+}
+
+.div-icones-centro .div-icones {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  justify-content: center;
+}
+
+.div-icones-centro .div-icone {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 115px;
+  margin: 19px 0px;
+}
+
+.div-icones-centro a {
+  color: #002682;
+  text-decoration: none;
+  box-shadow: 2px -5px 6px 0px #0000000f;
+  position: relative;
+}
+
+.div-icones-centro i {
+  font-size: 50px;
+  color: #118AB2;
+}
+
+.div-icones-centro p {
+  margin: 10px 0 0 0;
+  text-align: center;
+  font: normal normal normal 15px/18px Montserrat;
+  letter-spacing: 0px;
+  color: #3F4E55;
+  opacity: 1;
+}
+
+.div-icone strong {
+  font-weight: 900;
+}
+
+.div-icone img:hover,
+.div-icone p:hover {
+  background-color: transparent;
+  transition: background-color 0.2 ease-in-out;
+  -ms-transition: all .25s linear;
+  -moz-transition: all .25s linear;
+  -webkit-transition: all .25s linear;
+  -o-transition: all .25s linear;
+}
+
+.div-icone .seguranca {
+  border-right: 1px solid #f1222221;
+}
+
+.div-icone {
+  transition: 0.2s all;
+}
+
+.div-icone:hover p {
+  color: #fff;
+}
+
+.div-icone:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.div-icone:hover {
+  background: #3f4e55;
+  -webkit-transform: scale(1.0);
+  -ms-transform: scale(1.0);
+  transform: scale(1.0);
+  content: none;
+}
+
+.div-icones-centro .div-icones {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .div-icones-centro {
+    margin-top: 20px;
+  }
+
+  .icones-centros {
+    position: absolute;
+    width: 100%;
+    top: 85px;
+    z-index: 990;
+    right: 1%;
+  }
+
+  .icones-centro-geral {
+    background-color: #EFEFEF;
+    height: 32vh;
+  }
+}
+
+@media(max-width: 769px) {
+  .icones-centro-geral {
+    background-color: #EFEFEF;
+    height: 43vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .icones-centro-geral {
+    background-color: #EFEFEF;
+    height: 76vh;
+  }
+}
+
+
+
+
+
+
+@media (max-width: 600px) {
+  .div-icones-centro .div-icones {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 414px) {
+  .div-icones-centro .div-icones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .icones-centro-geral {
+    background-color: #EFEFEF;
+    height: 143vh;
+  }
+}
+
+@media (max-width: 375px) {
+  .div-icones-centro .div-icones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .icones-centro-geral {
+    background-color: #EFEFEF;
+    height: 156vh;
+  }
+}
+
+@media (max-width: 320px) {
+  .icones-centro-geral {
+    background-color: #EFEFEF;
+    height: 182vh;
+  }
+}
