@@ -6241,6 +6241,350 @@ CREATE TABLE IF NOT EXISTS `link` (
   CONSTRAINT `fk_link_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `link_categoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- Criando estrutura para tabela telefone
+CREATE TABLE IF NOT EXISTS `telefone` (
+  `id` INT(10) NOT NULL AUTO_INCREMENT,
+  `id_cliente` INT(10) UNSIGNED NOT NULL,
+  `descricao` VARCHAR(255) NOT NULL,
+  `telefone` CHAR(14) NOT NULL,
+  `status_registro` CHAR(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_telefone_cliente1_idx` (`id_cliente` ASC),
+  CONSTRAINT `fk_telefone_cliente1`
+    FOREIGN KEY (`id_cliente`)
+    REFERENCES `cliente` (`id`)
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela presidente
+CREATE TABLE IF NOT EXISTS `presidente` (
+  `id` INT(10) NOT NULL AUTO_INCREMENT,
+  `id_cliente` INT(10) UNSIGNED NOT NULL,
+  `nome` VARCHAR(255) NOT NULL,
+  `cidade` VARCHAR(255) NOT NULL,
+  `mandato` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255) NULL,
+  `foto` VARCHAR(255) NOT NULL,
+  `status_registro` CHAR(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_presidente_cliente1_idx` (`id_cliente`),
+  CONSTRAINT `fk_presidente_cliente1`
+    FOREIGN KEY (`id_cliente`)
+    REFERENCES `cliente` (`id`)
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela institucional
+CREATE TABLE IF NOT EXISTS `institucional` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `artigo` text NOT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_institucional_cliente` (`id_cliente`),
+    CONSTRAINT `FK_institucional_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela institucional_anexo
+CREATE TABLE IF NOT EXISTS `institucional_anexo` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `descricao` varchar(255) NOT NULL,
+    `arquivo` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_institucional_anexo_institucional` (`id_artigo`),
+    CONSTRAINT `FK_institucional_anexo_institucional` FOREIGN KEY (`id_artigo`) REFERENCES `institucional` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela institucional_foto
+CREATE TABLE IF NOT EXISTS `institucional_foto` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `credito` varchar(255) DEFAULT NULL,
+    `legenda` varchar(255) DEFAULT NULL,
+    `foto` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_institucional_foto_institucional1_idx` (`id_artigo`),
+    CONSTRAINT `fk_institucional_foto_institucional1` FOREIGN KEY (`id_artigo`) REFERENCES `institucional` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela institucional_video
+CREATE TABLE IF NOT EXISTS `institucional_video` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `titulo` varchar(255) DEFAULT NULL,
+    `link` varchar(255) DEFAULT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `fk_institucional_video_institucional1_idx` (`id_artigo`),
+    CONSTRAINT `fk_institucional_video_institucional1` FOREIGN KEY (`id_artigo`) REFERENCES `institucional` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela institucional_link
+CREATE TABLE IF NOT EXISTS `institucional_link` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(10) DEFAULT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `link` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_institucional_link_noticia1_idx` (`id_artigo`),
+    CONSTRAINT `fk_institucional_link_noticia1` FOREIGN KEY (`id_artigo`) REFERENCES `institucional` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela informativo
+CREATE TABLE IF NOT EXISTS `informativo` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `artigo` text NOT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_informativo_cliente` (`id_cliente`),
+    CONSTRAINT `FK_informativo_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela informativo_anexo
+CREATE TABLE IF NOT EXISTS `informativo_anexo` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `descricao` varchar(255) NOT NULL,
+    `arquivo` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_informativo_anexo_informativo` (`id_artigo`),
+    CONSTRAINT `FK_informativo_anexo_informativo` FOREIGN KEY (`id_artigo`) REFERENCES `informativo` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela informativo_foto
+CREATE TABLE IF NOT EXISTS `informativo_foto` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `credito` varchar(255) DEFAULT NULL,
+    `legenda` varchar(255) DEFAULT NULL,
+    `foto` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_informativo_foto_informativo1_idx` (`id_artigo`),
+    CONSTRAINT `fk_informativo_foto_informativo1` FOREIGN KEY (`id_artigo`) REFERENCES `informativo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela informativo_video
+CREATE TABLE IF NOT EXISTS `informativo_video` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `titulo` varchar(255) DEFAULT NULL,
+    `link` varchar(255) DEFAULT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `fk_informativo_video_informativo1_idx` (`id_artigo`),
+    CONSTRAINT `fk_informativo_video_informativo1` FOREIGN KEY (`id_artigo`) REFERENCES `informativo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela informativo_link
+CREATE TABLE IF NOT EXISTS `informativo_link` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(10) DEFAULT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `link` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_informativo_link_noticia1_idx` (`id_artigo`),
+    CONSTRAINT `fk_informativo_link_noticia1` FOREIGN KEY (`id_artigo`) REFERENCES `informativo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela noticia
+CREATE TABLE IF NOT EXISTS `noticia` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `data_noticia` date NOT NULL,
+    `hora_noticia` char(5) CHARACTER SET latin1 NOT NULL,
+    `tipo` char(1) CHARACTER SET latin1 NOT NULL,
+    `chapeu` varchar(255) CHARACTER SET latin1 NOT NULL,
+    `fonte` varchar(255) CHARACTER SET latin1 NOT NULL,
+    `titulo` varchar(255) CHARACTER SET latin1 NOT NULL,
+    `artigo` text CHARACTER SET latin1 NOT NULL,
+    `status_registro` char(1) CHARACTER SET latin1 NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_noticia_cliente` (`id_cliente`),
+    CONSTRAINT `FK_noticia_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela noticia_anexo
+CREATE TABLE IF NOT EXISTS `noticia_anexo` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_noticia` int(10) NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `descricao` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+    `arquivo` varchar(255) CHARACTER SET latin1 NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_noticia_anexo_noticia_idx` (`id_noticia`),
+    CONSTRAINT `fk_noticia_anexo_noticia` FOREIGN KEY (`id_noticia`) REFERENCES `noticia` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela noticia_foto
+CREATE TABLE IF NOT EXISTS `noticia_foto` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_noticia` int(10) NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `credito` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+    `legenda` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+    `foto` varchar(255) CHARACTER SET latin1 NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_noticia_foto_noticia_idx` (`id_noticia`),
+    CONSTRAINT `fk_noticia_foto_noticia` FOREIGN KEY (`id_noticia`) REFERENCES `noticia` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela noticia_link
+CREATE TABLE IF NOT EXISTS `noticia_link` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `id_noticia` int(10) NOT NULL,
+    `ordem` int(10) DEFAULT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `link` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_noticia_link_noticia1_idx` (`id_noticia`),
+    CONSTRAINT `fk_noticia_link_noticia1` FOREIGN KEY (`id_noticia`) REFERENCES `noticia` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela noticia_video
+CREATE TABLE IF NOT EXISTS `noticia_video` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_noticia` int(10) NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `titulo` varchar(255) CHARACTER SET latin1 NOT NULL,
+    `link` varchar(255) CHARACTER SET latin1 NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_noticia_video_noticia_idx` (`id_noticia`),
+    CONSTRAINT `fk_noticia_video_noticia` FOREIGN KEY (`id_noticia`) REFERENCES `noticia` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela infraestrutura
+CREATE TABLE IF NOT EXISTS `infraestrutura` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `titulo` varchar(255) CHARACTER SET latin1 NOT NULL,
+    `artigo` text CHARACTER SET latin1 NOT NULL,
+    `status_registro` char(1) CHARACTER SET latin1 NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_infraestrutura_cliente` (`id_cliente`),
+    CONSTRAINT `FK_infraestrutura_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela infraestrutura_anexo
+CREATE TABLE IF NOT EXISTS `infraestrutura_anexo` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_infraestrutura` int(10) NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `descricao` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+    `arquivo` varchar(255) CHARACTER SET latin1 NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_infraestrutura_anexo_infraestrutura_idx` (`id_infraestrutura`),
+    CONSTRAINT `fk_infraestrutura_anexo_infraestrutura` FOREIGN KEY (`id_infraestrutura`) REFERENCES `infraestrutura` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela infraestrutura_foto
+CREATE TABLE IF NOT EXISTS `infraestrutura_foto` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_infraestrutura` int(10) NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `credito` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+    `legenda` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
+    `foto` varchar(255) CHARACTER SET latin1 NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_infraestrutura_foto_infraestrutura_idx` (`id_infraestrutura`),
+    CONSTRAINT `fk_infraestrutura_foto_infraestrutura` FOREIGN KEY (`id_infraestrutura`) REFERENCES `infraestrutura` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela infraestrutura_link
+CREATE TABLE IF NOT EXISTS `infraestrutura_link` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `id_infraestrutura` int(10) NOT NULL,
+    `ordem` int(10) DEFAULT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `link` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_infraestrutura_link_infraestrutura1_idx` (`id_infraestrutura`),
+    CONSTRAINT `fk_infraestrutura_link_infraestrutura1` FOREIGN KEY (`id_infraestrutura`) REFERENCES `infraestrutura` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela infraestrutura_video
+CREATE TABLE IF NOT EXISTS `infraestrutura_video` (
+    `id` int(10) NOT NULL AUTO_INCREMENT,
+    `id_infraestrutura` int(10) NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `titulo` varchar(255) CHARACTER SET latin1 NOT NULL,
+    `link` varchar(255) CHARACTER SET latin1 NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_infraestrutura_video_infraestrutura_idx` (`id_infraestrutura`),
+    CONSTRAINT `fk_infraestrutura_video_infraestrutura` FOREIGN KEY (`id_infraestrutura`) REFERENCES `infraestrutura` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela tran
+CREATE TABLE IF NOT EXISTS `transpare
+  `id` int(10) unsigned NOT NULL AUTO
+  `id_cliente` int(10) unsigned NOT N
+  `descricao` varchar(255) NOT NULL, 
+  `status_registro` char(1) NOT NULL 
+  PRIMARY KEY (`id`),                
+  KEY `fk_transparencia_categoria_cli
+  CONSTRAINT `fk_transparencia_catego
+ (`id`) ON DELETE NO ACTION ON UPDATE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+                                     
+-- Criando estrutura para tabela tran
+CREATE TABLE IF NOT EXISTS `transpare
+  `id` int(10) unsigned NOT NULL AUTO
+  `id_cliente` int(10) unsigned NOT N
+  `id_categoria` int(10) unsigned NOT
+  `descricao` varchar(255) NOT NULL, 
+  `status_registro` char(1) NOT NULL 
+  PRIMARY KEY (`id`),                
+  KEY `fk_transparencia_subcategoria_
+  KEY `fk_transparencia_subcategoria_
+  CONSTRAINT `fk_transparencia_subcat
+`cliente` (`id`) ON DELETE NO ACTION 
+  CONSTRAINT `fk_transparencia_subcat
+`transparencia_categoria` (`id`) ON D
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+                                     
+-- Criando estrutura para tabela tran
+CREATE TABLE IF NOT EXISTS `transpare
+  `id` int(10) unsigned NOT NULL AUTO
+  `id_cliente` int(10) unsigned NOT N
+  `id_categoria` int(10) unsigned NOT
+  `id_subcategoria` int(10) unsigned 
+  `descricao` varchar(255) NOT NULL, 
+  `arquivo` varchar(255) NOT NULL,   
+  `status_registro` char(1) NOT NULL 
+  PRIMARY KEY (`id`),                
+  KEY `fk_transparencia_cliente` (`id
+  KEY `fk_transparencia_categoria` (`
+  KEY `fk_transparencia_subcategoria`
+  CONSTRAINT `fk_transparencia_client
+ DELETE NO ACTION ON UPDATE NO ACTION
+  CONSTRAINT `fk_transparencia_catego
+`transparencia_categoria` (`id`) ON D
+  CONSTRAINT `fk_transparencia_subcat
+`transparencia_subcategoria` (`id`) O
+) ENGINE=InnoDB DEFAULT CHARSET=UTF8;
+
+-- Criando estrutura para tabela transparencia_anexo
+CREATE TABLE IF NOT EXISTS `transparencia_anexo` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_transparencia` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `descricao` varchar(255) NOT NULL,
+    `arquivo` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_transparencia_anexo_transparencia` (`id_transparencia`),
+    CONSTRAINT `FK_transparencia_anexo_transparencia` FOREIGN KEY (`id_transparencia`) REFERENCES `transparencia` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
 /*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
