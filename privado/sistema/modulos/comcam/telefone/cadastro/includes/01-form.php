@@ -22,7 +22,7 @@
                                 name="telefone"
                                 id="telefone"
                                 value="<?= $object['telefone'] ?>"
-                                class="form-control input required"
+                                class="form-control input telefone required"
                                 required
                                 placeholder="Informe o telefone..." />
                     </div>
