@@ -1,6 +1,12 @@
 <?php
 $statusRegistro = filter_input(INPUT_POST, 'status_registro');
 $titulo = filter_input(INPUT_POST, 'titulo');
+$endereco = filter_input(INPUT_POST, 'endereco');
+$cep = filter_input(INPUT_POST, 'cep');
+$telefone = filter_input(INPUT_POST, 'telefone');
+$email = filter_input(INPUT_POST, 'email');
+$prefeito = filter_input(INPUT_POST, 'prefeito');
+$vice = filter_input(INPUT_POST, 'vice');
 ?>
 <form class="form-horizontal collapse" id="form-busca" action="<?= $caminhoTela ?>" method="POST">
     <div class="card-form">
@@ -20,6 +26,84 @@ $titulo = filter_input(INPUT_POST, 'titulo');
                             class="form-control input" 
                             value="<?= $titulo ?>" 
                             placeholder="Informe o Título..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="endereco" class="control-label">Endereço</label>
+                        <input 
+                            type="text" 
+                            name="endereco" 
+                            id="endereco" 
+                            class="form-control input" 
+                            value="<?= $endereco ?>" 
+                            placeholder="Informe o Endereço..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="cep" class="control-label">Cep</label>
+                        <input 
+                            type="text" 
+                            name="cep" 
+                            id="cep" 
+                            class="form-control input" 
+                            value="<?= $cep ?>" 
+                            placeholder="Informe o Cep..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="telefone" class="control-label">Telefone</label>
+                        <input 
+                            type="text" 
+                            name="telefone" 
+                            id="telefone" 
+                            class="form-control input" 
+                            value="<?= $telefone ?>" 
+                            placeholder="Informe o Telefone..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="email" class="control-label">E-mail</label>
+                        <input 
+                            type="text" 
+                            name="email" 
+                            id="email" 
+                            class="form-control input" 
+                            value="<?= $email ?>" 
+                            placeholder="Informe o E-mail..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="prefeito" class="control-label">Prefeito</label>
+                        <input 
+                            type="text" 
+                            name="prefeito" 
+                            id="prefeito" 
+                            class="form-control input" 
+                            value="<?= $prefeito ?>" 
+                            placeholder="Informe o Prefeito..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="vice" class="control-label">Vice Prefeito</label>
+                        <input 
+                            type="text" 
+                            name="vice" 
+                            id="vice" 
+                            class="form-control input" 
+                            value="<?= $vice ?>" 
+                            placeholder="Informe o Vice Prefeito..." />
                     </div>
                 </div>
 

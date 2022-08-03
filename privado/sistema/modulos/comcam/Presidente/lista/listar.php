@@ -39,6 +39,24 @@ if ($idExcluir) {
 					$link .= "&nome=" . urlencode($nome);
 				}
 
+				if ($cidade != "") {
+					$sql .= "AND cidade LIKE :cidade ";
+					$vetor['cidade'] = "%$cidade%";
+					$link .= "&cidade=" . urlencode($cidade);
+				}
+
+				if ($mandato != "") {
+					$sql .= "AND mandato LIKE :mandato ";
+					$vetor['mandato'] = "%$mandato%";
+					$link .= "&mandato=" . urlencode($mandato);
+				}
+
+				if ($email != "") {
+					$sql .= "AND email LIKE :email ";
+					$vetor['email'] = "%$email%";
+					$link .= "&email=" . urlencode($email);
+				}
+
 				$stRow = Conexao::chamar()->prepare($sql);
 				$stRow->execute($vetor);
 				$qryRow = $stRow->fetchAll(PDO::FETCH_ASSOC);
