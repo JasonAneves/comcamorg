@@ -54,6 +54,18 @@ if ($idExcluir) {
 					$equipe .= "&telefone=" . urlencode($telefone);
 				}
 
+				if ($ramal != "") {
+					$sql .= "AND " . $tabela . ".ramal LIKE :ramal ";
+					$vetor['ramal'] = "%$ramal%";
+					$equipe .= "&ramal=" . urlencode($ramal);
+				}
+
+				if ($email != "") {
+					$sql .= "AND " . $tabela . ".email LIKE :email ";
+					$vetor['email'] = "%$email%";
+					$equipe .= "&email=" . urlencode($email);
+				}
+
 				$stRow = Conexao::chamar()->prepare($sql);
 				$stRow->execute($vetor);
 				$qryRow = $stRow->fetchAll(PDO::FETCH_ASSOC);

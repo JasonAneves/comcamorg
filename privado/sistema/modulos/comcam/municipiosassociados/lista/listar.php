@@ -39,6 +39,42 @@ if ($idExcluir) {
 					$link .= "&titulo=" . urlencode($titulo);
 				}
 
+				if ($endereco != "") {
+					$sql .= "AND endereco LIKE :endereco ";
+					$vetor['endereco'] = "%$endereco%";
+					$link .= "&endereco=" . urlencode($endereco);
+				}
+
+				if ($cep != "") {
+					$sql .= "AND cep LIKE :cep ";
+					$vetor['cep'] = "%$cep%";
+					$link .= "&cep=" . urlencode($cep);
+				}
+
+				if ($telefone != "") {
+					$sql .= "AND telefone LIKE :telefone ";
+					$vetor['telefone'] = "%$telefone%";
+					$link .= "&telefone=" . urlencode($telefone);
+				}
+
+				if ($email != "") {
+					$sql .= "AND email LIKE :email ";
+					$vetor['email'] = "%$email%";
+					$link .= "&email=" . urlencode($email);
+				}
+
+				if ($prefeito != "") {
+					$sql .= "AND prefeito LIKE :prefeito ";
+					$vetor['prefeito'] = "%$prefeito%";
+					$link .= "&prefeito=" . urlencode($prefeito);
+				}
+
+				if ($vice != "") {
+					$sql .= "AND vice LIKE :vice ";
+					$vetor['vice'] = "%$vice%";
+					$link .= "&vice=" . urlencode($vice);
+				}
+
 				$stRow = Conexao::chamar()->prepare($sql);
 				$stRow->execute($vetor);
 				$qryRow = $stRow->fetchAll(PDO::FETCH_ASSOC);

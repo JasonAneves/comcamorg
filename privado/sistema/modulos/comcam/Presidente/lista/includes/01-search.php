@@ -1,6 +1,9 @@
 <?php
 $statusRegistro = filter_input(INPUT_POST, 'status_registro');
 $nome = filter_input(INPUT_POST, 'nome');
+$cidade = filter_input(INPUT_POST, 'cidade');
+$mandato = filter_input(INPUT_POST, 'mandato');
+$email = filter_input(INPUT_POST, 'email');
 ?>
 <form class="form-horizontal collapse" id="form-busca" action="<?= $caminhoTela ?>" method="POST">
     <div class="card-form">
@@ -20,6 +23,42 @@ $nome = filter_input(INPUT_POST, 'nome');
                             class="form-control input" 
                             value="<?= $nome ?>" 
                             placeholder="Informe o Nome..." />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="cidade" class="control-label">Cidade</label>
+                        <input 
+                            type="text" 
+                            name="cidade" 
+                            id="cidade" 
+                            class="form-control input" 
+                            value="<?= $cidade ?>" 
+                            placeholder="Informe o Cidade..." />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="mandato" class="control-label">Mandato</label>
+                        <input 
+                            type="text" 
+                            name="mandato" 
+                            id="mandato" 
+                            class="form-control input" 
+                            value="<?= $mandato ?>" 
+                            placeholder="Informe o Mandato..." />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="email" class="control-label">E-mail</label>
+                        <input 
+                            type="text" 
+                            name="email" 
+                            id="email" 
+                            class="form-control input" 
+                            value="<?= $email ?>" 
+                            placeholder="Informe o E-mail..." />
                     </div>
                 </div>
 

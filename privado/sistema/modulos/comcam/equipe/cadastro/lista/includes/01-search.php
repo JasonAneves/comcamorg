@@ -4,6 +4,8 @@ $nome = filter_input(INPUT_POST, 'nome');
 $id_cargo = filter_input(INPUT_POST, 'id_cargo');
 $cargo = filter_input(INPUT_POST, 'cargo');
 $telefone = filter_input(INPUT_POST, 'telefone');
+$ramal = filter_input(INPUT_POST, 'ramal');
+$email = filter_input(INPUT_POST, 'email');
 ?>
 
 <form class="form-horizontal collapse" id="form-busca" action="<?= $caminhoTela ?>" method="POST">
@@ -63,6 +65,32 @@ $telefone = filter_input(INPUT_POST, 'telefone');
                             class="form-control input" 
                             value="<?= $telefone ?>"
                             placeholder="Informe o Telefone..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="ramal" class="control-label">Ramal</label>
+                        <input 
+                            type="text" 
+                            name="ramal"
+                            id="ramal"
+                            class="form-control input" 
+                            value="<?= $ramal ?>"
+                            placeholder="Informe o Ramal..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="email" class="control-label">E-mail</label>
+                        <input 
+                            type="text" 
+                            name="email"
+                            id="email"
+                            class="form-control input" 
+                            value="<?= $email ?>"
+                            placeholder="Informe o E-mail..." />
                     </div>
                 </div>
 
