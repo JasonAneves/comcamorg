@@ -135,6 +135,28 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
     (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
     (9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A'),
     (10, 2, 'Eventos', 'imprensa/evento', 'fa fa-calendar-check-o', NULL, 3, '0', 'A');
+    (11, NULL, 'Comcam', 'comcam', 'fa fa-bullhorn', NULL, 2, '0', 'A');
+    (12, 11, 'Telefone', 'comcam/telefone', 'fa fa-phone', NULL, 1, '0', 'A');
+    (13, 11, 'Presidente', 'comcam/presidente', 'fa  fa-user-circle', NULL, 2, '0', 'A');
+    (14, 2, 'Notícia', 'imprensa/noticia', 'fa fa-folder', NULL, 4, '0', 'A');
+    (15, 11, 'Infraestrutura', 'comcam/infraestrutura', 'fa fa-institution', NULL, 3, '0', 'A');
+    (16, 2, 'Informativo', 'imprensa/informativo', 'fa fa-folder-o', NULL, 5, '0', 'A');
+    (17, 2, 'institucional', 'imprensa/institucional', 'fa fa-institution', NULL, 6, '0', 'A');
+    (18, 2, 'Vídeo', 'imprensa/video', 'fa fa-file-video-o', NULL, 7, '0', 'A');
+    (19, 2, 'Link', 'imprensa/link', 'fa fa-folder-o', NULL, 8, '0', 'A');
+    (20, 19, 'Categoria', 'imprensa/link/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A');
+    (21, 19, 'Arquivo', 'imprensa/link/arquivo', 'fa fa-folder-o', NULL, 1, '0', 'A');
+    (22, 11, 'Transparência', 'comcam/transparencia', 'fa fa-folder-o', NULL, 2, '0', 'A');
+    (23, 22, 'Categoria', 'comcam/transparencia/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A');
+    (24, 22, 'Sub-categoria', 'comcam/transparencia/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A');
+    (25, 22, 'Arquivo', 'comcam/transparencia/arquivo', 'fa fa-upload', NULL, 3, '0', 'A');
+    (26, 11, 'Estatuto', 'comcam/estatuto', 'fa fa-folder-o', NULL, 4, '0', 'A');
+    (27, 11, 'Municipios Associados', 'comcam/municipiosassociados', 'fa fa-area-chart', NULL, 5, '0', 'A');
+    (28, 11, 'Equipe', 'comcam/equipe', 'fa fa-users', NULL, 6, '0', 'A');
+    (29, 28, 'Equipe Cargo', 'comcam/equipe/cargo', 'fa fa-address-card', NULL, 1, '0', 'A');
+    (30, 28, 'Cadastro', 'comcam/equipe/cadastro', 'fa fa-address-card', NULL, 2, '0', 'A');
+
+
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
 -- Criando estrutura para tabela controle_menu_usuario
@@ -6241,6 +6263,34 @@ CREATE TABLE IF NOT EXISTS `link` (
   CONSTRAINT `fk_link_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `link_categoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- Criando estrutura para tabela equipe_cargo
+CREATE TABLE IF NOT EXISTS `equipe_cargo` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_equipe_cargo_cliente` (`id_cliente`),
+  CONSTRAINT `fk_equipe_cargo_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `equipe` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `id_cargo` int(10) unsigned DEFAULT NULL,
+  `nome` varchar(255) NOT NULL,
+  `telefone` varchar(14) NOT NULL,
+  `ramal` varchar(14) NULL,
+  `email` varchar(255) NOT NULL,
+  `foto` varchar(255) NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_equipe_cliente` (`id_cliente`),
+  KEY `fk_equipe_cargo` (`id_cargo`),
+  CONSTRAINT `fk_equipe_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_equipe_cargo` FOREIGN KEY (`id_cargo`) REFERENCES `equipe_cargo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 -- Criando estrutura para tabela telefone
 CREATE TABLE IF NOT EXISTS `telefone` (
   `id` INT(10) NOT NULL AUTO_INCREMENT,
@@ -6523,53 +6573,46 @@ CREATE TABLE IF NOT EXISTS `infraestrutura_video` (
     CONSTRAINT `fk_infraestrutura_video_infraestrutura` FOREIGN KEY (`id_infraestrutura`) REFERENCES `infraestrutura` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- Criando estrutura para tabela tran
-CREATE TABLE IF NOT EXISTS `transpare
-  `id` int(10) unsigned NOT NULL AUTO
-  `id_cliente` int(10) unsigned NOT N
-  `descricao` varchar(255) NOT NULL, 
-  `status_registro` char(1) NOT NULL 
-  PRIMARY KEY (`id`),                
-  KEY `fk_transparencia_categoria_cli
-  CONSTRAINT `fk_transparencia_catego
- (`id`) ON DELETE NO ACTION ON UPDATE
+-- Criando estrutura para tabela transparencia_categoria
+CREATE TABLE IF NOT EXISTS `transparencia_categoria` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_transparencia_categoria_cliente` (`id_cliente`),
+  CONSTRAINT `fk_transparencia_categoria_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-                                     
--- Criando estrutura para tabela tran
-CREATE TABLE IF NOT EXISTS `transpare
-  `id` int(10) unsigned NOT NULL AUTO
-  `id_cliente` int(10) unsigned NOT N
-  `id_categoria` int(10) unsigned NOT
-  `descricao` varchar(255) NOT NULL, 
-  `status_registro` char(1) NOT NULL 
-  PRIMARY KEY (`id`),                
-  KEY `fk_transparencia_subcategoria_
-  KEY `fk_transparencia_subcategoria_
-  CONSTRAINT `fk_transparencia_subcat
-`cliente` (`id`) ON DELETE NO ACTION 
-  CONSTRAINT `fk_transparencia_subcat
-`transparencia_categoria` (`id`) ON D
+
+-- Criando estrutura para tabela transparencia_subcategoria
+CREATE TABLE IF NOT EXISTS `transparencia_subcategoria` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `id_categoria` int(10) unsigned NOT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_transparencia_subcategoria_cliente` (`id_cliente`),
+  KEY `fk_transparencia_subcategoria_categoria` (`id_categoria`),
+  CONSTRAINT `fk_transparencia_subcategoria_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_transparencia_subcategoria_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `transparencia_categoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-                                     
--- Criando estrutura para tabela tran
-CREATE TABLE IF NOT EXISTS `transpare
-  `id` int(10) unsigned NOT NULL AUTO
-  `id_cliente` int(10) unsigned NOT N
-  `id_categoria` int(10) unsigned NOT
-  `id_subcategoria` int(10) unsigned 
-  `descricao` varchar(255) NOT NULL, 
-  `arquivo` varchar(255) NOT NULL,   
-  `status_registro` char(1) NOT NULL 
-  PRIMARY KEY (`id`),                
-  KEY `fk_transparencia_cliente` (`id
-  KEY `fk_transparencia_categoria` (`
-  KEY `fk_transparencia_subcategoria`
-  CONSTRAINT `fk_transparencia_client
- DELETE NO ACTION ON UPDATE NO ACTION
-  CONSTRAINT `fk_transparencia_catego
-`transparencia_categoria` (`id`) ON D
-  CONSTRAINT `fk_transparencia_subcat
-`transparencia_subcategoria` (`id`) O
+
+-- Criando estrutura para tabela transparencia
+CREATE TABLE IF NOT EXISTS `transparencia` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `id_categoria` int(10) unsigned NOT NULL,
+  `id_subcategoria` int(10) unsigned DEFAULT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_transparencia_cliente` (`id_cliente`),
+  KEY `fk_transparencia_categoria` (`id_categoria`),
+  KEY `fk_transparencia_subcategoria` (`id_subcategoria`),
+  CONSTRAINT `fk_transparencia_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_transparencia_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `transparencia_categoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_transparencia_subcategoria` FOREIGN KEY (`id_subcategoria`) REFERENCES `transparencia_subcategoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=UTF8;
 
 -- Criando estrutura para tabela transparencia_anexo
@@ -6582,6 +6625,54 @@ CREATE TABLE IF NOT EXISTS `transparencia_anexo` (
     PRIMARY KEY (`id`),
     KEY `FK_transparencia_anexo_transparencia` (`id_transparencia`),
     CONSTRAINT `FK_transparencia_anexo_transparencia` FOREIGN KEY (`id_transparencia`) REFERENCES `transparencia` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela estatuto
+CREATE TABLE IF NOT EXISTS `estatuto` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_estatuto_cliente` (`id_cliente`),
+  CONSTRAINT `fk_estatuto_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=UTF8;
+
+-- Criando estrutura para tabela estatuto_anexo
+CREATE TABLE IF NOT EXISTS `estatuto_anexo` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_estatuto` int(10) unsigned NOT NULL,
+    `descricao` varchar(255) NOT NULL,
+    `arquivo` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_estatuto_anexo_estatuto` (`id_estatuto`),
+    CONSTRAINT `FK_estatuto_anexo_estatuto` FOREIGN KEY (`id_estatuto`) REFERENCES `estatuto` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela municipio_associado
+CREATE TABLE IF NOT EXISTS `municipio_associado` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_cliente` int(10) unsigned NOT NULL,
+  `titulo` varchar(255) NOT NULL,
+  `endereco` varchar(255) NOT NULL,
+  `cep` char(9) NOT NULL,
+  `telefone` varchar(20) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `site` varchar(255) NOT NULL,
+  `mapa` varchar(255) NULL,
+  `brasao` varchar(255) NOT NULL,
+  `prefeito` varchar(255) NOT NULL,
+  `prefeito_sexo` char(1) NOT NULL,
+  `prefeito_foto` varchar(255) NOT NULL,
+  `vice` varchar(255) NOT NULL,
+  `vice_sexo` char(1) NOT NULL,
+  `vice_foto` varchar(255) NOT NULL,
+  `localizacao` varchar(255) NOT NULL,
+  `artigo` text DEFAULT NULL,
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `FK_municipio_associado_cliente` (`id_cliente`),
+  CONSTRAINT `FK_municipio_associado_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 

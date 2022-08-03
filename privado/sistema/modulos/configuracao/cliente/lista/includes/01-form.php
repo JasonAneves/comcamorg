@@ -160,7 +160,7 @@
                     <div class="col-sm-12 form-group">
                         <label for="email" class="control-label">E-mail</label>
                             <input 
-                                type="text" 
+                                type="email" 
                                 name="email" 
                                 id="email" 
                                 value="<?= $object['email'] ?>" 
