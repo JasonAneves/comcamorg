@@ -155,7 +155,9 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
     (28, 11, 'Equipe', 'comcam/equipe', 'fa fa-users', NULL, 6, '0', 'A'),
     (29, 28, 'Equipe Cargo', 'comcam/equipe/cargo', 'fa fa-address-card', NULL, 1, '0', 'A'),
     (30, 28, 'Cadastro', 'comcam/equipe/cadastro', 'fa fa-address-card', NULL, 2, '0', 'A'),
-    (31, 11, 'Copa Comcam', 'comcam/copacomcam', 'fa fa-soccer-ball-o', NULL, 7, '0', 'A')
+    (31, 11, 'Copa Comcam', 'comcam/copacomcam', 'fa fa-soccer-ball-o', NULL, 7, '0', 'A'),
+    (32, 11, 'Comunicação Social', 'comcam/comunicacaosocial', 'fa  fa-volume-up', NULL, 8, '0', 'A')
+
 
 
 
@@ -6601,6 +6603,32 @@ CREATE TABLE IF NOT EXISTS `copa_comcam_foto` (
     CONSTRAINT `fk_copa_comcam_foto_copa_comcam1` FOREIGN KEY (`id_artigo`) REFERENCES `copa_comcam` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- Criando estrutura para tabela comunicacao_social
+CREATE TABLE IF NOT EXISTS `comunicacao_social` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `descricao` varchar(255) NOT NULL,
+    `link_aplicativo` varchar(255) NULL,
+    `artigo` text NOT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_comunicacao_social_cliente` (`id_cliente`),
+    CONSTRAINT `FK_comunicacao_social_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Criando estrutura para tabela comunicacao_social_foto
+CREATE TABLE IF NOT EXISTS `comunicacao_social_foto` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_artigo` int(10) unsigned NOT NULL,
+    `ordem` int(11) DEFAULT NULL,
+    `credito` varchar(255) DEFAULT NULL,
+    `legenda` varchar(255) DEFAULT NULL,
+    `foto` varchar(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `fk_comunicacao_social_foto_comunicacao_social1_idx` (`id_artigo`),
+    CONSTRAINT `fk_comunicacao_social_foto_comunicacao_social1` FOREIGN KEY (`id_artigo`) REFERENCES `comunicacao_social` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 -- Criando estrutura para tabela transparencia_categoria
 CREATE TABLE IF NOT EXISTS `transparencia_categoria` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
@@ -6701,6 +6729,17 @@ CREATE TABLE IF NOT EXISTS `municipio_associado` (
   PRIMARY KEY (`id`),
   KEY `FK_municipio_associado_cliente` (`id_cliente`),
   CONSTRAINT `FK_municipio_associado_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `procuradoria_juridica` (
+    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+    `id_cliente` int(10) unsigned NOT NULL,
+    `titulo` varchar(255) NOT NULL,
+    `artigo` text NOT NULL,
+    `status_registro` char(1) NOT NULL DEFAULT 'A',
+    PRIMARY KEY (`id`),
+    KEY `FK_procuradoria_juridica_cliente` (`id_cliente`),
+    CONSTRAINT `FK_procuradoria_juridica_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 
