@@ -1,3 +1,92 @@
+
+
+<?php
+
+$qryNoticia = Conexao::chamar()->prepare("SELECT id, titulo, artigo
+                                         FROM noticia
+                                        WHERE tipo = :tipo
+                                          AND status_registro = :status_registro 
+                                          AND id_cliente = :id_cliente 
+                                     ORDER BY id DESC 
+                                        LIMIT 4");
+
+$qryNoticia->bindValue("status_registro", 'A', PDO::PARAM_STR);
+$qryNoticia->bindValue("tipo", 'F', PDO::PARAM_STR);
+$qryNoticia->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
+$qryNoticia->execute();
+
+$noticia = $qryNoticia->fetchAll(PDO::FETCH_ASSOC);
+
+
+
+
+if (count($noticia) > 0) {
+    $vetor_destaque = array();
+    $indice = 0;
+    while ($indice < count($noticia)) {
+
+        $vetor_destaque[$indice]['link'] = $CAMINHO . "/noticia?id=" . $noticia[$indice]['id'];
+        $vetor_destaque[$indice]['id'] = $noticia[$indice]['id'];
+        $vetor_destaque[$indice]['titulo'] = $noticia[$indice]['titulo'];
+        $foto = Conexao::chamar()->prepare("SELECT foto, 
+                                               legenda
+                                          FROM noticia_foto
+                                         WHERE id_noticia = :id_noticia 
+                                      ORDER BY ordem  
+                                        LIMIT 2");
+        $foto->bindValue("id_noticia", $noticia[$indice]['id'], PDO::PARAM_STR);
+        $foto->execute();
+
+        $noticiaFoto = $foto->fetch(PDO::FETCH_ASSOC);
+        $vetor_destaque[$indice]['foto'] = $noticiaFoto['foto'];
+        $vetor_destaque[$indice]['legenda'] = $noticiaFoto['legenda'];
+        $indice++;
+    }
+}
+
+$qryNoticiaUltimas = Conexao::chamar()->prepare("SELECT id, titulo
+                                         FROM noticia
+                                        WHERE tipo = :tipo
+                                          AND status_registro = :status_registro 
+                                          AND id_cliente = :id_cliente 
+                                     ORDER BY id DESC 
+                                        LIMIT 4");
+
+$qryNoticiaUltimas->bindValue("status_registro", 'A', PDO::PARAM_STR);
+$qryNoticiaUltimas->bindValue("tipo", 'U', PDO::PARAM_STR);
+$qryNoticiaUltimas->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
+$qryNoticiaUltimas->execute();
+
+$noticiaUltimas = $qryNoticiaUltimas->fetchAll(PDO::FETCH_ASSOC);
+
+
+if (count($noticiaUltimas) > 0) {
+    $vetor_ultimas = array();
+    $indices = 0;
+    while ($indices < count($noticiaUltimas)) {
+
+        $vetor_ultimas[$indices]['link'] = $CAMINHO . "/noticia?id=" . $noticiaUltimas[$indices]['id'];
+        $vetor_ultimas[$indices]['id'] = $noticiaUltimas[$indices]['id'];
+        $vetor_ultimas[$indices]['titulo'] = $noticiaUltimas[$indices]['titulo'];
+        $foto = Conexao::chamar()->prepare("SELECT foto, 
+                                               legenda
+                                            FROM noticia_foto
+                                            WHERE id_noticia = :id_noticia 
+                                            ORDER BY ordem  
+                                            LIMIT 4");
+        $foto->bindValue("id_noticia", $noticiaUltimas[$indices]['id'], PDO::PARAM_STR);
+        $foto->execute();
+
+        $noticiaFotosUltimas = $foto->fetch(PDO::FETCH_ASSOC);
+        $vetor_ultimas[$indices]['foto'] = $noticiaFotosUltimas['foto'];
+        $vetor_ultimas[$indices]['legenda'] = $noticiaFotosUltimas['legenda'];
+        $indices++;
+    }
+}
+
+?>
+
+
 <section class="noticia-geral">
     <div class="container">
         <div class="titulo-noticia-destaque">
@@ -5,14 +94,14 @@
             <h2>Destaque</h2>
         </div>
         <div class="titulo-noticia">
-            <h1>Presidente da Comcam se diz indignado com negativa do MS para prorrogação do zoneamento agrícola</h1>
+            <h1><?= $noticia[0]['titulo']  ?></h1>
         </div>
         <div class="noticia d-flex">
             <div class="noticia-foto">
-                <img src="<?= $CAMINHO ?>/assets/images/foto-noticia.png" alt="">
+                <img src="<?= $CAMINHOIMG ?>/<?= $vetor_destaque[0]['foto'] ?>" alt="">
             </div>
             <div class="noticia-artigo">
-                <span>O presidente da Comcam, Leandro Cesar de Oliveira, prefeito de Araruna, disse que recebeu com indignação a resposta com a negativa do Ministério da Agricultura conta a prorrogação do zoneamento agrícola para plantio do milho safrinha, por mais 10 dias, nas cidades de Altamira do Paraná, Araruna, Campina da Lagoa, Mamborê, Nova Cantu, Peabiru, Campo Mourão, Corumbataí do Sul, Farol, Juranda, Luiziana e Roncador. Nestas cidades os produtores têm até esta segunda-feira (28) para concluir o plantio, mesmo com as condições climatológicas desfavoráveis (seca).</span>
+                <span><?= mb_strimwidth($noticia[0]['artigo'], 0, 600, "...")  ?></span>
             </div>
         </div>
     </div>
@@ -36,4 +125,32 @@
             </div>
         </div>
     </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="ultimas-noticias">
+            <div class="ultimas-titulo">
+                <h1>Útimas&nbsp;</h1>
+                <h2>Nóticias</h2>
+            </div>
+            <?php foreach($vetor_ultimas as $ultimas) {  ?>
+            <div class="ultimas-cards col-lg-3 col-md-4 col-sm-4 col-xs-12">
+                <div class="ultimas-titulo  d-flex flex-column ">
+                    <img class="img-responsive" src="<?= $CAMINHOIMG ?>/<?= $ultimas['foto'] ?>" alt="">
+                    <span><?= $ultimas['titulo'] ?></span>
+                </div>
+            </div>
+            <?php } ?>
+        </div>
+    </div>
+ <?php   if (count($vetor_ultimas) > 3) { ?>
+    <div class="botao-ver-todos-eventos">
+            <a href="<?= $CAMINHO ?>agenda-eventos/">
+                <div class="ver-todo botao col-xs-3 col-lg-3 alinha-center acessibilidade">
+                    ACESSAR TODAS AS NOTÍCIAS
+            </a>
+        </div>
+    </div>
+    <?php } ?>
 </section>

@@ -1,0 +1,66 @@
+#owl-municipio {
+    padding: 60px 0;
+}
+
+.titulo-municipios {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.titulo-municipios h1 {
+    font: italic normal 300 36px/48px Segoe UI;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+    color: #000000;
+}
+
+.titulo-municipios h2 {
+    font: italic normal 600 36px/48px Segoe UI;
+    letter-spacing: -1.8px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+    color: #0a0a0a;
+}
+
+.titulo-municipios h1::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 99px;
+    height: 3px;
+    background: #3C61A7;
+    bottom: 0;
+    left: 243px;
+}
+
+
+.foto-card-municipios img {
+    width: 136px !important;
+    height: 121px !important;
+}
+
+
+@media(max-width: 375px) {
+    .titulo-municipios {
+        flex-direction: column;
+    }
+
+    .titulo-municipios h1 {
+        padding: 0;
+        margin: 0;
+    }
+
+    .titulo-municipios h1::after{
+        bottom: -104px;
+        left: 98px;
+    }
+}

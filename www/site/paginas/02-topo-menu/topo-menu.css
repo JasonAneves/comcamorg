@@ -19,6 +19,11 @@
     grid-gap: 4rem;
 }
 
+.navbar-nav{
+    display: flex !important;
+    flex-direction: row !important;
+}
+
 .dropdown-toggle {
     padding: 0;
 }
@@ -203,6 +208,12 @@
     .close {
         right: -110px;
         top: -26px;
+    }
+    .navbar{
+        justify-content: center !important;
+    }
+    .navbar-nav {
+        flex-direction: column !important;
     }
 }
 
