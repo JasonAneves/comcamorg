@@ -88,6 +88,8 @@
 	<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
 	<link rel="icon" href="<?= $CAMINHO ?>assets/images/favicon.png" type="image/x-icon" />
+	<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/r/bs-3.3.5/jq-2.1.4,dt-1.10.8/datatables.min.css" />
 	<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css"> -->
@@ -102,6 +104,9 @@
 	<link rel="stylesheet" type="text/css" href="<?= $CAMINHO ?>assets/css/flashy.min.css">
 	<!-- /end css lightbox -->
 	<link rel="stylesheet" type="text/css" href="<?= $CAMINHO; ?>assets/css/styles.css" />
+	<link href="path/to/lightbox.css" rel="stylesheet" />
+	
+
 	<!-- ACESSIBILIDADE -->
 	<link rel="alternate stylesheet" href="<?= $CAMINHO ?>assets/css/escuro.css" title="2">
 	<link rel="alternate stylesheet" href="<?= $CAMINHO ?>assets/css/claro.css" title="1">
@@ -117,6 +122,7 @@
 	<script type="text/javascript" src="<?= $CAMINHO ?>assets/js/bootstrap.min.js"></script>
 	<script type="text/javascript" src="<?= $CAMINHO ?>assets/js/bootstrap-dropdownhover.min.js"></script>
 	<script type="text/javascript" src="<?= $CAMINHO ?>assets/js/jquery.noty.packaged.js"></script>
+	<script src="path/to/lightbox.js"></script>
 	<script>
 		function alerta(link, mensagem, tipo) {
 			noty({
@@ -132,6 +138,13 @@
 			});
 		}
 	</script>
+	
+<script>
+    lightbox.option({
+      'resizeDuration': 200,
+      'wrapAround': true
+    })
+</script>
 
 </head>
 
@@ -147,13 +160,13 @@
 	?>
 	<footer>
 		<?php
-		include "paginas/11-rodape/rodape.php";
+		include "paginas/13-localizacao/localizacao.php";
+		include "paginas/14-rodape/rodape.php";
 		?>
 	</footer>
 	<script type="text/javascript" src="<?= $CAMINHO ?>assets/js/lightbox.js"></script>
 	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/ekko-lightbox/4.0.1/ekko-lightbox.min.js"></script>
 	<!-- <script type="text/javascript" src="<?= $CAMINHO ?>assets/js/owl.carousel.min.js"></script> -->
-
 	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery.maskedinput/1.4.1/jquery.maskedinput.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 	<script type="text/javascript" src="assets/js/jquery.flashy.min.js"></script>

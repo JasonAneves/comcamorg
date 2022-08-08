@@ -311,6 +311,22 @@ function formata_data($data)
     return $dt;
 }
 
+function formata_data_simples($data)
+{
+
+    if (!empty($data)) {
+
+        $dat = explode("-", $data);
+        $dt = $dat[2] . "</span>" .  "<br>" . "<span class='calendario-mes'>" .  $dat[1] . "</span>" ;
+
+    } else {
+
+        $dt = "";
+
+    }
+
+    return $dt;
+}
 
 
 function formata_data_sem_ano($data)

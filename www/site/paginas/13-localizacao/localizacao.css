@@ -1,0 +1,72 @@
+.titulo-localizacao {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.titulo-localizacao h1 {
+    font: italic normal 300 36px/48px Segoe UI;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+    color: #ffffff;
+}
+
+.titulo-localizacao h2 {
+    font: italic normal 600 36px/48px Segoe UI;
+    letter-spacing: -1.8px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+    color: #ffffff;
+}
+
+.titulo-localizacao h1::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 99px;
+    height: 3px;
+    background: #ffffff;
+    bottom: 0;
+    left: 46px;
+}
+
+.localizacao-geral {
+    background-color: #3F4E55;
+}
+
+.localizcao-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 40px 0;
+}
+
+li {
+    list-style-type: none;
+}
+
+.infos i {
+    margin-right: 12px;
+}
+
+.infos li {
+    font: normal normal 300 14px/21px Roboto;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+@media(max-width: 768px){
+    .localizcao-info{
+        flex-direction: column;
+        grid-gap: 6rem;
+    }
+}

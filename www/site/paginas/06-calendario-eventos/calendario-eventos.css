@@ -1,0 +1,283 @@
+.titulo-calendario {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.titulo-calendario h1 {
+    font: italic normal 300 36px/48px Segoe UI;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.titulo-calendario h2 {
+    font: italic normal 600 36px/48px Segoe UI;
+    letter-spacing: -1.8px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.titulo-calendario h1::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 99px;
+    height: 3px;
+    background: #3C61A7;
+    bottom: 0;
+    left: 47px;
+}
+
+.data-calendario {
+    width: 135px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font: normal normal bold 64px/26px Roboto;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    padding: 20px;
+}
+
+.card-calendario {
+    align-items: center;
+    width: 470px;
+    margin-bottom: 20px;
+   
+}
+
+.calendaro-geral {
+    background-color: #EFEFEF;
+    padding: 20px 0;
+}
+
+.evento h1 {
+    font: normal normal 900 24px/30px Roboto;
+    letter-spacing: 0px;
+    color: #3C61A7;
+    padding: 0 20px;
+    transition: 0.3s ease-in-out;
+}
+
+.evento p {
+    font: normal normal 300 14px/21px Roboto;
+    letter-spacing: 0px;
+    color: #3F4E55;
+    padding: 0 20px;
+    transition: 0.3s ease-in-out;
+}
+
+.evento {
+    background: #fff;
+    height: 150px;
+    /* max-width: 370px; */
+    padding: 10px;
+    transition: 0.3s ease-in-out;
+}
+
+.calendario-mes {
+    font: normal normal 100 64px/25px Roboto;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+}
+
+.index_calendario_0{
+    background-color: #BDC8DD;
+}
+
+.index_calendario_1{
+    background-color: #68E576
+}
+
+.index_calendario_2{
+    background-color: #768186
+}
+
+.index_calendario_3{
+    background-color: #748DBE
+}
+
+.index_calendario_4{
+    background-color: #2BDD3E
+}
+
+.index_calendario_5{
+    background-color: #E4EA61;
+}
+
+.index_calendario_6{
+    background-color: #3C61A7
+}
+
+.index_calendario_7{
+    background-color: #3F4E55
+}
+
+.index_calendario_8{
+    background-color: #3F4E55
+}
+
+.card-calendario:hover .hover-eventos_0{
+    background-color: #BDC8DD;
+}
+
+.card-calendario:hover .hover-eventos_1{
+    background-color: #68E576;
+}
+.card-calendario:hover .hover-eventos_2{
+    background-color: #768186;
+}
+.card-calendario:hover .hover-eventos_3{
+    background-color: #748DBE;
+}
+.card-calendario:hover .hover-eventos_4{
+    background-color: #2BDD3E
+}
+.card-calendario:hover .hover-eventos_5{
+    background-color: #E4EA61;
+}
+.card-calendario:hover .hover-eventos_6{
+    background-color: #3C61A7;
+}
+.card-calendario:hover .hover-eventos_7{
+    background-color: #3F4E55
+}
+
+.card-calendario:hover .hover-eventos_8{
+    background-color: #BDC8DD;
+}
+
+.card-calendario:hover h1{
+    color: #fff;
+}
+
+.card-calendario:hover p{
+    color: #fff;
+}
+
+.botao-ver-todos-eventos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    margin-top: 115px;
+  }
+  
+  .botao-ver-todos-eventos div a {
+    font: normal normal bold 15px/45px Roboto;
+    letter-spacing: 0.75px;
+    color: #fff;
+    letter-spacing: 1.99px;
+  }
+
+  .ver-todo {
+    padding: 10px 25px;
+    font-family: "Lato", sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+    width: 393px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background-color: #3F4E55
+    
+  }
+  
+  .botao:after {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s ease;
+    -webkit-transform: scale(0.1);
+    transform: scale(0.1);
+  }
+
+  .ver-todo a {
+      transition: all 0.5s ease-out;
+  }
+
+  .ver-todo:hover a{
+    color: #ffffff;
+  }
+  
+  .botao:hover {
+    color: #ffffff;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  .botao:hover:after {
+    background: #363f49;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  
+  .botao-ver-todos-eventos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    margin-top: 115px;
+  }
+  
+  .botao-ver-todos-eventos div a {
+    font: normal normal bold 15px/45px Roboto;
+    letter-spacing: 0.75px;
+    color: #fff;
+    letter-spacing: 1.99px;
+  }
+
+
+
+
+
+  
+
+@media(max-width: 425px){
+    .evento{
+        height: 250px;
+    }
+    .data-calendario{
+        height: 250px;
+    }
+}
+
+@media(max-width: 375px){
+    .evento {
+        height: 328px;
+    }
+    .data-calendario {
+        height: 328px;
+    }
+    .evento h1 {
+        font: normal normal 900 16px/27px Roboto;
+    }
+}
+
+@media(max-width: 320px){
+    .card-calendario{
+        padding: 0 !important;
+    }
+
+    .evento{
+        width: 160px;
+    }
+}

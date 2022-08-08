@@ -67,8 +67,10 @@ $(document).ready(function() {
 //     });
 //   });
 
+
+
 $(document).ready(function(){
-  $(".owl-banner").owlCarousel({
+  $("#owl-banner").owlCarousel({
       navigation: true,
       nav: true,
       navText: ["<img class='img-responsive' src='assets/images/setaBannerEsquerda.svg' aria-hidden='true'>", "<img class='img-responsive' src='assets/images/setaBannerDireita.svg' aria-hidden='true'>"],
@@ -102,6 +104,41 @@ $(document).ready(function(){
           }
       }
   });
+});
+
+$(document).ready(function(){
+    $("#owl-municipio").owlCarousel({
+        navigation: false,
+        nav: false,
+        autoplay:true,
+        slideBy: 1,
+        dots:false,
+        margin: 0,
+        loop: true,
+        responsive: {
+            320: {
+                items: 2
+            },
+            375: {
+                items: 2
+            },
+            425: {
+                items: 3
+            },
+            550: {
+                items: 1
+            },  
+            768: {
+                items: 3
+            },
+            1024: {
+                items: 5
+            },
+            1201: {
+                items: 5
+            }
+        }
+    });
 });
 
 $(document).ready(function(){
@@ -223,4 +260,47 @@ function changeFunc() {
     document.querySelector('#check').style.display = "none";
     }
 }
+
+
+//BARRA DE PROGREÇO PARA LEVAR PRO TOPO
+
+(function($) { "use strict";
+
+	$(document).ready(function(){"use strict";
+		
+		var progressPath = document.querySelector('.barra-progresso path');
+		var pathLength = progressPath.getTotalLength();
+		progressPath.style.transition = progressPath.style.WebkitTransition = 'none';
+		progressPath.style.strokeDasharray = pathLength + ' ' + pathLength;
+		progressPath.style.strokeDashoffset = pathLength;
+		progressPath.getBoundingClientRect();
+		progressPath.style.transition = progressPath.style.WebkitTransition = 'stroke-dashoffset 10ms linear';		
+		var updateProgress = function () {
+			var scroll = $(window).scrollTop();
+			var height = $(document).height() - $(window).height();
+			var progress = pathLength - (scroll * pathLength / height);
+			progressPath.style.strokeDashoffset = progress;
+		}
+		updateProgress();
+		$(window).scroll(updateProgress);	
+		var offset = 50;
+		var duration = 550;
+		$(window).on('scroll', function() {
+			if ($(this).scrollTop() > offset) {
+				$('.barra-progresso').addClass('active-progress');
+			} else {
+				$('.barra-progresso').removeClass('active-progress');
+			}
+		});				
+		$('.barra-progresso').on('click', function(event) {
+			event.preventDefault();
+			$('html, body').animate({scrollTop: 0}, duration);
+			return false;
+		})
+		
+		
+	});
+	
+})($); 
+
 

@@ -360,7 +360,7 @@ function formata_data_banco($data)
 	$data = trim($data);
 	if ($data != "") {
 		$dat = explode("/", $data);
-		$dt = $dat[2] . "-" . $dat[1] . "-" . $dat[0];
+		$dt = $dat[2] . $dat[1] .  $dat[0];
 	}
 	return $dt ?? null;
 }
