@@ -112,7 +112,7 @@
 }
 
 .botao-downloads:hover:after {
-    background: #363f49;
+    background: #19395e;
     -webkit-transform: scale(1);
     transform: scale(1);
 }

@@ -153,7 +153,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
                                     if ($anexos['id_subcategoria'] == "") { ?>
                                 
                                     <div class="card-body card-downloads">
-                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank" download>
+                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-download" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>
@@ -187,7 +187,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
                             <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-download" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion" style="">
                                 <?php foreach ($buscaDownloadAnexos as $indexAnexos => $anexos) { ?>
                                     <div class="card-body">
-                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank" download>
+                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-download" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>

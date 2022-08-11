@@ -38,6 +38,7 @@ if($servico == 'alterar') {
 	$object['artigo'] = '';
 	$object['observacao'] = '';
 	$object['foto'] = '';
+	$object['destaque'] = '';
 }
 
 $tabelaFoto = "evento_foto";

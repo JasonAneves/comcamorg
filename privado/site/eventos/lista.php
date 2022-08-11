@@ -1,4 +1,4 @@
-<div class="row" style="margin:0;">
+
     <div class="container" style="min-height: 500px;">
 
         <?php

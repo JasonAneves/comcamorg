@@ -157,6 +157,8 @@
     padding: 10px 0;
 }
 
+
+
 @media(max-width: 768px) {
     .topo-logo-busca {
         flex-direction: column;

@@ -1,7 +1,8 @@
 <section class="geral-topo">
     <div class="container topo-logo">
         <div class="topo-logo-busca">
-            <div class="logo-carlopolis col-lg- col-md-4">
+            <div class="logo-carlopolis col-lg- col-md-4"  uk-scrollspy="cls: uk-animation-slide-left; delay: 500; repeat: false">
+>
                 <a href="<?= $CAMINHO ?>">
                     <img src="<?= $CAMINHO ?>/assets/images/logo-comcam.svg" alt="COMCAM">
                 </a>
@@ -9,7 +10,7 @@
             <div class="busca-topo col-lg-5 col-md-6">
                 <div class="busca-redes">
 
-                    <div id="conteudo-pesquisa" class="col-lg-12 col-md-12" uk-scrollspy="cls: uk-animation-slide-left; delay: 800; repeat: false">
+                    <div id="conteudo-pesquisa" class="col-lg-12 col-md-12" uk-scrollspy="cls: uk-animation-slide-right; delay: 500; repeat: false">
 
                         <form name="buscanews" method="POST" action="<?= $CAMINHO ?>pesquisa/">
                             <div class="input-group">
@@ -34,5 +35,6 @@
         </svg>
     </div>
 
+    
 </section>
 

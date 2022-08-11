@@ -17,33 +17,33 @@
                     </li>
 
                     <li class="acessbilidade dropdown">
-                        <a href="<?= $CAMINHO ?>noticias" class="acessbilidade">A INSTITUIÇÃO
+                        <a href="<?= $CAMINHO ?>institucional/" class="acessbilidade">A INSTITUIÇÃO
                         </a>
                     </li>
 
 
                     <li class="acessbilidade dropdown">
-                        <a href="<?= $CAMINHO ?>guia-estabelecimento" class="acessbilidade" >NOTÍCIAS
+                        <a href="<?= $CAMINHO ?>noticias/" class="acessbilidade" >NOTÍCIAS
                         </a>
                     </li>
 
 
                     <li class="dropdown">
-                            <a href="<?= $CAMINHO ?>agenda-eventos" class="acessbilidade">EVENTOS
+                            <a href="<?= $CAMINHO ?>eventos/" class="acessbilidade">EVENTOS
                         </a>
                     </li>
 
                     <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>eventos">FOTOS
+                        <a href="<?= $CAMINHO ?>galeria-fotos/">FOTOS
                         </a>
                     </li>
 
                     <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>roteiro">LINKS
+                        <a href="<?= $CAMINHO ?>links/">LINKS
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>casas-veraneio">DOWNLOAD
+                        <a href="<?= $CAMINHO ?>downloads/">DOWNLOAD
                         </a>
                     </li>
                     <li class="dropdown">
@@ -51,7 +51,7 @@
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>links">FALE CONOSCO
+                        <a href="#fale-conosco-ancora">FALE CONOSCO
                         </a>
                     </li>
                     <li class="dropdown">

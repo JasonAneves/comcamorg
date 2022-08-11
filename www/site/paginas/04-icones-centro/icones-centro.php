@@ -1,7 +1,7 @@
 <section class="icones-centro-geral">
   <div class="container div-icones-centro acessibilidade">
     <div class="icones-centros">
-      <div class="div-icones ico-1">
+      <div class="div-icones ico-1" uk-scrollspy="cls: uk-animation-slide-bottom; repeat: false" >
         <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973">
           <div class="div-icone">
             <img src="<?= $CAMINHO ?>/assets/images/transparencia.png" alt="Transpar&ecirc;cia" target="__blank">

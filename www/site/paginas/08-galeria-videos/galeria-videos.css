@@ -72,7 +72,7 @@
 }
 
 .highlight_strip_item img{
-    width: 90px;
+    max-width: 90px;
 }
 
 .galeria-desc-video {
@@ -147,7 +147,7 @@
     transform: scale(1);
   }
   .botao-videos:hover:after {
-    background: #363f49;
+    background: #224c7c;
     -webkit-transform: scale(1);
     transform: scale(1);
   }
