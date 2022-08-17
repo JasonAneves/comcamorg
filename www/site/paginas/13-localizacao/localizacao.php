@@ -1,6 +1,6 @@
 <section class="localizacao-geral">
     <div class="container">
-        <div class="titulo-localizacao">
+        <div class="titulo-localizacao" id="localizacao">
             <h1>Locali</h1>
             <h2>zação</h2>
         </div>

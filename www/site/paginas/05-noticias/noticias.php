@@ -112,7 +112,7 @@ if (count($noticiaUltimas) > 0) {
     <div class="container">
         <div class="imagem-geral d-flex">
             <div class="imagem-copa" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 600; repeat: false">
-                <a href="">
+                <a href="<?= $CAMINHO ?>copa-comcam/">
                     <img class="copa-cocam" src="<?= $CAMINHO ?>assets/images/copa-cocam.png" alt="Copa Comcam">
                     <img class="seta-copa" src="<?= $CAMINHO ?>assets/images/seta-copa.svg" alt="">
                 </a>

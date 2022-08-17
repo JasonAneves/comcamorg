@@ -92,7 +92,7 @@
 
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/r/bs-3.3.5/jq-2.1.4,dt-1.10.8/datatables.min.css" />
-	<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css"> -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
 	<link rel="stylesheet" href="<?= $CAMINHO ?>assets/css/lightbox.css">
 	<link rel="stylesheet" href="<?= $CAMINHO ?>assets/css/animate.min.css">
 	<link rel="stylesheet" href="<?= $CAMINHO ?>assets/css/bootstrap-dropdownhover.min.css">

@@ -55,7 +55,7 @@
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>downloads">LOCALIZAÇÃO
+                        <a href="#localizacao">LOCALIZAÇÃO
                         </a>
                     </li>
                 </ul>

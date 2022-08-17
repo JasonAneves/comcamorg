@@ -12,8 +12,6 @@ $stEvento->bindValue("destaque", 'S', PDO::PARAM_STR);
 $stEvento->execute();
 $objEvento = $stEvento->fetchAll(PDO::FETCH_ASSOC);
 
-
-$vetor_galeria = array();
 $indice = 0;
 
 while ($indice < count($objEvento)) {
@@ -36,6 +34,8 @@ while ($indice < count($objEvento)) {
 
 $contador = 5;
 
+
+if (count($objEvento) > 0) {
 ?>
 
 
@@ -51,7 +51,7 @@ $contador = 5;
           <span>Galeria de Fotos</span>
         </div>
         <div class="descricao-galeria">
-          <p>Cras malesuada, felis placerat convallis suscipit, quam sapien molestie ligula, vel pulvinar eros diam quis massa. Morbi velit ante, sodales</p>
+          <p><?= $objEvento[0]['titulo'] ?></p>
         </div>
       </div>
       <div class="galeria col-lg-10 no-padding">
@@ -72,3 +72,5 @@ $contador = 5;
     </div>
   </div>
 </section>
+
+<?php } ?>

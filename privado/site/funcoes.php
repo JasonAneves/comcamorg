@@ -406,6 +406,12 @@ function idVideo($video) {
     return $array['v'];
 }
 
+function idMaps($html){
+	$html = '<iframe src="https://www.google.com/maps/d/embed?mid=12ECwgUiQPMTqebkaNo-0KLbDwPMeUskHUxmR" width="100%" height="400" frameborder="0"></iframe>';
+		preg_match('/mid=([A-Za-z0-9-]+)/', $html, $matches);
+		
+}
+
 function video($link) {
 
     //Por: Jonathan Rodrigues Carvalho - 03/03/2014
@@ -516,6 +522,9 @@ function pag($d) {
         "programacao" => "programacao/lista.php",
         "galeria-foto" => "galeria-foto/lista.php",
         "galeria-videos" => "galeria-videos/lista.php",
+        "municipios-associados" => "municipios-associados/lista.php",
+        "presidente" => "presidente/lista.php",
+        "equipe" => "equipe/lista.php",
     );
     if (array_key_exists(trim($d), $ar)) {
         return $ar[$d];

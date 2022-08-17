@@ -14,13 +14,13 @@
             <p class="acessibilidade">Diretoria</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/index.php?sessao=3f038e760d3m3f&id_cliente=11973" target="__blank">
+        <a href="<?= $CAMINHO ?>infraestrutura/" target="__blank">
           <div class="div-icone adm-financas">
             <img src="<?= $CAMINHO ?>/assets/images/infra-estrutura.png" alt="Infra-estrutura">
             <p class="acessibilidade">Infra-estrutura</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=90167afbcclj90&ntipo=3,4,5,18,19,20,22,23,32" target="__blank">
+        <a href="<?= $CAMINHO ?>estatuto/" target="__blank">
           <div class="div-icone servicos">
             <img src="<?= $CAMINHO ?>/assets/images/estatuto.png" alt="Estatuto">
             <p class="acessibilidade">Estatuto</p>
@@ -29,13 +29,13 @@
         <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/ex-presidente.png" alt="Prefeitos">
-            <p class="acessibilidade">Prefeitos</p>
+            <p class="acessibilidade">Ex-Presidentes</p>
           </div>
         </a>
         <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/prefeitos.png" alt="Concursos">
-            <p class="acessibilidade">Concursos</p>
+            <p class="acessibilidade">Prefeitos</p>
           </div>
         </a>
         <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">

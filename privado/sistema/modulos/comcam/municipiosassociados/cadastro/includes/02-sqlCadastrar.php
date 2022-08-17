@@ -5,8 +5,7 @@ try {
 
 	$stArquivo = Conexao::chamar()->prepare("SELECT prefeito_foto, 
 													vice_foto,
-													brasao,
-													mapa
+													brasao
 											   FROM municipio_associado
 											  WHERE id = :id
 												AND status_registro = :status_registro");
@@ -36,12 +35,6 @@ try {
 		$brasao = $buscaArquivo['brasao'];
 	}
 
-	$up = new Uploader('mapa');
-	$up->setDirectory("$caminhoUploadImagem/$idCliente/");
-	$mapa = $up->uploadFile();
-	if ($mapa == '') {
-		$mapa = $buscaArquivo['mapa'];
-	}
 
 	if(empty($id)) {
 		$stCadastro = Conexao::chamar()->prepare("INSERT INTO municipio_associado 
@@ -52,7 +45,6 @@ try {
 															  telefone = :telefone,
 															  email = :email,
 															  site = :site,
-															  mapa = :mapa,
 															  brasao = :brasao,
 															  prefeito = :prefeito,
 															  prefeito_sexo = :prefeito_sexo,
@@ -70,7 +62,6 @@ try {
 		$stCadastro->bindValue("telefone", $telefone, PDO::PARAM_STR);
 		$stCadastro->bindValue("email", $email, PDO::PARAM_STR);
 		$stCadastro->bindValue("site", $site, PDO::PARAM_STR);
-		$stCadastro->bindValue("mapa", $mapa, PDO::PARAM_STR);
 		$stCadastro->bindValue("brasao", $brasao, PDO::PARAM_STR);
 		$stCadastro->bindValue("prefeito", $prefeito, PDO::PARAM_STR);
 		$stCadastro->bindValue("prefeito_sexo", $prefeito_sexo, PDO::PARAM_STR);
@@ -97,7 +88,6 @@ try {
 													 telefone = :telefone,
 													 email = :email,
 													 site = :site,
-													 mapa = :mapa,
 													 brasao = :brasao,
 													 prefeito = :prefeito,
 													 prefeito_sexo = :prefeito_sexo,
@@ -117,7 +107,6 @@ try {
 		$stCadastro->bindValue("telefone", $telefone, PDO::PARAM_STR);
 		$stCadastro->bindValue("email", $email, PDO::PARAM_STR);
 		$stCadastro->bindValue("site", $site, PDO::PARAM_STR);
-		$stCadastro->bindValue("mapa", $mapa, PDO::PARAM_STR);
 		$stCadastro->bindValue("brasao", $brasao, PDO::PARAM_STR);
 		$stCadastro->bindValue("prefeito", $prefeito, PDO::PARAM_STR);
 		$stCadastro->bindValue("prefeito_sexo", $prefeito_sexo, PDO::PARAM_STR);

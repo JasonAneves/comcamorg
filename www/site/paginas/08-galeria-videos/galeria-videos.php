@@ -67,7 +67,7 @@ $contador = 5;
 
     </div>
     <div class="botao-ver-todos-videos">
-        <a href="<?= $CAMINHO ?>agenda-videos/">
+        <a href="<?= $CAMINHO ?>galeria-videos/">
             <div class="ver-todo-videos botao-videos col-xs-3 col-lg-3 alinha-center acessibilidade">
                 VISITAR GALERIAS
         </a>

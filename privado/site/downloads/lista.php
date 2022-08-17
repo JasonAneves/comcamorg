@@ -123,7 +123,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
             
             ?>
 
-            <div class="card">
+            <div class="card" style="border: none;">
                 <?php
                 $qrySubCategoria = Conexao::chamar()->prepare("SELECT * FROM download_subcategoria
                                                             WHERE id_categoria = :id_categoria
@@ -137,7 +137,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
 
                 ?>
 
-                <div class="card-header" data-toggle="collapse" id="heading<?= $indexdownlaod ?>" data-target="#collapse_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0">
+                <div class="card-header" style=" background: transparent;" data-toggle="collapse" id="heading<?= $indexdownlaod ?>" data-target="#collapse_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0">
                     <h3 class="mb-0">
                         <i class="fa fa-folder-open" aria-hidden="true"></i>
                         <?= $download['descricao'] ?>

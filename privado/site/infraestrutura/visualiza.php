@@ -54,7 +54,7 @@ if ($id) {
                     <small><?=$registro['chapeu']?></small>
                 </div>
                 <?php if (count($fotoArtigo['id']) > 0) { ?>
-                <a href="<?= $img ?>" data-toggle="lightbox" data-gallery="quem_somos_fotos" data-title="<?= $fotoArtigo['legenda'] ?>">
+                <a href="<?= $img ?>" data-lightbox="example-set" data-gallery="quem_somos_fotos" data-title="<?= $fotoArtigo['legenda'] ?>">
                     <img style="width: 100%; height: 360px; object-fit: contain; margin: 15px auto; display: block; padding: 4px; background-color: #fff; border: 1px solid #ddd; border-radius: 4px;" src="<?= $img ?>"/>
                 </a>
                 <?php } ?>
@@ -81,7 +81,7 @@ if ($id) {
                             $img = !empty($foto['foto']) ? $CAMINHOIMG . "/"  . $foto['foto'] : $CAMINHOIMGCSS . "/sem_foto.jpg";
                     ?>
                         <div class="col-lg-2 col-md-3 col-sm-3 col-xs-12">
-                            <a href="<?= $img ?>" data-toggle="lightbox" data-gallery="quem_somos_fotos" data-title="<?= $foto['legenda'] ?>">
+                            <a href="<?= $img ?>" data-lightbox="example-set" data-gallery="quem_somos_fotos" data-title="<?= $foto['legenda'] ?>">
                                 <img src="<?= $img ?>" class="img-thumbnail foto-galeria" alt="<?= $foto['legenda'] ?>"/>
                             </a>
                         </div>
@@ -104,7 +104,7 @@ if ($id) {
                             $link = video($video['link']);
                             ?>
 
-                            <a href="<?=$link['embed']?>" data-toggle="lightbox" data-gallery="quem_somos_videos" data-title="<?=$link['title']?>">
+                            <a href="<?=$link['embed']?>" data-lightbox="example-set" data-gallery="quem_somos_videos" data-title="<?=$link['title']?>">
                                 <img src="<?=$link['img']?>" class="img-thumbnail foto-galeria" />
                             </a>
                             <?php
