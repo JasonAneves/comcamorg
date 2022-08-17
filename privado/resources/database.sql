@@ -134,7 +134,7 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
     (7, 5, 'Sub-categoria', 'imprensa/download/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
     (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
     (9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A'),
-    (10, 2, 'Eventos', 'imprensa/evento', 'fa fa-calendar-check-o', NULL, 3, '0', 'A'),
+    (10, 2, 'Eventos', 'imprensa/evento', 'fa fa-picture-o', NULL, 3, '0', 'A'),
     (11, NULL, 'Comcam', 'comcam', 'fa fa-bullhorn', NULL, 2, '0', 'A'),
     (12, 11, 'Telefone', 'comcam/telefone', 'fa fa-phone', NULL, 1, '0', 'A'),
     (13, 11, 'Presidente', 'comcam/presidente', 'fa  fa-user-circle', NULL, 2, '0', 'A'),
@@ -156,10 +156,7 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
     (29, 28, 'Equipe Cargo', 'comcam/equipe/cargo', 'fa fa-address-card', NULL, 1, '0', 'A'),
     (30, 28, 'Cadastro', 'comcam/equipe/cadastro', 'fa fa-address-card', NULL, 2, '0', 'A'),
     (31, 11, 'Copa Comcam', 'comcam/copacomcam', 'fa fa-soccer-ball-o', NULL, 7, '0', 'A'),
-    (32, 11, 'Comunicação Social', 'comcam/comunicacaosocial', 'fa  fa-volume-up', NULL, 8, '0', 'A')
-
-
-
+    (32, 11, 'Comunicação Social', 'comcam/comunicacaosocial', 'fa  fa-volume-up', NULL, 8, '0', 'A');
 
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
@@ -6200,21 +6197,27 @@ CREATE TABLE IF NOT EXISTS `banner` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Criando estrutura para tabela evento
-CREATE TABLE IF NOT EXISTS `evento` (
-    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-    `id_cliente` int(10) unsigned NOT NULL,
-    `data` date NOT NULL,
-    `local` varchar(255) NOT NULL,
-    `valor` varchar(255) DEFAULT NULL,
-    `titulo` varchar(255) NOT NULL,
-    `artigo` text DEFAULT NULL,
-    `observacao` text DEFAULT NULL,
-    `foto` varchar(255) NOT NULL,
-    `status_registro` char(1) NOT NULL DEFAULT 'A',
-    PRIMARY KEY (`id`),
-    KEY `FK_evento_cliente` (`id_cliente`),
-    CONSTRAINT `FK_evento_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+CREATE TABLE `evento` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_cliente` INT(10) UNSIGNED NOT NULL,
+	`data` DATE NOT NULL,
+	`local` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`valor` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`titulo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`artigo` TEXT NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`observacao` TEXT NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`foto` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
+	`destaque` CHAR(1) NULL DEFAULT 'S' COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `FK_evento_cliente` (`id_cliente`) USING BTREE,
+	CONSTRAINT `FK_evento_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `db_portal_comcam`.`cliente` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=3
+;
+
 
 -- Criando estrutura para tabela evento_foto
 CREATE TABLE IF NOT EXISTS `evento_foto` (
@@ -6283,8 +6286,8 @@ CREATE TABLE IF NOT EXISTS `equipe` (
   `id_cliente` int(10) unsigned NOT NULL,
   `id_cargo` int(10) unsigned DEFAULT NULL,
   `nome` varchar(255) NOT NULL,
-  `telefone` varchar(14) NOT NULL,
-  `ramal` varchar(14) NULL,
+  `telefone` varchar(255) NOT NULL,
+  `ramal` varchar(255) NULL,
   `email` varchar(255) NOT NULL,
   `foto` varchar(255) NULL,
   `status_registro` char(1) NOT NULL DEFAULT 'A',
@@ -6706,30 +6709,33 @@ CREATE TABLE IF NOT EXISTS `estatuto_anexo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Criando estrutura para tabela municipio_associado
-CREATE TABLE IF NOT EXISTS `municipio_associado` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `id_cliente` int(10) unsigned NOT NULL,
-  `titulo` varchar(255) NOT NULL,
-  `endereco` varchar(255) NOT NULL,
-  `cep` char(9) NOT NULL,
-  `telefone` varchar(20) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `site` varchar(255) NOT NULL,
-  `mapa` varchar(255) NULL,
-  `brasao` varchar(255) NOT NULL,
-  `prefeito` varchar(255) NOT NULL,
-  `prefeito_sexo` char(1) NOT NULL,
-  `prefeito_foto` varchar(255) NOT NULL,
-  `vice` varchar(255) NOT NULL,
-  `vice_sexo` char(1) NOT NULL,
-  `vice_foto` varchar(255) NOT NULL,
-  `localizacao` varchar(255) NOT NULL,
-  `artigo` text DEFAULT NULL,
-  `status_registro` char(1) NOT NULL DEFAULT 'A',
-  PRIMARY KEY (`id`),
-  KEY `FK_municipio_associado_cliente` (`id_cliente`),
-  CONSTRAINT `FK_municipio_associado_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+CREATE TABLE `municipio_associado` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_cliente` INT(10) UNSIGNED NOT NULL,
+	`titulo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`endereco` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`cep` CHAR(9) NOT NULL COLLATE 'utf8_general_ci',
+	`telefone` VARCHAR(20) NOT NULL COLLATE 'utf8_general_ci',
+	`email` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`site` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`brasao` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`prefeito` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`prefeito_sexo` CHAR(1) NOT NULL COLLATE 'utf8_general_ci',
+	`prefeito_foto` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`vice` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`vice_sexo` CHAR(1) NOT NULL COLLATE 'utf8_general_ci',
+	`vice_foto` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`localizacao` VARCHAR(1000) NOT NULL COLLATE 'utf8_general_ci',
+	`artigo` TEXT NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `FK_municipio_associado_cliente` (`id_cliente`) USING BTREE,
+	CONSTRAINT `FK_municipio_associado_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `db_portal_comcam`.`cliente` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=3
+;
 
 CREATE TABLE IF NOT EXISTS `procuradoria_juridica` (
     `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
@@ -6741,6 +6747,20 @@ CREATE TABLE IF NOT EXISTS `procuradoria_juridica` (
     KEY `FK_procuradoria_juridica_cliente` (`id_cliente`),
     CONSTRAINT `FK_procuradoria_juridica_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+CREATE TABLE `video` (
+	`id` INT(11) NOT NULL AUTO_INCREMENT,
+	`id_cliente` INT(255) NOT NULL,
+	`titulo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`link` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+;
+
 
 
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;

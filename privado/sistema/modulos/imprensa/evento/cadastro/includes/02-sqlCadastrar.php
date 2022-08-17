@@ -28,7 +28,8 @@ try {
 		                                                      titulo = :titulo,
 		                                                      artigo = :artigo,
 															  observacao = :observacao,
-															  foto = :foto");
+															  foto = :foto,
+															  destaque = :destaque");
 		$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
 		$stCadastro->bindValue("data", formata_data_banco($data), PDO::PARAM_STR);
 		$stCadastro->bindValue("local", $local, PDO::PARAM_STR);
@@ -37,6 +38,7 @@ try {
 		$stCadastro->bindValue("artigo", $artigo, PDO::PARAM_STR);
 		$stCadastro->bindValue("observacao", $observacao, PDO::PARAM_STR);
 		$stCadastro->bindValue("foto", $foto, PDO::PARAM_STR);
+		$stCadastro->bindValue("destaque", isset($destaque) ? 'S' : 'N', PDO::PARAM_STR);
         $cadastro = $stCadastro->execute();
 
 		if($cadastro) {
@@ -62,7 +64,8 @@ try {
 		                                                 titulo = :titulo,
 		                                                 artigo = :artigo,
 														 observacao = :observacao,
-														 foto = :foto
+														 foto = :foto,
+														 destaque = :destaque
 												   WHERE id = :id
 												     AND id_cliente = :id_cliente ");
 		$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
@@ -73,9 +76,22 @@ try {
 		$stCadastro->bindValue("artigo", $artigo, PDO::PARAM_STR);
 		$stCadastro->bindValue("observacao", $observacao, PDO::PARAM_STR);
 		$stCadastro->bindValue("foto", $foto, PDO::PARAM_STR);
+		$stCadastro->bindValue("destaque", isset($destaque) ? 'S' : 'N', PDO::PARAM_STR);
 		$stCadastro->bindValue("id", $id, PDO::PARAM_INT);
 		$cadastro = $stCadastro->execute();
 
+
+		if(isset($_POST['destaque'])){
+			$listaCheckbox = $_POST['destaque'];
+		
+			foreach ($listaCheckbox as $destaque) {
+				echo $destaque;
+				//aqui você salva no seu banco
+			}
+		}
+		
+	
+		
 		if($cadastro) {
 			$upFoto = true;
 			$upVideo = true;

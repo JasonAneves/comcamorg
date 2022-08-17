@@ -225,7 +225,7 @@
     transform: scale(1);
   }
   .botao:hover:after {
-    background: #363f49;
+    background: #104f97;
     -webkit-transform: scale(1);
     transform: scale(1);
   }
@@ -246,10 +246,6 @@
   }
 
 
-
-
-
-  
 
 @media(max-width: 425px){
     .evento{

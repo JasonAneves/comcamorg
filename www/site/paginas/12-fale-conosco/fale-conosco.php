@@ -73,7 +73,7 @@ if (!empty($_POST)) {
 
 ?>
 <section>
-    <div class="fale-conosco-geral">
+    <div class="fale-conosco-geral" id="fale-conosco-ancora">
         <div class="container">
             <?php
             if (!empty($_POST) && $mens != "") {

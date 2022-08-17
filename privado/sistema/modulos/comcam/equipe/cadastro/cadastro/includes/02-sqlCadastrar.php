@@ -23,10 +23,10 @@ try {
                                                             SET id_cliente    = :id_cliente,
                                                                 id_cargo  = :id_cargo,
                                                                 nome        = :nome,
+																telefone          = :telefone,
 																ramal        = :ramal,
 																email        = :email,
-																foto        = :foto,
-                                                                telefone          = :telefone");
+																foto        = :foto");
 		$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
 		$stCadastro->bindValue("id_cargo", empty($id_cargo) ? NULL : $id_cargo, PDO::PARAM_INT);
 		$stCadastro->bindValue("nome", $nome, PDO::PARAM_STR);
@@ -34,6 +34,7 @@ try {
 		$stCadastro->bindValue("ramal", $ramal, PDO::PARAM_STR);
 		$stCadastro->bindValue("email", $email, PDO::PARAM_STR);
 		$stCadastro->bindValue("foto", $foto, PDO::PARAM_STR);
+		var_dump($stCadastro);
 		$cadastro = $stCadastro->execute();
 
 		if($cadastro) {

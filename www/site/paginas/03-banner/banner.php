@@ -13,7 +13,7 @@ $object = $stObject->fetchAll(PDO::FETCH_ASSOC);
 if(count($object) > 0){
 ?>
 
-<div id="owl-banner" class="owl-carousel owl-theme hidden-xs">
+<div id="owl-banner" class="owl-carousel owl-theme hidden-xs" >
 
   <?php foreach ($object as $banner) { ?>
     <a href="<?= $banner['link_banner'] ?>" target="_blank">

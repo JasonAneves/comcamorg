@@ -16,7 +16,7 @@
 .menu-topo-nav {
     display: flex;
     flex-direction: row;
-    grid-gap: 4rem;
+    grid-gap: 2rem;
 }
 
 .navbar-nav{

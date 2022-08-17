@@ -16,13 +16,13 @@ if (count($buscaDownload) > 0) {
 
     <div class="downlods">
         <div class="container">
-            <div class="titulo-downloads">
+            <div class="titulo-downloads" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">
                 <h1>Down</h1>
                 <h2>loads</h2>
             </div>
             <div class="anexos">
                 <?php foreach ($buscaDownload as $download) { ?>
-                    <div class="anexos-link">
+                    <div class="anexos-link" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 600; repeat: false">
                         <img src="<?= $CAMINHO ?>/assets/images/anexos-icon.svg" alt="">
                         <a href="<?= $CAMINHOANEXO ?>/<?= $download['arquivo'] ?>" target="_blank"><?= $download['descricao'] ?></a>
                     </div>

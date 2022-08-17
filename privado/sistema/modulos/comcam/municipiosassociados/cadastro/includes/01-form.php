@@ -144,29 +144,6 @@
                     <label for="localizacao" class="control-label">Localização</label>
                     <input type="text" name="localizacao" id="localizacao" value="<?= $object['localizacao'] ?>" class="form-control input required" placeholder="Informe um localizacao..." required />
                 </div>
-                <div class="col-sm-12 form-group">
-                    <div class="row" style="display:flex; align-items:end;">
-                        <div class="col-xs-12 col-md-6">
-                            <label for="mapa" class="control-label">Mapa</label>
-                            <div class="input-group">
-                                <span class="input-group-btn">
-                                    <span class="btn btn-primary btn-file input">
-                                        <i class="fa fa-folder-open"></i> Selecionar&hellip;
-                                        <input type="file" name="mapa" id="mapa" <?= (!$object['mapa']) ? 'required' : '' ?> />
-                                    </span>
-                                </span>
-                                <input type="text" class="form-control input" readonly value="<?= empty($object['mapa']) ? '' : $object['mapa'] ?>" placeholder="Selecione uma Foto..." />
-                            </div>
-                        </div>
-                        <div class="">
-                            <?php if (!empty($object['mapa'])) { ?>
-                                <a href="<?= $CAMINHOIMG ?>/<?= $object['mapa'] ?>" class="btn btn-info btn-upload-file-info" target="_blank" data-toggle="tooltip" data-placement="left" title="Baixar Anexo">
-                                    <i class="fa fa-cloud-download"></i>
-                                </a>
-                            <?php } ?>
-                        </div>
-                    </div>
-                </div>
                 <div class="card-form">
                     <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Artigo</span></div>
                     <div class="card-form-body">

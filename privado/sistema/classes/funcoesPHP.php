@@ -668,6 +668,12 @@ function idVideo($video)
 	}
 }
 
+function idMaps($html){
+	$html = '<iframe src="https://www.google.com/maps/d/embed?mid=12ECwgUiQPMTqebkaNo-0KLbDwPMeUskHUxmR" width="100%" height="400" frameborder="0"></iframe>';
+		preg_match('/mid=([A-Za-z0-9-]+)/', $html, $matches);
+		
+}
+
 function video($link)
 {
 	//Por: Jonathan Rodrigues Carvalho - 03/03/2014

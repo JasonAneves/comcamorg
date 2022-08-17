@@ -1,5 +1,3 @@
-
-
 <?php
 
 $qryNoticia = Conexao::chamar()->prepare("SELECT id, titulo, artigo
@@ -89,18 +87,20 @@ if (count($noticiaUltimas) > 0) {
 
 <section class="noticia-geral">
     <div class="container">
-        <div class="titulo-noticia-destaque">
+        <div class="titulo-noticia-destaque" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">
             <h1>Em&nbsp;</h1>
             <h2>Destaque</h2>
         </div>
-        <div class="titulo-noticia">
+        <div class="titulo-noticia" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">
             <h1><?= $noticia[0]['titulo']  ?></h1>
         </div>
         <div class="noticia d-flex">
-            <div class="noticia-foto">
-                <img src="<?= $CAMINHOIMG ?>/<?= $vetor_destaque[0]['foto'] ?>" alt="">
+            <div class="noticia-foto" uk-scrollspy="cls: uk-animation-slide-left; delay: 600; repeat: false">
+                <a href="<?= $CAMINHO ?>noticias/<?= $noticia[0]['id'] ?>">
+                    <img src="<?= $CAMINHOIMG ?>/<?= $vetor_destaque[0]['foto'] ?>" alt="">
+                </a>
             </div>
-            <div class="noticia-artigo">
+            <div class="noticia-artigo" uk-scrollspy="cls: uk-animation-slide-right; delay: 600; repeat: false">
                 <span><?= mb_strimwidth($noticia[0]['artigo'], 0, 600, "...")  ?></span>
             </div>
         </div>
@@ -111,13 +111,13 @@ if (count($noticiaUltimas) > 0) {
 <section class="copa-engenharia">
     <div class="container">
         <div class="imagem-geral d-flex">
-            <div class="imagem-copa">
-                <a href="">
+            <div class="imagem-copa" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 600; repeat: false">
+                <a href="<?= $CAMINHO ?>copa-comcam/">
                     <img class="copa-cocam" src="<?= $CAMINHO ?>assets/images/copa-cocam.png" alt="Copa Comcam">
                     <img class="seta-copa" src="<?= $CAMINHO ?>assets/images/seta-copa.svg" alt="">
                 </a>
             </div>
-            <div class="imagem-engenharia">
+            <div class="imagem-engenharia" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 500; repeat: false">
                 <a href="">
                     <img class="engenharia-foto" src="<?= $CAMINHO ?>assets/images/foto-engenharia.png" alt="Engenharia">
                     <img class="seta-engenharia" src="<?= $CAMINHO ?>assets/images/seta-engenharia.svg" alt="">
@@ -130,27 +130,31 @@ if (count($noticiaUltimas) > 0) {
 <section>
     <div class="container">
         <div class="ultimas-noticias">
-            <div class="ultimas-titulo">
+            <div class="ultimas-titulo" uk-scrollspy="cls: uk-animation-slide-top; delay: 500; repeat: false">
                 <h1>Útimas&nbsp;</h1>
                 <h2>Nóticias</h2>
             </div>
-            <?php foreach($vetor_ultimas as $ultimas) {  ?>
-            <div class="ultimas-cards col-lg-3 col-md-4 col-sm-4 col-xs-12">
-                <div class="ultimas-titulo  d-flex flex-column ">
-                    <img class="img-responsive" src="<?= $CAMINHOIMG ?>/<?= $ultimas['foto'] ?>" alt="">
-                    <span><?= $ultimas['titulo'] ?></span>
-                </div>
+            <div class="ultimas-geral" uk-scrollspy="cls: uk-animation-slide-top; delay: 500; repeat: false">
+                <?php foreach ($vetor_ultimas as $ultimas) {  ?>
+                    <a href="<?= $CAMINHO ?>noticias/<?= $ultimas['id'] ?>">
+                        <div class="ultimas-cards col-lg-3 col-md-4 col-sm-4 col-xs-12">
+                            <div class="ultimas-titulo  d-flex flex-column ">
+                                <img class="img-responsive" src="<?= $CAMINHOIMG ?>/<?= $ultimas['foto'] ?>" alt="">
+                                <span><?= $ultimas['titulo'] ?></span>
+                            </div>
+                        </div>
+                    </a>
+                <?php } ?>
             </div>
-            <?php } ?>
         </div>
     </div>
- <?php   if (count($vetor_ultimas) > 3) { ?>
-    <div class="botao-ver-todos-eventos">
-            <a href="<?= $CAMINHO ?>agenda-eventos/">
+    <?php if (count($vetor_ultimas) > 3) { ?>
+        <div class="botao-ver-todos-eventos">
+            <a href="<?= $CAMINHO ?>noticias/">
                 <div class="ver-todo botao col-xs-3 col-lg-3 alinha-center acessibilidade">
                     ACESSAR TODAS AS NOTÍCIAS
             </a>
         </div>
-    </div>
+        </div>
     <?php } ?>
 </section>

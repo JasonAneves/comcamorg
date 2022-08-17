@@ -36,26 +36,26 @@ if ($id) {
         if($fotoArtigo->rowCount() == 1)
             $fotoArtigo = Conexao::chamar()->prepare("SELECT * FROM {$tabela}_foto WHERE id_evento = :id_evento");   
         else
-            $fotoArtigo = Conexao::chamar()->prepare("SELECT * FROM {$tabela}_foto WHERE id_evento = :id_evento ORDER BY ordem DESC LIMIT 1 OFFSET 1");
+            $fotoArtigo = Conexao::chamar()->prepare("SELECT * FROM {$tabela}_foto  ORDER BY id DESC LIMIT 1 OFFSET 1");
         
         $fotoArtigo->bindValue(":id_evento", $registro['id'], PDO::PARAM_INT);
         $fotoArtigo->execute();
         $fotoArtigo = $fotoArtigo->fetch(PDO::FETCH_ASSOC);
         
         if (count($fotoArtigo['id']) > 0) {
-            $img = !empty($fotoArtigo['foto']) ? $CAMINHOIMG . "/" . "/". $fotoArtigo['foto'] : $CAMINHOIMG ."/". "/sem_foto.jpg";
+            $img = !empty($registro['foto']) ? $CAMINHOIMG . "/" . $registro['foto'] : $CAMINHOIMG ."/". "/sem_foto.jpg";
             
         }
     ?>
         <div class="box-visualizacao container" style="margin-top: 20px; min-height: 80vh">
-            <a href="<?= $CAMINHO ?>agenda-eventos" class="acessibilidade btn btn-success pull-right hidden-xs btn-padrao-verde">Ver Todas</a>
+            <a href="<?= $CAMINHO ?>eventos" class="acessibilidade btn btn-success pull-right hidden-xs btn-padrao-verde">Ver Todas</a>
             <div class="acessibilidade artigo-completo">
                 <div class="acessibilidade chapeu" style="padding: 5px; font-weight: 600;">
                     <small><?=$registro['chapeu']?></small>
                 </div>
                 <?php if (count($fotoArtigo['id']) > 0) { ?>
-                <a href="<?= $img ?>" data-toggle="lightbox" data-gallery="quem_somos_fotos" data-title="<?= $fotoArtigo['legenda'] ?>">
-                    <img style="width: 100%; height: 360px; object-fit: contain; margin: 15px auto; display: block; padding: 4px; background-color: #fff; border: 1px solid #ddd; border-radius: 4px;" src="<?= $img ?>"/>
+                <a href="<?= $img ?>" data-lightbox="example-set" data-gallery="quem_somos_fotos" data-title="<?= $fotoArtigo['legenda'] ?>">
+                    <img style="width: 100%; height: 360px; object-fit: contain; margin: 15px auto; display: block; padding: 4px; background-color: #fff; border: 1px solid #ddd; border-radius: 4px;"  src="<?= $img ?>"/>
                 </a>
                 <?php } ?>
                     <h1 style="font-size: 1.5em; font-weight: 600;" class="acessibilidade text-left"><?= $registro['titulo'] ?></h1>
@@ -85,7 +85,7 @@ if ($id) {
                             $img = !empty($foto['foto']) ? $CAMINHOIMG . "/"  . $foto['foto'] : $CAMINHOIMGCSS . "/sem_foto.jpg";
                     ?>
                         <div class="col-lg-2 col-md-3 col-sm-3 col-xs-12">
-                            <a href="<?= $img ?>" data-toggle="lightbox" data-gallery="quem_somos_fotos" data-title="<?= $foto['legenda'] ?>">
+                            <a href="<?= $img ?>" data-lightbox="example-set" data-gallery="quem_somos_fotos" data-title="<?= $foto['legenda'] ?>">
                                 <img src="<?= $img ?>" class="img-thumbnail foto-galeria" alt="<?= $foto['legenda'] ?>"/>
                             </a>
                         </div>
@@ -108,7 +108,7 @@ if ($id) {
                             $link = video($video['link']);
                             ?>
 
-                            <a href="<?=$link['embed']?>" data-toggle="lightbox" data-gallery="quem_somos_videos" data-title="<?=$link['title']?>">
+                            <a href="<?=$link['embed']?>" data-lightbox="example-set" data-gallery="quem_somos_videos" data-title="<?=$link['title']?>">
                                 <img src="<?=$link['img']?>" class="img-thumbnail foto-galeria" />
                             </a>
                             <?php

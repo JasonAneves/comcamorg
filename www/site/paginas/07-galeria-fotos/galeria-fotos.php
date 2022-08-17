@@ -3,22 +3,20 @@
 $stEvento = Conexao::chamar()->prepare("SELECT * FROM evento
                                         WHERE id_cliente = :id_cliente
                                         AND status_registro = :status_registro
-                                        ORDER BY id ASC
+                                        AND destaque = :destaque
+                                        ORDER BY id DESC
                                         LIMIT 1");
 $stEvento->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
 $stEvento->bindValue("status_registro", 'A', PDO::PARAM_STR);
+$stEvento->bindValue("destaque", 'S', PDO::PARAM_STR);
 $stEvento->execute();
 $objEvento = $stEvento->fetchAll(PDO::FETCH_ASSOC);
 
-
-$vetor_galeria = array();
 $indice = 0;
 
 while ($indice < count($objEvento)) {
 
-  // $vetor_galeria[$indices]['link'] = $CAMINHO . "/evento?id=" . $objEvento[$indices]['id'];
-  // $vetor_galeria[$indices]['id'] = $objEvento[$indices]['id'];
-  // $vetor_galeria[$indices]['titulo'] = $objEvento[$indices]['titulo'];
+
 
   $fotoGaleria = Conexao::chamar()->prepare("SELECT foto, 
                                             legenda
@@ -34,34 +32,34 @@ while ($indice < count($objEvento)) {
   $indice++;
 }
 
+$contador = 5;
 
 
+if (count($objEvento) > 0) {
 ?>
 
 
 <section>
   <div class="container">
-    <div class="titulo-galeria">
+    <div class="titulo-galeria" uk-scrollspy="cls: uk-animation-slide-top; delay: 700; repeat: false">
       <h1>Galeria de&nbsp;</h1>
       <h2>Fotos</h2>
     </div>
     <div class="galeria-geral d-flex ">
-      <div class="galeria-desc col-lg-2 hidden-xs hidden-sm">
+      <div class="galeria-desc col-lg-2 hidden-xs hidden-sm" uk-scrollspy="cls: uk-animation-slide-left; delay: 600; repeat: false">
         <div class="titulo-desc">
           <span>Galeria de Fotos</span>
         </div>
         <div class="descricao-galeria">
-          <p>Cras malesuada, felis placerat convallis suscipit, quam sapien molestie ligula, vel pulvinar eros diam quis massa. Morbi velit ante, sodales</p>
+          <p><?= $objEvento[0]['titulo'] ?></p>
         </div>
       </div>
       <div class="galeria col-lg-10 no-padding">
         <div class="container-foto col-lg-12">
           <?php
-
           foreach ($galeria as $indexGaleria => $fotos) {
-
           ?>
-            <a class="foto_<?= $indexGaleria ?>" href="<?= $CAMINHOIMG ?>/<?= $fotos['foto'] ?>" data-lightbox="example-set" data-title="<?= $fotos['legenda'] ?>"><img src="<?= $CAMINHOIMG ?>/<?= $fotos['foto'] ?>" alt="<?= $fotos['legenda'] ?>" /></a>
+            <a class="foto_<?= $indexGaleria ?>" href="<?= $CAMINHOIMG ?>/<?= $fotos['foto'] ?>" data-lightbox="example-set" data-title="<?= $fotos['legenda'] ?>"><img src="<?= $CAMINHOIMG ?>/<?= $fotos['foto'] ?>" alt="<?= $fotos['legenda'] ?>" uk-scrollspy="cls: uk-animation-fade; delay: <?= $contador++ ?>00; repeat: false" /></a>
           <?php } ?>
         </div>
       </div>
@@ -73,10 +71,6 @@ while ($indice < count($objEvento)) {
       </a>
     </div>
   </div>
-  </div>
-
 </section>
 
-<script>
-
-</script>
+<?php } ?>

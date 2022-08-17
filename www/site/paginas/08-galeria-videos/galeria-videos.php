@@ -11,18 +11,18 @@ $qryVideo->bindValue("status_registro", 'A', PDO::PARAM_STR);
 $qryVideo->execute();
 $BuscaVideos = $qryVideo->fetchAll(PDO::FETCH_ASSOC);
 
-
+$contador = 5;
 
 ?>
 
 
 <section class="galeria-videos-geral">
     <div class="container">
-        <div class="titulo-galeria-videos">
+        <div class="titulo-galeria-videos" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">
             <h1>Galeria de&nbsp;</h1>
             <h2>Videos</h2>
         </div>
-        <div class="galeria-desc-video col-lg-2 hidden-xs hidden-sm">
+        <div class="galeria-desc-video col-lg-2 hidden-md hidden-xs hidden-sm" uk-scrollspy="cls: uk-animation-slide-left; delay: 600; repeat: false">
             <div class="titulo-desc">
                 <span>Galeria de Videos</span>
             </div>
@@ -47,7 +47,7 @@ $BuscaVideos = $qryVideo->fetchAll(PDO::FETCH_ASSOC);
 
                             <?php foreach ($BuscaVideos as $value ) {  ?>
 
-                                <div class="highlight_strip_item">
+                                <div class="highlight_strip_item" uk-scrollspy="cls: uk-animation-fade; delay: <?= $contador++ ?>00; repeat: false">
 
                                     <a href="https://img.youtube.com/vi/<?= parse_yturl($value['link']) ?>/default.jpg" class="movie"><img src="https://img.youtube.com/vi/<?= parse_yturl($value['link']) ?>/default.jpg" class="teste"></a>
                                     <p><?= $value['titulo'] ?></p>
@@ -67,7 +67,7 @@ $BuscaVideos = $qryVideo->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
     <div class="botao-ver-todos-videos">
-        <a href="<?= $CAMINHO ?>agenda-videos/">
+        <a href="<?= $CAMINHO ?>galeria-videos/">
             <div class="ver-todo-videos botao-videos col-xs-3 col-lg-3 alinha-center acessibilidade">
                 VISITAR GALERIAS
         </a>

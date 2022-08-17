@@ -123,7 +123,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
             
             ?>
 
-            <div class="card">
+            <div class="card" style="border: none;">
                 <?php
                 $qrySubCategoria = Conexao::chamar()->prepare("SELECT * FROM download_subcategoria
                                                             WHERE id_categoria = :id_categoria
@@ -137,7 +137,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
 
                 ?>
 
-                <div class="card-header" data-toggle="collapse" id="heading<?= $indexdownlaod ?>" data-target="#collapse_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0">
+                <div class="card-header" style=" background: transparent;" data-toggle="collapse" id="heading<?= $indexdownlaod ?>" data-target="#collapse_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0">
                     <h3 class="mb-0">
                         <i class="fa fa-folder-open" aria-hidden="true"></i>
                         <?= $download['descricao'] ?>
@@ -153,7 +153,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
                                     if ($anexos['id_subcategoria'] == "") { ?>
                                 
                                     <div class="card-body card-downloads">
-                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank" download>
+                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-download" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>
@@ -187,7 +187,7 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
                             <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-download" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion" style="">
                                 <?php foreach ($buscaDownloadAnexos as $indexAnexos => $anexos) { ?>
                                     <div class="card-body">
-                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank" download>
+                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-download" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>

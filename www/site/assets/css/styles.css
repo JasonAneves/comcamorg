@@ -24,6 +24,10 @@
   }
 
 
+  small{
+	font-size: 14px;
+  }
+
 
 
   /* CODIGO PARA A O BOTÃO QUE LEVA PRO TOPO */
@@ -137,3 +141,27 @@
 		-webkit-transition: all 200ms linear;
 		transition: all 200ms linear;
 	}
+.chapeu{
+	font-size: 20px;
+}
+
+.artigo-completo p {
+	font-size: 20px;
+}
+
+.artigo-completo i{
+	font-size: 15px;
+}
+
+.box-visualizacao a{
+	font-size: 20px;
+}
+
+::placeholder {
+    font-size: 20px !important;
+}
+
+input{
+	font-size: 20px !important;
+}
+

@@ -64,6 +64,7 @@
                             class="form-control"><?= $object['observacao'] ?></textarea>
                     </div>
                 </div>
+                
 
                 <div class="col-sm-12 form-group">
                     <div class="row" style="display:flex; align-items:end;">
@@ -79,12 +80,14 @@
                                                <?= (!$object['foto']) ? 'required' : '' ?>/>
                                     </span>
                                 </span>
+                                <td class="text-center">
                                 <input type="text"
                                        class="form-control input" 
                                        readonly 
                                        value="<?= empty($object['foto']) ? '' : $object['foto'] ?>"
                                        placeholder="Selecione uma Foto Principal.." />
                             </div>
+                        </td>
                         </div>
                         <div class="">
                             <?php if(!empty($object['foto'])) { ?>
@@ -100,14 +103,27 @@
                         </div>
                     </div>
                 </div>
-                
+                <div class="col-sm-12 form-group">
+                    <label for="destaque">
+                        <!-- <span> Galeria destaque -->
+                            
+                    <input 
+                        type="checkbox" 
+                        class="marcar" 
+                        id="destaque"
+                        name="destaque[]" 
+                        value="<?= $object['destaque'];  ?>"
+                        <?= $object['destaque'] == 'S' ? 'checked' : '' ?> />&nbsp;Galeria Destaque
+                        </span>
+                    </div>
+                    </label>
             </div>
         </div>
 
         <div class="card-form">
             <div class="card-form-topico"><span> Galeria de Fotos</span></div>
             <div class="card-form-body">
-                <?php include "$root/privado/sistema/classes/galerias/foto.php"; ?>
+                <?php  include "$root/privado/sistema/classes/galerias/foto.php"; ?>
             </div>
         </div>
 

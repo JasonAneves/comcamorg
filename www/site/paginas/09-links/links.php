@@ -14,13 +14,13 @@ if (count($buscaLinks) > 0) {
 
     <div class="links-geral">
         <div class="container">
-            <div class="titulo-links">
+            <div class="titulo-links" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">
                 <h1>Lin</h1>
                 <h2>ks</h2>
             </div>
             <div class="links-acesso">
                 <?php foreach ($buscaLinks as $indexLinks => $links) { ?>
-                    <a href="<?= $links['link'] ?>" target="_blank"> > <?= $links['titulo'] ?></a><br><br>
+                    <a href="<?= $links['link'] ?>" target="_blank" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 600; repeat: false"> > <?= $links['titulo'] ?></a><br><br>
                 <?php } ?>
             </div>
             <div class="botao-ver-todos-eventos">
