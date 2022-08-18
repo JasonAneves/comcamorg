@@ -52,7 +52,7 @@
                                 $ft = Conexao::chamar()->query("SELECT foto FROM {$tabela}_foto WHERE id_evento = {$servicos['id']} ORDER BY RAND() LIMIT 1")->fetch();
                                 if (!empty($ft['foto'])){
 
-                                    $foto = $CAMINHOIMG . "/" .  "/gd_" . $ft['foto'];
+                                    $foto = $CAMINHOIMG . "/" .  $servicos['foto'];
                                 } else {
 
                                     $foto = $CAMINHO . "assets/images/"  . "sem-foto.png";

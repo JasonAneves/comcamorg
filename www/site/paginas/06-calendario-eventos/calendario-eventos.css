@@ -254,7 +254,7 @@
     .data-calendario{
         height: 250px;
     }
-}
+} 
 
 @media(max-width: 375px){
     .evento {

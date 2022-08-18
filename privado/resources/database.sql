@@ -6303,7 +6303,7 @@ CREATE TABLE IF NOT EXISTS `telefone` (
   `id` INT(10) NOT NULL AUTO_INCREMENT,
   `id_cliente` INT(10) UNSIGNED NOT NULL,
   `descricao` VARCHAR(255) NOT NULL,
-  `telefone` CHAR(14) NOT NULL,
+  `telefone` CHAR(255) NOT NULL,
   `status_registro` CHAR(1) NOT NULL DEFAULT 'A',
   PRIMARY KEY (`id`),
   KEY `fk_telefone_cliente1_idx` (`id_cliente` ASC),
