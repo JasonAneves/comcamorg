@@ -182,6 +182,46 @@ $(document).ready(function () {
     },
   });
 });
+$(document).ready(function () {
+  $("#owl-eventos").owlCarousel({
+    navigation: false,
+    nav: true,
+    navText: [
+      "<img class='img-responsive' src='assets/images/setaBannerEsquerda.svg' aria-hidden='true'>",
+      "<img class='img-responsive' src='assets/images/setaBannerDireita.svg' aria-hidden='true'>",
+    ],
+    autoplay: false,
+    autoWidth: false,
+    slideBy: 1,
+    dots: false,
+    animateOut: 'fadeOut',
+    margin: 0,
+    loop: false,
+    responsive: {
+      0: {
+        items: 1,
+      },
+      280: {
+        items: 1,
+      },
+      400: {
+        items: 1,
+      },
+      550: {
+        items: 1,
+      },
+      768: {
+        items: 1,
+      },
+      993: {
+        items: 1,
+      },
+      1201: {
+        items: 1,
+      },
+    },
+  });
+});
 (function () {
   const glightbox = GLightbox({
     selector: ".glightbox",
