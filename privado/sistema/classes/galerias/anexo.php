@@ -9,7 +9,8 @@ if(!isset($show_up_multiplo)){
 		type="button" 
 		name="upload_normal" 
 		class="btn btn-success" 
-		onclick="maisAnexo()">
+		onclick="maisAnexo()"
+		<?= $ocutarBotao ?>>
 		<i class="fa fa-cloud-upload"></i> Upload Individual
 	</button>
 	<?php if($show_up_multiplo != false){?>
@@ -17,7 +18,8 @@ if(!isset($show_up_multiplo)){
 		type="button" 
 		name="upload_multiplo" 
 		class="btn btn-primary" 
-		onclick="$('#upload_anexo').toggleClass('hidden');">
+		onclick="$('#upload_anexo').toggleClass('hidden');"
+		<?= $ocutarBotao ?>>
 		<i class="fa fa-cloud-upload"></i> Upload Múltiplo
 	</button>
 	<?php } ?>

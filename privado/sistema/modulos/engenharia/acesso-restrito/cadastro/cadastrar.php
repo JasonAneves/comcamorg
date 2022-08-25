@@ -6,6 +6,7 @@ if($_POST) {
 }
 
 if($servico == 'alterar') {
+	$disabled = true ;
 	try {
 		$stObject = Conexao::chamar()->prepare("SELECT *
 												  FROM engenharia_projeto

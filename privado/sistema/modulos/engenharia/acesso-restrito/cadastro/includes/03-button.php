@@ -1,3 +1,4 @@
+
 <div class="div-button">
     <nav class="pull-right hidden-xs hidden-sm div-button">
         <?php if($id && $buscaAdministrador['permissao_log'] == 'S') { ?>
@@ -8,7 +9,7 @@
         <?php } ?>
         <button 
             type="submit" 
-            class="btn btn-success pull right">
+            class="btn btn-success pull right" <?= $ocutarBotao ?>>
             <i class="fa fa-floppy-o"></i> Salvar
         </button>
         <a  href="<?= $caminhoTela ?>" 
@@ -27,7 +28,7 @@
         <?php } ?>
         <button 
             type="submit" 
-            class="btn btn-success btn-block">
+            class="btn btn-success btn-block" <?= $ocutarBotao ?>>
             <i class="fa fa-floppy-o"></i> Salvar
         </button>
         <a  href="<?= $caminhoTela ?>" 

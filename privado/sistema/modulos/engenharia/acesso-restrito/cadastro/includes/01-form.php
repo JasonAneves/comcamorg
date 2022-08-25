@@ -121,7 +121,7 @@
         color: #afafaf;
     }
 
-    .vertical-timeline-element-content .timeline-title-active{
+    .vertical-timeline-element-content .timeline-title-active {
         font-size: 1.8rem;
         /* text-transform: uppercase; */
         margin: 0 0 .5rem;
@@ -147,26 +147,32 @@
         clear: both;
     }
 
-    .vertical-timeline-active::after  {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 65px;
-    height: 20%;
-    width: 4px;
-    background: #286090;
-    border-radius: 0.25rem;
-}
-
+    .vertical-timeline-active::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 65px;
+        height: 20%;
+        width: 4px;
+        background: #286090;
+        border-radius: 0.25rem;
+    }
 </style>
 
+<?php
+if ($disabled == true) {
+    $desabilitar = "disabled";
+    $ocutarBotao = "style='display: none;'";
+} else {
+    $ocutar = "style='display: none;'";
+} ?>
 <div class="conteudo">
 
     <div class="row d-flex justify-content-center">
 
         <div class="col-md-12">
 
-            <div class="main-card mb-3 card">
+            <div class="main-card mb-3 card" <?= $ocutar ?>>
                 <div class="card-body">
                     <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Status do Projeto</span></div>
                     <div class="vertical-timeline vertical-timeline-active vertical-timeline--animate vertical-timeline--one-column">
@@ -220,7 +226,7 @@
                 <div class="row">
                     <div class="col-sm-12 form-group">
                         <label for="titulo" class="control-label">Título</label>
-                        <input type="text" name="titulo" id="titulo" value="<?= $object['titulo'] ?>" class="form-control input required" required placeholder="Informe a descrição..." />
+                        <input type="text" name="titulo" id="titulo" value="<?= $object['titulo'] ?>" class="form-control input required" required placeholder="Informe a descrição..." <?= $desabilitar ?> />
                     </div>
                 </div>
             </div>
@@ -231,7 +237,7 @@
             <div class="card-form-body">
                 <div class="row">
                     <div class="col-sm-12 form-group">
-                        <textarea name="artigo" id="artigo" class="form-control editor" required><?= $object['artigo'] ?>
+                        <textarea name="artigo" id="artigo" class="form-control editor" required <?= $desabilitar ?>><?= $object['artigo'] ?>
                         </textarea>
                     </div>
                 </div>
