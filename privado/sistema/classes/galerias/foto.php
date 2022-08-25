@@ -3,14 +3,16 @@
 		type="button" 
 		name="upload_normal" 
 		class="btn btn-success" 
-		onclick="maisFoto()">
+		onclick="maisFoto()"
+		<?= $ocutarBotao ?>>
 		<i class="fa fa-cloud-upload"></i> Upload Individual
 	</button>
 	<button 
 		type="button" 
 		name="upload_multiplo" 
 		class="btn btn-primary" 
-		onclick="$('#upload_foto').toggleClass('hidden');">
+		onclick="$('#upload_foto').toggleClass('hidden');"
+		<?= $ocutarBotao ?>>
 		<i class="fa fa-cloud-upload"></i> Upload Múltiplo
 	</button>
 </nav>
