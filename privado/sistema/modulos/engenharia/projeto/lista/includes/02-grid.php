@@ -1,3 +1,7 @@
+<?php 
+
+?>
+
 <div id="div-grid">
     <div class="table-responsive hidden-sm hidden-xs">
         <table class="table table-striped table-hover table-bordered table-condensed">
@@ -21,6 +25,13 @@
                     </a>
                     <?php if($sort == "titulo" && $direction == "ASC") { ?><i class="fa fa-caret-up"></i><?php } ?>
                     <?php if($sort == "titulo" && $direction == "DESC") { ?><i class="fa fa-caret-down"></i><?php } ?>
+                </th>
+                <th>
+                    <a href="<?= $link ?>&tela=<?= $tela ?>&sort=descricao&direction=<?= empty($direction) || $direction == "DESC" ? "ASC" : "DESC" ?>" data-toggle="tooltip" data-placement="top" title="Clique para ordenar">
+                        Município
+                    </a>
+                    <?php if ($sort == "descricao" && $direction == "ASC") { ?><i class="fa fa-caret-up"></i><?php } ?>
+                    <?php if ($sort == "descricao" && $direction == "DESC") { ?><i class="fa fa-caret-down"></i><?php } ?>
                     <i  class="fa fa-search pull-right btn-pesquisa"
                         data-toggle="collapse" 
                         data-target="#form-busca" 
@@ -33,6 +44,7 @@
             <?php
             if(count($qryObject)) {
                 foreach($qryObject as $object) {
+                   
                     ?>
                     <tr>
                         <td class="text-center">
@@ -74,6 +86,7 @@
                         </td>
                         
                         <td><?= $object['titulo'] ?></td>
+                        <td><?php echo $object['nome'] != NULL ?  $object['nome'] : "COMCAM"  ?></td>
                     </tr>
                 <?php } ?>
             <?php } ?>
