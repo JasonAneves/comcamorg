@@ -96,8 +96,9 @@ try {
 		}
 		
 	} else {
+		
 		if(isset($email)) {
-		    
+	
 			$verificaSenha = verificaSenhaAtual($senha_atual, $object['senha']);
 			if(isset($verificaSenha)) {
 				if($senha == $confirma_senha) {
@@ -115,6 +116,7 @@ try {
 					$confEmail = $stConfEmail->fetch(PDO::FETCH_ASSOC);
 					
 					if(!empty($confEmail)) {
+					
 						echo alerta("danger", "<i class=\"fa fa-ban\"></i> Já existe um usuário com este e-mail!");
 					} else {
 						$stCadastro = Conexao::chamar()->prepare("UPDATE usuario 
@@ -135,7 +137,7 @@ try {
 						$stCadastro->bindValue("id", $id, PDO::PARAM_STR);
 						$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
 						$cadastro = $stCadastro->execute();
-
+						
 						if(isset($_POST['id_menu'])) {
 							$stRemoveMenu = Conexao::chamar()->prepare("DELETE FROM controle_menu_usuario WHERE id_usuario = :id");
 							$stRemoveMenu->bindValue("id", $id, PDO::PARAM_INT);
@@ -189,6 +191,7 @@ try {
 			}
 
 		}
+	
 		if(isset($_POST['id_menu'])) {
 			$stRemoveMenu = Conexao::chamar()->prepare("DELETE FROM controle_menu_usuario WHERE id_usuario = :id");
 			$stRemoveMenu->bindValue("id", $id, PDO::PARAM_INT);
@@ -226,6 +229,7 @@ try {
 				}
 			}
 		}
+		
 		if(isset($_POST['id_menu'])) {
 			$stRemoveMenu = Conexao::chamar()->prepare("DELETE FROM controle_menu_usuario WHERE id_usuario = :id");
 			$stRemoveMenu->bindValue("id", $id, PDO::PARAM_INT);
@@ -259,6 +263,7 @@ try {
 						$stMenuUsuario2->bindValue("id_menu", $menu2['id'], PDO::PARAM_INT);
 						$stMenuUsuario2->bindValue("id_usuario", $id, PDO::PARAM_INT);
 						$stMenuUsuario2->execute();
+						
 					}
 				}
 			}

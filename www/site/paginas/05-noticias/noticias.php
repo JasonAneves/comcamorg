@@ -118,7 +118,7 @@ if (count($noticiaUltimas) > 0) {
                 </a>
             </div>
             <div class="imagem-engenharia" uk-scrollspy="cls: uk-animation-slide-bottom; delay: 500; repeat: false">
-                <a href="">
+                <a href="<?= $CAMINHO ?>engenharia/">
                     <img class="engenharia-foto" src="<?= $CAMINHO ?>assets/images/foto-engenharia.png" alt="Engenharia">
                     <img class="seta-engenharia" src="<?= $CAMINHO ?>assets/images/seta-engenharia.svg" alt="">
                 </a>

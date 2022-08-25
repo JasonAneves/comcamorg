@@ -6761,6 +6761,56 @@ COLLATE='utf8_general_ci'
 ENGINE=InnoDB
 ;
 
+CREATE TABLE `engenharia_informativo` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_cliente` INT(11) UNSIGNED NOT NULL,
+	`titulo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`artigo` TEXT NOT NULL COLLATE 'utf8_general_ci',
+	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_cliente` (`id_cliente`) USING BTREE,
+	CONSTRAINT `FK_engenharia_informativo_db_portal_comcam.cliente` FOREIGN KEY (`id_cliente`) REFERENCES `db_portal_comcam`.`cliente` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=4
+;
+
+
+CREATE TABLE `engenharia_informativo_anexo` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_engenharia_informativo` INT(10) UNSIGNED NOT NULL,
+	`ordem` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`descricao` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`arquivo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_informativo` (`id_engenharia_informativo`) USING BTREE,
+	CONSTRAINT `FK_engenharia_informativo_anexo_engenharia_informativo` FOREIGN KEY (`id_engenharia_informativo`) REFERENCES `db_portal_comcam`.`engenharia_informativo` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=2
+;
+
+
+CREATE TABLE `engenharia_informativo_foto` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_engenharia_informativo` INT(10) UNSIGNED NOT NULL,
+	`ordem` INT(11) NULL DEFAULT NULL,
+	`credito` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`legenda` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`foto` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_artigo` (`id_engenharia_informativo`) USING BTREE,
+	CONSTRAINT `FK_engenharia_informativo_foto_engenharia_informativo` FOREIGN KEY (`id_engenharia_informativo`) REFERENCES `db_portal_comcam`.`engenharia_informativo` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=6
+;
+
+
+
 
 
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
