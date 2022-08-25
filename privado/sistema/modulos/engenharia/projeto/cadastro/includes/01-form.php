@@ -1,3 +1,12 @@
+
+<?php
+if ($disabled == true) {
+    $desabilitar = "disabled";
+    $ocutarBotao = "style='display: none;'";
+} else {
+    $ocutar = "style='display: none;'";
+} ?>
+
 <div class="conteudo">
     <form id="form-cadastro" action="" enctype="multipart/form-data" method="post">
         <div class="card-form">
@@ -13,7 +22,8 @@
                                 value="<?= $object['titulo'] ?>" 
                                 class="form-control input required" 
                                 required 
-                                placeholder="Informe a descrição..." />
+                                placeholder="Informe a descrição..."
+                                <?= $desabilitar ?> />
                     </div>
                 </div>
             </div>
@@ -28,7 +38,8 @@
                             name="artigo" 
                             id="artigo" 
                             class="form-control editor"
-                            required><?= $object['artigo'] ?>
+                            required
+                            <?= $desabilitar ?>><?= $object['artigo'] ?>
                         </textarea>
                     </div>
                 </div>
