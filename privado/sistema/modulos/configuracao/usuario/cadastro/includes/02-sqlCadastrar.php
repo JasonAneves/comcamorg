@@ -10,7 +10,7 @@ try {
 	$dt->setDate($year, $month, $day);
 	$dt->add(new DateInterval("P6M"));
 	$data_validade = $dt->format('Y/m/d');
-
+	
 	if(empty($id)) {
 		if($verifica_email) {
 			$stVerificaUsuario = Conexao::chamar()->prepare("SELECT *
@@ -34,7 +34,8 @@ try {
 																	  senha = :senha,
 																	  master = :master,
 																	  permissao_log = :permissao_log,
-																	  data_validade = :data_validade");
+																	  data_validade = :data_validade,
+																	  id_municipio = :id_municipio");
 				$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
 				$stCadastro->bindValue("usuario", $usuario, PDO::PARAM_STR);
 				$stCadastro->bindValue("email", $verifica_email, PDO::PARAM_STR);
@@ -42,6 +43,7 @@ try {
 				$stCadastro->bindValue("master", isset($master) ? 'S' : 'N', PDO::PARAM_STR);
 				$stCadastro->bindValue("permissao_log", isset($permissao_log) ? 'S' : 'N', PDO::PARAM_STR);
 				$stCadastro->bindValue("data_validade", $data_validade, PDO::PARAM_STR);
+				$stCadastro->bindValue("id_municipio", $id_municipio, PDO::PARAM_STR);
 				$cadastro = $stCadastro->execute();
 
 				$id = Conexao::chamar()->lastInsertId();
@@ -125,7 +127,8 @@ try {
 																		 senha = :senha,
 																		 master = :master,
 																		 permissao_log = :permissao_log,
-																		 data_validade = :data_validade
+																		 data_validade = :data_validade,
+																		 id_municipio = :id_municipio
 																   WHERE id = :id 
 																	 AND id_cliente = :id_cliente");
 						$stCadastro->bindValue("usuario", $usuario, PDO::PARAM_STR);
@@ -134,6 +137,7 @@ try {
 						$stCadastro->bindValue("master", isset($master) ? 'S' : 'N', PDO::PARAM_STR);
 						$stCadastro->bindValue("permissao_log", isset($permissao_log) ? 'S' : 'N', PDO::PARAM_STR);
 						$stCadastro->bindValue("data_validade", $data_validade, PDO::PARAM_STR);
+						$stCadastro->bindValue("id_municipio", $id_municipio, PDO::PARAM_STR);
 						$stCadastro->bindValue("id", $id, PDO::PARAM_STR);
 						$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
 						$cadastro = $stCadastro->execute();

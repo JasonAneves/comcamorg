@@ -64,22 +64,29 @@ INSERT INTO `cliente_configuracao` (`id`, `id_cliente`, `id_municipio`, `enderec
 /*!40000 ALTER TABLE `cliente_configuracao` ENABLE KEYS */;
 
 -- Criando estrutura para tabela usuario
-CREATE TABLE IF NOT EXISTS `usuario` (
-    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-    `id_cliente` int(11) unsigned NOT NULL,
-    `usuario` varchar(255) NOT NULL,
-    `email` varchar(255) NOT NULL,
-    `senha` varchar(255) NOT NULL DEFAULT '',
-    `master` char(1) NOT NULL DEFAULT 'N',
-    `permissao_log` char(1) NOT NULL DEFAULT 'N',
-    `foto` varchar(255) DEFAULT NULL,
-    `data_validade` date NOT NULL,
-    `recupera_senha` mediumtext NOT NULL,
-    `status_registro` char(1) NOT NULL DEFAULT 'A',
-    PRIMARY KEY (`id`),
-    KEY `FK_usuario_cliente` (`id_cliente`),
-    CONSTRAINT `FK_usuario_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
-    ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
+CREATE TABLE `usuario` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_cliente` INT(255) UNSIGNED NOT NULL,
+	`usuario` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`email` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`senha` VARCHAR(255) NOT NULL DEFAULT '' COLLATE 'utf8_general_ci',
+	`master` CHAR(1) NOT NULL DEFAULT 'N' COLLATE 'utf8_general_ci',
+	`permissao_log` CHAR(1) NOT NULL DEFAULT 'N' COLLATE 'utf8_general_ci',
+	`foto` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`data_validade` DATE NULL DEFAULT NULL,
+	`recupera_senha` MEDIUMTEXT NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
+	`id_municipio` INT(10) UNSIGNED NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `FK_usuario_cliente` (`id_cliente`) USING BTREE,
+	INDEX `id_municipio` (`id_municipio`) USING BTREE,
+	CONSTRAINT `FK_usuario_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `db_portal_comcam`.`cliente` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT,
+	CONSTRAINT `FK_usuario_municipio` FOREIGN KEY (`id_municipio`) REFERENCES `db_portal_comcam`.`municipio` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=5
+;
 
 -- Inserindo dados para a tabela usuario
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
@@ -6807,6 +6814,54 @@ CREATE TABLE `engenharia_informativo_foto` (
 COLLATE='utf8_general_ci'
 ENGINE=InnoDB
 AUTO_INCREMENT=6
+;
+
+CREATE TABLE `engenharia_projeto` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_cliente` INT(10) UNSIGNED NOT NULL,
+	`titulo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`artigo` TEXT NOT NULL COLLATE 'utf8_general_ci',
+	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
+	`parecer` CHAR(1) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`id_usuario` INT(10) UNSIGNED NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_cliente` (`id_cliente`) USING BTREE
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=7
+;
+
+
+CREATE TABLE `engenharia_projeto_anexo` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_engenharia_projeto` INT(10) UNSIGNED NOT NULL,
+	`ordem` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`descricao` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`arquivo` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_engenharia_projeto` (`id_engenharia_projeto`) USING BTREE,
+	CONSTRAINT `FK_engenharia_projeto_anexo_engenharia_projeto` FOREIGN KEY (`id_engenharia_projeto`) REFERENCES `db_portal_comcam`.`engenharia_projeto` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=3
+;
+
+CREATE TABLE `engenharia_projeto_foto` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_engenharia_projeto` INT(11) UNSIGNED NOT NULL,
+	`ordem` INT(11) NULL DEFAULT NULL,
+	`credito` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`legenda` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`foto` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_engenharia_projeo` (`id_engenharia_projeto`) USING BTREE,
+	CONSTRAINT `FK_engenharia_projeto_foto_engenharia_projeto_foto` FOREIGN KEY (`id_engenharia_projeto`) REFERENCES `db_portal_comcam`.`engenharia_projeto_foto` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=12
 ;
 
 
