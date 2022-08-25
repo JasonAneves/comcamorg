@@ -2,10 +2,13 @@
 <?php
 
 $filtroProjeto = "";
+$filtroAcesso = 'AND controle_menu.id NOT IN (37)';
 if ($buscaAdministrador['id'] != 1) {
 	$filtroProjeto = 'AND controle_menu.id NOT IN (36) ';
-}
-function buscaSubmenu($id, $filtroProjeto) {
+	$filtroAcesso = "";
+} 
+
+function buscaSubmenu($id, $filtroProjeto, $filtroAcesso) {
 
 	
 
@@ -17,12 +20,13 @@ function buscaSubmenu($id, $filtroProjeto) {
 												AND controle_menu.id_menu = :id_menu
 												AND controle_menu.status_registro = :status_registro
 												$filtroProjeto
+												$filtroAcesso
 										   ORDER BY controle_menu.ordem, controle_menu.id");
 	$stSubMenu->execute(array("id_menu" => $id, "id_usuario" => $_COOKIE["id_usuario"], "status_registro" => "A"));
 
 	$qrySubMenu = $stSubMenu->fetchAll(PDO::FETCH_ASSOC);
 	foreach ( $qrySubMenu as $sub) {
-		$sub['menu'] = buscaSubMenu($sub['id'], $filtroProjeto);
+		$sub['menu'] = buscaSubMenu($sub['id'], $filtroProjeto, $filtroAcesso);
 		array_push($submenu, $sub);
 	}
 	return $submenu;
@@ -39,7 +43,7 @@ $stMenu->execute(array("status_registro" => "A"));
 $qryMenu = $stMenu->fetchAll(PDO::FETCH_ASSOC);
 
 foreach ($qryMenu as $menu) {
-	$menu['menu'] = buscaSubMenu($menu['id'], $filtroProjeto);
+	$menu['menu'] = buscaSubMenu($menu['id'], $filtroProjeto, $filtroAcesso);
 	array_push($menuPrincipal, $menu);
 }
 
