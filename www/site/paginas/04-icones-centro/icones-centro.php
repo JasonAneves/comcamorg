@@ -26,7 +26,7 @@
             <p class="acessibilidade">Estatuto</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>presidente/" target="__blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/ex-presidente.png" alt="Prefeitos">
             <p class="acessibilidade">Ex-Presidentes</p>
@@ -56,13 +56,13 @@
             <p class="acessibilidade">Procuradoria Jurídica</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>informativo/" target="__blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/informativos.png" alt="Informativos">
             <p class="acessibilidade">Informativos</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>telefone/" target="__blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/telefone.png" alt="Telefones Úteis">
             <p class="acessibilidade">Telefones Úteis</p>

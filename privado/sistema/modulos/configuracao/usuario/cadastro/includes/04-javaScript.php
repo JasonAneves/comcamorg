@@ -67,12 +67,14 @@
 		if ($("#alterar_senha").is(":checked")) {
 			$("#div-alterar-sernha").show();
 			$("#email").removeAttr('disabled');
+			$("#usuario").removeAttr('disabled');
 			$("#senha_atual").removeAttr('disabled');
 			$("#senha").removeAttr('disabled');
 			$("#confirma_senha").removeAttr('disabled');
 		} else {
 			$("#div-alterar-sernha").hide();
 			$("#email").attr('disabled', 'disabled');
+			$("#usuario").attr('disabled', 'disabled');
 			$("#senha_atual").attr('disabled', 'disabled');
 			$("#senha").attr('disabled', 'disabled');
 			$("#confirma_senha").attr('disabled', 'disabled');

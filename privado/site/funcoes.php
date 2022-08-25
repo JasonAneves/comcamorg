@@ -525,6 +525,10 @@ function pag($d) {
         "municipios-associados" => "municipios-associados/lista.php",
         "presidente" => "presidente/lista.php",
         "equipe" => "equipe/lista.php",
+        "telefone" => "telefone/lista.php",
+        "engenharia" => "engenharia/lista.php",
+        "engenharia-informativos" => "engenharia/informativos/lista.php",
+        "engenharia-projetos" => "engenharia/projetos/lista.php",
     );
     if (array_key_exists(trim($d), $ar)) {
         return $ar[$d];
@@ -533,6 +537,12 @@ function pag($d) {
     }
 }
 
+function verificaSenhaAtual($senhaAtual, $hashUser)
+{
+	if (password_verify($senhaAtual,  $hashUser)) {
+		return true;
+	}
+}
 
 function paginaPersonalizada($valor) {
     
