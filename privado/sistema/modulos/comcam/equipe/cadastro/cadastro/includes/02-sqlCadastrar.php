@@ -34,7 +34,6 @@ try {
 		$stCadastro->bindValue("ramal", $ramal, PDO::PARAM_STR);
 		$stCadastro->bindValue("email", $email, PDO::PARAM_STR);
 		$stCadastro->bindValue("foto", $foto, PDO::PARAM_STR);
-		var_dump($stCadastro);
 		$cadastro = $stCadastro->execute();
 
 		if($cadastro) {
