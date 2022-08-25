@@ -32,29 +32,18 @@
             <div class="card-form">
                 <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Identificação do Usuário</span></div>
                 <div class="card-form-body">
-                <div class="col-sm-12" style="padding: 0;">
+                    <div class="col-sm-12" style="padding: 0;">
                         <label for="municipio" class="control-label">Município</label>
-                            <div class="input-group">
-                                <span class="input-group-addon input">
-                                    <a  href="#" onclick="popup('<?= $publicoSistema ?>/popup/municipio.php?tela=<?= $tela ?>', 'municipios')">
-                                        <i class="fa fa-search"></i>
-                                    </a>
-                                </span> 
-                                <input 
-                                    type="hidden" 
-                                    name="id_municipio"
-                                    id="id_municipio"
-                                    value="<?= $object['id_municipio'] ?>"  />
-                                <input 
-                                    type="text" 
-                                    name="municipio"
-                                    id="municipio"
-                                    value="<?= $object['nome'] ?>" 
-                                    class="form-control input required" 
-                                    placeholder="Selecione uma municipio..." 
-                                    required  />
-                            </div>
+                        <div class="input-group">
+                            <span class="input-group-addon input">
+                                <a href="#" onclick="popup('<?= $publicoSistema ?>/popup/municipio.php?tela=<?= $tela ?>', 'municipios')">
+                                    <i class="fa fa-search"></i>
+                                </a>
+                            </span>
+                            <input type="hidden" name="id_municipio" id="id_municipio" value="<?= $object['id_municipio'] ?>" />
+                            <input type="text" name="municipio" id="municipio" value="<?= $object['nome'] ?>" class="form-control input required" placeholder="Selecione uma municipio..." required />
                         </div>
+                    </div>
                     <div class="row">
                         <div class="col-sm-12 form-group">
                             <label for="usuario" class="control-label">Nome</label>
@@ -100,18 +89,18 @@
                                 <input type="checkbox" name="permissao_log" id="permissao_log" value="S" <?= $object['permissao_log'] == 'S' ? 'checked' : '' ?> />&nbsp;Permitir visualização de logs de acesso.
                                 </label>
                         </div>
-                        <?php  if ($buscaAdministrador['master'] === 'S') { ?>
-                        <div class="col-sm-12 form-group">
-                            <label style="color: red;">
-                                <input type="checkbox" name="master" id="master" value="S" <?= $object['master'] == 'S' ? 'checked' : '' ?> />&nbsp;Usuário Master.
-                            </label>
-                        </div>
+                        <?php if ($buscaAdministrador['master'] === 'S') { ?>
+                            <div class="col-sm-12 form-group">
+                                <label style="color: red;">
+                                    <input type="checkbox" name="master" id="master" value="S" <?= $object['master'] == 'S' ? 'checked' : '' ?> />&nbsp;Usuário Master.
+                                </label>
+                            </div>
                         <?php } ?>
                     </div>
                 </div>
             </div>
             <?php
-         
+
 
             if ($buscaAdministrador['master'] === 'S') { ?>
                 <div class="card-form">

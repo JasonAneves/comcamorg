@@ -18,10 +18,14 @@ if($idExcluir) {
 			$firstPage = $max * ($page - 1);
 			$link = $caminhoTela;
 			try {
-				$sql = "SELECT *
-						  FROM engenharia_projeto
-						 WHERE status_registro = :status_registro
-						   AND id_cliente = :id_cliente ";
+				$sql = "SELECT eg.*, mp.nome
+						FROM engenharia_projeto eg
+						LEFT JOIN usuario usuario 
+						ON usuario.id = eg.id_usuario
+						LEFT JOIN municipio mp 
+						ON mp.id = usuario.id_municipio 
+					WHERE eg.status_registro = :status_registro
+						AND eg.id_cliente = :id_cliente ";
 				
 				$vetor['id_cliente'] = $idCliente;
 
@@ -33,7 +37,7 @@ if($idExcluir) {
                 }
 
 				if($titulo != "") {
-					$sql .= "AND titulo LIKE :titulo ";
+					$sql .= "AND eg.titulo LIKE :titulo ";
 					$vetor['titulo'] = "%$titulo%";
 					$link .= "&titulo=" . urlencode($titulo);
 				}
