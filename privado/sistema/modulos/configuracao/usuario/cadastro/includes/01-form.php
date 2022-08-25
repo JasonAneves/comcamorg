@@ -32,6 +32,29 @@
             <div class="card-form">
                 <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Identificação do Usuário</span></div>
                 <div class="card-form-body">
+                <div class="col-sm-12" style="padding: 0;">
+                        <label for="municipio" class="control-label">Município</label>
+                            <div class="input-group">
+                                <span class="input-group-addon input">
+                                    <a  href="#" onclick="popup('<?= $publicoSistema ?>/popup/municipio.php?tela=<?= $tela ?>', 'municipios')">
+                                        <i class="fa fa-search"></i>
+                                    </a>
+                                </span> 
+                                <input 
+                                    type="hidden" 
+                                    name="id_municipio"
+                                    id="id_municipio"
+                                    value="<?= $object['id_municipio'] ?>"  />
+                                <input 
+                                    type="text" 
+                                    name="municipio"
+                                    id="municipio"
+                                    value="<?= $object['nome'] ?>" 
+                                    class="form-control input required" 
+                                    placeholder="Selecione uma municipio..." 
+                                    required  />
+                            </div>
+                        </div>
                     <div class="row">
                         <div class="col-sm-12 form-group">
                             <label for="usuario" class="control-label">Nome</label>
