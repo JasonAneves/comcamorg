@@ -1,4 +1,3 @@
-
 <?php
 if ($disabled == true) {
     $desabilitar = "disabled";
@@ -8,6 +7,9 @@ if ($disabled == true) {
 } ?>
 
 <div class="conteudo">
+    <div class="row d-flex justify-content-center">
+        <?php include "$root/privado/sistema/classes/galerias/timeline.php" ?>
+    </div>
     <form id="form-cadastro" action="" enctype="multipart/form-data" method="post">
         <div class="card-form">
             <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Resumo Geral</span></div>
@@ -15,15 +17,7 @@ if ($disabled == true) {
                 <div class="row">
                     <div class="col-sm-12 form-group">
                         <label for="titulo" class="control-label">Título</label>
-                            <input 
-                                type="text" 
-                                name="titulo" 
-                                id="titulo" 
-                                value="<?= $object['titulo'] ?>" 
-                                class="form-control input required" 
-                                required 
-                                placeholder="Informe a descrição..."
-                                <?= $desabilitar ?> />
+                        <input type="text" name="titulo" id="titulo" value="<?= $object['titulo'] ?>" class="form-control input required" required placeholder="Informe a descrição..." <?= $desabilitar ?> />
                     </div>
                 </div>
             </div>
@@ -34,12 +28,7 @@ if ($disabled == true) {
             <div class="card-form-body">
                 <div class="row">
                     <div class="col-sm-12 form-group">
-                        <textarea 
-                            name="artigo" 
-                            id="artigo" 
-                            class="form-control editor"
-                            required
-                            <?= $desabilitar ?>><?= $object['artigo'] ?>
+                        <textarea name="artigo" id="artigo" class="form-control editor" required <?= $desabilitar ?>><?= $object['artigo'] ?>
                         </textarea>
                     </div>
                 </div>
