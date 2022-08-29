@@ -8,8 +8,7 @@
         <?php } ?>
         <button 
             type="submit" 
-            class="btn btn-success pull right"
-            <?= $ocutarBotao ?>>
+            class="btn btn-success pull right">
             <i class="fa fa-floppy-o"></i> Salvar
         </button>
         <a  href="<?= $caminhoTela ?>" 
