@@ -6820,17 +6820,17 @@ CREATE TABLE `engenharia_projeto` (
 	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
 	`id_cliente` INT(10) UNSIGNED NOT NULL,
 	`titulo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
-	`artigo` TEXT NOT NULL COLLATE 'utf8_general_ci',
+	`artigo` TEXT NULL DEFAULT NULL COLLATE 'utf8_general_ci',
 	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
-	`parecer` CHAR(1) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
 	`id_usuario` INT(10) UNSIGNED NULL DEFAULT NULL,
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `id_cliente` (`id_cliente`) USING BTREE
 )
 COLLATE='utf8_general_ci'
 ENGINE=InnoDB
-AUTO_INCREMENT=7
+AUTO_INCREMENT=16
 ;
+
 
 
 CREATE TABLE `engenharia_projeto_anexo` (
@@ -6862,6 +6862,20 @@ CREATE TABLE `engenharia_projeto_foto` (
 COLLATE='utf8_general_ci'
 ENGINE=InnoDB
 AUTO_INCREMENT=12
+;
+
+CREATE TABLE `engenharia_projeto_parecer` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_projeto` INT(10) UNSIGNED NOT NULL,
+	`parecer` CHAR(1) NOT NULL COLLATE 'utf8_general_ci',
+	`descricao` TEXT NOT NULL COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_projeto` (`id_projeto`) USING BTREE,
+	CONSTRAINT `FK_engenharia_projeto_parecer_engenharia_projeto` FOREIGN KEY (`id_projeto`) REFERENCES `db_portal_comcam`.`engenharia_projeto` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=16
 ;
 
 

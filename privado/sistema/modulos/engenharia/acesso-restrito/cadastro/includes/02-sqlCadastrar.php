@@ -7,10 +7,12 @@ try {
 		$stCadastro = Conexao::chamar()->prepare("INSERT INTO engenharia_projeto 
 		                                                  SET id_cliente = :id_cliente,
 		                                                      titulo = :titulo,
-		                                                      artigo = :artigo");
+		                                                      artigo = :artigo,
+															  id_usuario = :id_usuario");
 		$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
 		$stCadastro->bindValue("titulo", $titulo, PDO::PARAM_STR);
 		$stCadastro->bindValue("artigo", $artigo, PDO::PARAM_STR);
+		$stCadastro->bindValue("id_usuario", $buscaAdministrador['id'], PDO::PARAM_INT);
 		$cadastro = $stCadastro->execute();
 
 		if($cadastro) {

@@ -7,13 +7,13 @@ try {
 		$stCadastro = Conexao::chamar()->prepare("INSERT INTO engenharia_projeto 
 		                                                  SET id_cliente = :id_cliente,
 		                                                      titulo = :titulo,
-		                                                      artigo = :artigo,
-															  id_usuario = :id_usuario");
+		                                                      artigo = :artigo");
 		$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
 		$stCadastro->bindValue("titulo", $titulo, PDO::PARAM_STR);
 		$stCadastro->bindValue("artigo", $artigo, PDO::PARAM_STR);
-		$stCadastro->bindValue("id_usuario", $buscaAdministrador['id'], PDO::PARAM_INT);
 		$cadastro = $stCadastro->execute();
+
+
 
 		if($cadastro) {
 			$id = Conexao::chamar()->lastInsertId();
@@ -31,20 +31,47 @@ try {
 			echo alerta("danger", "<i class=\"fa fa-ban\"></i> Não foi possível cadastrar o registro.");
 		}
 	} else {
+
+		$buscaParecer = Conexao::chamar()->prepare("SELECT * FROM engenharia_projeto_parecer 
+		                                                  	WHERE id_projeto = :id_projeto");
+
+		$buscaParecer->bindValue("id_projeto", $id , PDO::PARAM_STR);													  
+		$buscaParecer->execute();
+		$busca = $buscaParecer->fetch(PDO::FETCH_ASSOC);
+		
+		if($busca == false){
+		$stParecer = Conexao::chamar()->prepare("INSERT INTO engenharia_projeto_parecer 
+		                                                  SET id_projeto = :id_projeto,
+														  	  parecer = :parecer,
+															  descricao = :descricao");
+		$stParecer->bindValue("id_projeto", $id , PDO::PARAM_STR);													  
+		$stParecer->bindValue("parecer", $parecer , PDO::PARAM_STR);
+		$stParecer->bindValue("descricao", $descricao, PDO::PARAM_STR);
+		$objParecer = $stParecer->execute();
+		} else {  
+		$stCadastro = Conexao::chamar()->prepare("UPDATE engenharia_projeto_parecer 
+																SET parecer = :parecer,
+																	descricao = :descricao
+																WHERE id_projeto = :id_projeto ");
+		$stCadastro->bindValue("parecer", $parecer, PDO::PARAM_STR);
+		$stCadastro->bindValue("descricao", $descricao, PDO::PARAM_STR);
+		$stCadastro->bindValue("id_projeto", $id, PDO::PARAM_INT);
+		$cadastro = $stCadastro->execute();
+		}
+
 		$stCadastro = Conexao::chamar()->prepare("UPDATE engenharia_projeto 
 		                                             SET titulo = :titulo,
-													  	 artigo = :artigo,
-														 id_usuario = :id_usuario
+													  	 artigo = :artigo
 												   WHERE id = :id
 												     AND id_cliente = :id_cliente ");
 		$stCadastro->bindValue("id_cliente", $idCliente, PDO::PARAM_INT);
 		$stCadastro->bindValue("titulo", $titulo, PDO::PARAM_STR);
 		$stCadastro->bindValue("artigo", $artigo, PDO::PARAM_STR);
-		$stCadastro->bindValue("id_usuario", $buscaAdministrador['id'], PDO::PARAM_INT);
 		$stCadastro->bindValue("id", $id, PDO::PARAM_INT);
 		$cadastro = $stCadastro->execute();
+		
 
-		if($cadastro) {
+		if($cadastro || $objParecer) {
 			$upFoto = true;
 			$upAnexo = true;
 			$upVideo = false;
