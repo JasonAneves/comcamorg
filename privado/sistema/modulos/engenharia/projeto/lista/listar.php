@@ -4,6 +4,7 @@ if($idExcluir) {
 	include_once "$root/privado/sistema/classes/includes/excluir.php";
 	excluir($_REQUEST['id_excluir'], "engenharia_projeto");
 }
+
 ?>
 
 <div class="conteudo">

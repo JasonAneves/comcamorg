@@ -6,7 +6,27 @@ if ($disabled == true) {
     $ocutarBotao = "style='display: none;'";
 } else {
     $ocutar = "style='display: none;'";
-} ?>
+} 
+
+if($servico == "alterar" && $object['parecer'] == ""){
+    	$stParecerAnalise = Conexao::chamar()->prepare("INSERT INTO engenharia_projeto_parecer 
+		                                                  SET id_projeto = :id_projeto,
+														  	  parecer = :parecer,
+                                                              descricao = :descricao");
+		$stParecerAnalise->bindValue("id_projeto", $id , PDO::PARAM_INT);													  
+		$stParecerAnalise->bindValue("parecer", 'A' , PDO::PARAM_STR);
+        $stParecerAnalise->bindValue("descricao", "" , PDO::PARAM_STR);
+	    $stParecerAnalise->execute();
+
+        $stProjetoAnalise = Conexao::chamar()->prepare("UPDATE engenharia_projeto
+		                                                  SET data_analise = :data_analise
+                                                          WHERE id = :id");
+		$stProjetoAnalise->bindValue("data_analise", date('Y/m/d H:i'), PDO::PARAM_STR);	
+        $stProjetoAnalise->bindValue("id", $id, PDO::PARAM_INT);										  
+	    $stProjetoAnalise->execute();
+}
+
+?>
 
 <div class="conteudo">
     <div class="row d-flex justify-content-center">

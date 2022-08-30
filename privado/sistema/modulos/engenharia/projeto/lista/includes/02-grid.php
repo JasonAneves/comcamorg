@@ -70,7 +70,7 @@
                                         data-toggle="tooltip" 
                                         data-placement="right" 
                                         title="Editar Registro">
-                                            <i class="fa fa-search"></i>
+                                        <i class="fa fa-search"></i>
                                     </a>
                                 <?php } ?>
                             <?php } else { ?>

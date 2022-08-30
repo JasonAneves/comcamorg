@@ -386,6 +386,20 @@ function formata_data_hora($data_hora)
 	return $data;
 }
 
+function formata_data_hora_timeline($data_hora)
+{
+	if (!empty($data_hora)) {
+		$quebra = explode(" ", $data_hora);
+		$hora = explode(":", $quebra[1]);
+		$dat = explode("-", $quebra[0]);
+		$dt = $dat[2] . "/" . $dat[1] . "/" . $dat[0];
+		$data = $dt . " " . $hora[0] . ":" . $hora[1];
+	} else {
+		$data = "";
+	}
+	return $data;
+}
+
 function formata_valor($valor)
 {
 	if (empty($valor)) $valor = "";

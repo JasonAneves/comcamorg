@@ -41,7 +41,7 @@
         position: absolute;
         top: 20px;
         left: 65px;
-        height: 65%;
+        height: 66%;
         width: 4px;
         background: #e9ecef;
         border-radius: .25rem;
@@ -69,6 +69,14 @@
         background: #afafaf;
     }
 
+    .badge-dot-xl-passed {
+        background-color: #286090 !important;
+        height: 9px;
+        width: auto;
+        position: relative;
+        left: 2px;
+    }
+
     .badge-dot-xl {
         height: 9px;
         width: auto;
@@ -91,20 +99,6 @@
         position: relative;
         right: 4px;
     }
-
-
-
-    /* .badge-dot-xl::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: .25rem;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    margin: -5px 0 0 -5px;
-    background: #286090;
-} */
 
     .vertical-timeline-element-content {
         position: relative;
@@ -131,7 +125,6 @@
 
     .vertical-timeline-element-content .vertical-timeline-element-date {
         display: block;
-        position: absolute;
         left: -90px;
         top: 0;
         padding-right: 10px;
@@ -139,6 +132,7 @@
         color: #adb5bd;
         font-size: 14px;
         white-space: nowrap;
+        display: flex;
     }
 
     .vertical-timeline-element-content:after {
@@ -150,14 +144,71 @@
     .vertical-timeline-active::after {
         content: '';
         position: absolute;
-        top: 20px;
+        top: 22px;
         left: 65px;
-        height: 20%;
+        height: 25%;
+        width: 4px;
+        background: #286090;
+        border-radius: 0.25rem;
+    }
+
+    .vertical-timeline-passed::after {
+        content: '';
+        position: absolute;
+        top: 22px;
+        left: 65px;
+        height: 51%;
+        width: 4px;
+        background: #286090;
+        border-radius: 0.25rem;
+    }
+
+    .vertical-timeline-closed::after {
+        content: '';
+        position: absolute;
+        top: 22px;
+        left: 65px;
+        height: 64%;
         width: 4px;
         background: #286090;
         border-radius: 0.25rem;
     }
 </style>
+
+<?php
+
+
+if ($object['parecer'] == 'A') {
+    $line = "vertical-timeline-passed";
+    $dot = "badge-dot-xl-active";
+    $dotEnd = "badge-dot-xl";
+    $titleParecer = "timeline-title";
+    $titleAndamento = "timeline-title-active";
+} else if ($object['parecer'] == 'S') {
+    $line = "vertical-timeline-closed";
+    $dot = "badge-dot-xl-passed";
+    $dotEnd = "badge-dot-xl-active";
+    $titleParecer = "timeline-title-active";
+    $titleAndamento = "timeline-title-active";
+    $parecer = "Deferido";
+} else if ($object['parecer'] == 'N') {
+    $line = "vertical-timeline-closed";
+    $dot = "badge-dot-xl-passed";
+    $dotEnd = "badge-dot-xl-active";
+    $titleParecer = "timeline-title-active";
+    $titleAndamento = "timeline-title-active";
+    $parecer = "Indefirido";
+} else {
+    $line = "vertical-timeline-active";
+    $dot = "badge-dot-xl";
+    $dotEnd = "badge-dot-xl";
+    $titleParecer = "timeline-title";
+    $titleAndamento = "timeline-title";
+}
+
+
+// <?= $object['parecer'] == "A" ? "vertical-timeline-passed" : "vertical-timeline-active" 
+?>
 
 
 <div class="col-md-12">
@@ -165,43 +216,53 @@
     <div class="main-card mb-3 card" <?= $ocutar ?>>
         <div class="card-body">
             <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Status do Projeto</span></div>
-            <div class="vertical-timeline vertical-timeline-active vertical-timeline--animate vertical-timeline--one-column">
+            <div class="vertical-timeline <?= $line ?>  vertical-timeline--animate vertical-timeline--one-column">
                 <div class="vertical-timeline-item vertical-timeline-element">
                     <div>
                         <span class="vertical-timeline-element-icon bounce-in">
-                            <i class="badge badge-dot badge-dot-xl-active badge-danger"> </i>
+                            <i class="badge badge-dot badge-dot-xl badge-dot-xl-passed badge-danger"> </i>
                         </span>
                         <div class="vertical-timeline-element-content bounce-in">
                             <h4 class="timeline-title-active">Projeto Criado</h4>
 
-                            <span class="vertical-timeline-element-date">6:00 PM</span>
+                            <span class="vertical-timeline-element-date"><?= formata_data_hora_timeline($object['data_criacao']) ?></span> <br>
                         </div>
                     </div>
                 </div>
                 <div class="vertical-timeline-item vertical-timeline-element">
                     <div>
                         <span class="vertical-timeline-element-icon bounce-in">
-                            <i class="badge badge-dot badge-dot-xl badge-danger"> </i>
+                            <i class="badge badge-dot <?= $dot ?> badge-danger"> </i>
                         </span>
                         <div class="vertical-timeline-element-content bounce-in">
-                            <h4 class="timeline-title">Em Analise</h4>
-                            <!-- <p>Seu Projeto está sendo analisado pela equipe da comcam</p> -->
-                            <!-- <span class="vertical-timeline-element-date">6:00 PM</span> -->
+                            <h4 class="<?= $titleAndamento ?>">Em Analise</h4>
+                            <span class="vertical-timeline-element-date"><?= formata_data_hora_timeline($object['data_analise']) != NULL ? formata_data_hora_timeline($object['data_analise']) : "&nbsp;" ?></span> <br>
                         </div>
                     </div>
                 </div>
                 <div class="vertical-timeline-item vertical-timeline-element">
                     <div>
                         <span class="vertical-timeline-element-icon bounce-in">
-                            <i class="badge badge-dot badge-dot-xl badge-danger"> </i>
+                            <i class="badge badge-dot <?= $dotEnd ?> badge-danger"> </i>
                         </span>
                         <div class="vertical-timeline-element-content bounce-in">
-                            <h4 class="timeline-title">Parecer</h4>
-                            <!-- <span class="vertical-timeline-element-date">6:00 PM</span> -->
+                            <h4 class="<?= $titleParecer ?>">Parecer</h4>
+                            <span class="vertical-timeline-element-date"><?= formata_data_hora_timeline($object['data_parecer']) != NULL ? formata_data_hora_timeline($object['data_parecer']) : "&nbsp;" ?></span> <br>
                         </div>
                     </div>
                 </div>
             </div>
+            <?php 
+                if ($object['parecer'] == 'S' || 'N' && $object['parecer'] != NULL  && $buscaAdministrador['master'] != 'S') { ?>
+                    <div style=" border: solid 1px #3333;padding: 20px;border-radius: 5px;">
+                        <div style="margin: 13px 0;">
+                            <span><strong>Parecer: </strong> </span><span><?= $parecer  ?></span>
+                        </div>
+                        <div>
+                            <p><?= $object['descricao']  ?></p>
+                        </div>
+                    </div>
+            <?php }  ?>
         </div>
     </div>
 </div>
