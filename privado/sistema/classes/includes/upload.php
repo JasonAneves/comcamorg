@@ -27,6 +27,7 @@ if($upFoto) {
 	$stExcluiFoto->bindParam("id", $id, PDO::PARAM_INT);
 	$stExcluiFoto->bindParam("ids", $idList, PDO::PARAM_STR);
 	$stExcluiFoto->execute();
+	
 
 	$up = new Uploader('imagem');
 	$up->setDirectory("$caminhoUploadImagem/$idCliente/");
@@ -44,6 +45,7 @@ if($upFoto) {
 			$stImagem->bindParam("credito", $_REQUEST['credito'][$indice], PDO::PARAM_STR);
 			$stImagem->bindParam("legenda", $_REQUEST['legenda'][$indice], PDO::PARAM_STR);
 			$stImagem->bindParam("foto", $arquivoFoto, PDO::PARAM_STR);
+			echo"passei aqui";
 			$stImagem->execute();
 		}
 	}

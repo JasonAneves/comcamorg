@@ -50,7 +50,7 @@ try {
 		$stCadastro->bindValue("id_usuario", $buscaAdministrador['id'], PDO::PARAM_INT);
 		$stCadastro->bindValue("id", $id, PDO::PARAM_INT);
 		$cadastro = $stCadastro->execute();
-		var_dump($cadastro);
+
 
 		if($cadastro) {
 			$upFoto = true;

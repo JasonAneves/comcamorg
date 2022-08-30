@@ -8,11 +8,13 @@ if($_POST) {
 if($servico == 'alterar') {
 	$disabled = true ;
 	try {
-		$stObject = Conexao::chamar()->prepare("SELECT *
-												  FROM engenharia_projeto
-												 WHERE id = :id
-												   AND status_registro = :status_registro
-												   AND id_cliente = :id_cliente");
+		$stObject = Conexao::chamar()->prepare("SELECT ep.*, epp.*
+												  FROM engenharia_projeto ep
+												  LEFT JOIN engenharia_projeto_parecer epp
+												  ON epp.id_projeto = ep.id
+												 WHERE ep.id = :id
+												   AND ep.status_registro = :status_registro
+												   AND ep.id_cliente = :id_cliente");
 		$stObject->bindValue("id", $id, PDO::PARAM_INT);
 		$stObject->bindValue("status_registro", 'A', PDO::PARAM_STR);
 		$stObject->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
@@ -33,6 +35,9 @@ if($servico == 'alterar') {
 } else {
 	$object['titulo'] = '';
 	$object['artigo'] = '';
+	$object['descricao'] = '';
+	$object['parecer'] = '';
+	
 }
 
 $tabelaAnexo = "engenharia_projeto_anexo";

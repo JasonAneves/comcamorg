@@ -132,38 +132,42 @@ CREATE TABLE IF NOT EXISTS `controle_menu` (
 -- Inserindo dados para a tabela controle_menu
 /*!40000 ALTER TABLE `controle_menu` DISABLE KEYS */;
 INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `link`, `ordem`, `mapa_site`, `status_registro`) VALUES
-    (1, NULL,'Configurações','','fa fa-cogs',NULL,2,'0','A'),
-    (2, NULL,'Imprensa','imprensa','fa fa-bullhorn',NULL,1,'0','A'),
-    (3, 1,'Cliente','configuracao/cliente','fa fa-user',NULL,1,'0','A'),
-    (4, 1,'Usuários','configuracao/usuario','fa fa-users',NULL,2,'0','A'),
-    (5, 2, 'Download', 'imprensa/download', 'fa fa-download', NULL, 2, '0', 'A'),
-    (6, 5, 'Categoria', 'imprensa/download/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
-    (7, 5, 'Sub-categoria', 'imprensa/download/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
-    (8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
-    (9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A'),
-    (10, 2, 'Eventos', 'imprensa/evento', 'fa fa-picture-o', NULL, 3, '0', 'A'),
-    (11, NULL, 'Comcam', 'comcam', 'fa fa-bullhorn', NULL, 2, '0', 'A'),
-    (12, 11, 'Telefone', 'comcam/telefone', 'fa fa-phone', NULL, 1, '0', 'A'),
-    (13, 11, 'Presidente', 'comcam/presidente', 'fa  fa-user-circle', NULL, 2, '0', 'A'),
-    (14, 2, 'Notícia', 'imprensa/noticia', 'fa fa-folder', NULL, 4, '0', 'A'),
-    (15, 11, 'Infraestrutura', 'comcam/infraestrutura', 'fa fa-institution', NULL, 3, '0', 'A'),
-    (16, 2, 'Informativo', 'imprensa/informativo', 'fa fa-folder-o', NULL, 5, '0', 'A'),
-    (17, 2, 'institucional', 'imprensa/institucional', 'fa fa-institution', NULL, 6, '0', 'A'),
-    (18, 2, 'Vídeo', 'imprensa/video', 'fa fa-file-video-o', NULL, 7, '0', 'A'),
-    (19, 2, 'Link', 'imprensa/link', 'fa fa-folder-o', NULL, 8, '0', 'A'),
-    (20, 19, 'Categoria', 'imprensa/link/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
-    (21, 19, 'Arquivo', 'imprensa/link/arquivo', 'fa fa-folder-o', NULL, 1, '0', 'A'),
-    (22, 11, 'Transparência', 'comcam/transparencia', 'fa fa-folder-o', NULL, 2, '0', 'A'),
-    (23, 22, 'Categoria', 'comcam/transparencia/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
-    (24, 22, 'Sub-categoria', 'comcam/transparencia/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
-    (25, 22, 'Arquivo', 'comcam/transparencia/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
-    (26, 11, 'Estatuto', 'comcam/estatuto', 'fa fa-folder-o', NULL, 4, '0', 'A'),
-    (27, 11, 'Municipios Associados', 'comcam/municipiosassociados', 'fa fa-area-chart', NULL, 5, '0', 'A'),
-    (28, 11, 'Equipe', 'comcam/equipe', 'fa fa-users', NULL, 6, '0', 'A'),
-    (29, 28, 'Equipe Cargo', 'comcam/equipe/cargo', 'fa fa-address-card', NULL, 1, '0', 'A'),
-    (30, 28, 'Cadastro', 'comcam/equipe/cadastro', 'fa fa-address-card', NULL, 2, '0', 'A'),
-    (31, 11, 'Copa Comcam', 'comcam/copacomcam', 'fa fa-soccer-ball-o', NULL, 7, '0', 'A'),
-    (32, 11, 'Comunicação Social', 'comcam/comunicacaosocial', 'fa  fa-volume-up', NULL, 8, '0', 'A');
+	(1, NULL, 'Configurações', '', 'fa fa-cogs', NULL, 2, '0', 'A'),
+	(2, NULL, 'Imprensa', 'imprensa', 'fa fa-bullhorn', NULL, 1, '0', 'A'),
+	(3, 1, 'Cliente', 'configuracao/cliente', 'fa fa-user', NULL, 1, '0', 'A'),
+	(4, 1, 'Usuários', 'configuracao/usuario', 'fa fa-users', NULL, 2, '0', 'A'),
+	(5, 2, 'Download', 'imprensa/download', 'fa fa-download', NULL, 2, '0', 'A'),
+	(6, 5, 'Categoria', 'imprensa/download/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
+	(7, 5, 'Sub-categoria', 'imprensa/download/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
+	(8, 5, 'Arquivo', 'imprensa/download/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
+	(9, 2, 'Banner', 'imprensa/banner', 'fa fa-picture-o', NULL, 1, '0', 'A'),
+	(10, 2, 'Eventos', 'imprensa/evento', 'fa fa-picture-o', NULL, 3, '0', 'A'),
+	(11, NULL, 'Comcam', 'comcam', 'fa fa-bullhorn', NULL, 2, '0', 'A'),
+	(12, 11, 'Telefone', 'comcam/telefone', 'fa fa-phone', NULL, 1, '0', 'A'),
+	(13, 11, 'Presidente', 'comcam/presidente', 'fa  fa-user-circle', NULL, 2, '0', 'A'),
+	(14, 2, 'Notícia', 'imprensa/noticia', 'fa fa-folder', NULL, 4, '0', 'A'),
+	(15, 11, 'Infraestrutura', 'comcam/infraestrutura', 'fa fa-institution', NULL, 3, '0', 'A'),
+	(16, 2, 'Informativo', 'imprensa/informativo', 'fa fa-folder-o', NULL, 5, '0', 'A'),
+	(17, 2, 'institucional', 'imprensa/institucional', 'fa fa-institution', NULL, 6, '0', 'A'),
+	(18, 2, 'Vídeo', 'imprensa/video', 'fa fa-file-video-o', NULL, 7, '0', 'A'),
+	(19, 2, 'Link', 'imprensa/link', 'fa fa-folder-o', NULL, 8, '0', 'A'),
+	(20, 19, 'Categoria', 'imprensa/link/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
+	(21, 19, 'Arquivo', 'imprensa/link/arquivo', 'fa fa-folder-o', NULL, 1, '0', 'A'),
+	(22, 11, 'Transparência', 'comcam/transparencia', 'fa fa-folder-o', NULL, 2, '0', 'A'),
+	(23, 22, 'Categoria', 'comcam/transparencia/categoria', 'fa fa-folder-o', NULL, 1, '0', 'A'),
+	(24, 22, 'Sub-categoria', 'comcam/transparencia/subcategoria', 'fa fa-folder-o', NULL, 2, '0', 'A'),
+	(25, 22, 'Arquivo', 'comcam/transparencia/arquivo', 'fa fa-upload', NULL, 3, '0', 'A'),
+	(26, 11, 'Estatuto', 'comcam/estatuto', 'fa fa-folder-o', NULL, 4, '0', 'A'),
+	(27, 11, 'Municipios Associados', 'comcam/municipiosassociados', 'fa fa-area-chart', NULL, 5, '0', 'A'),
+	(28, 11, 'Equipe', 'comcam/equipe', 'fa fa-users', NULL, 6, '0', 'A'),
+	(29, 28, 'Equipe Cargo', 'comcam/equipe/cargo', 'fa fa-address-card', NULL, 1, '0', 'A'),
+	(30, 28, 'Cadastro', 'comcam/equipe/cadastro', 'fa fa-address-card', NULL, 2, '0', 'A'),
+	(31, 11, 'Copa Comcam', 'comcam/copacomcam', 'fa fa-soccer-ball-o', NULL, 7, '0', 'A'),
+	(32, 11, 'Comunicação Social', 'comcam/comunicacaosocial', 'fa  fa-volume-up', NULL, 8, '0', 'A'),
+	(33, 11, 'Engenharia', 'engenharia/', 'fa fa-users', NULL, 10, '0', 'A'),
+	(35, 33, 'Informativo', 'engenharia/informativos/', 'fa fa-users', NULL, 1, '0', 'A'),
+	(36, 33, 'Projetos', 'engenharia/projeto/', 'fa fa-users', NULL, 2, '0', 'A'),
+	(37, 33, 'Solitação de Projetos', 'engenharia/acesso-restrito/', 'fa fa-users', NULL, 3, '0', 'A');
 
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
@@ -6823,12 +6827,15 @@ CREATE TABLE `engenharia_projeto` (
 	`artigo` TEXT NULL DEFAULT NULL COLLATE 'utf8_general_ci',
 	`status_registro` CHAR(1) NOT NULL DEFAULT 'A' COLLATE 'utf8_general_ci',
 	`id_usuario` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`data_criacao` DATETIME NULL DEFAULT NULL,
+	`data_analise` DATETIME NULL DEFAULT NULL,
+	`data_parecer` DATETIME NULL DEFAULT NULL,
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `id_cliente` (`id_cliente`) USING BTREE
 )
 COLLATE='utf8_general_ci'
 ENGINE=InnoDB
-AUTO_INCREMENT=16
+AUTO_INCREMENT=23
 ;
 
 
@@ -6857,12 +6864,13 @@ CREATE TABLE `engenharia_projeto_foto` (
 	`foto` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `id_engenharia_projeo` (`id_engenharia_projeto`) USING BTREE,
-	CONSTRAINT `FK_engenharia_projeto_foto_engenharia_projeto_foto` FOREIGN KEY (`id_engenharia_projeto`) REFERENCES `db_portal_comcam`.`engenharia_projeto_foto` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+	CONSTRAINT `FK_engenharia_projeto_foto_engenharia_projeto` FOREIGN KEY (`id_engenharia_projeto`) REFERENCES `db_portal_comcam`.`engenharia_projeto` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
 )
 COLLATE='utf8_general_ci'
 ENGINE=InnoDB
-AUTO_INCREMENT=12
+AUTO_INCREMENT=45
 ;
+
 
 CREATE TABLE `engenharia_projeto_parecer` (
 	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
