@@ -6709,17 +6709,20 @@ CREATE TABLE IF NOT EXISTS `estatuto` (
 ) ENGINE=InnoDB DEFAULT CHARSET=UTF8;
 
 -- Criando estrutura para tabela estatuto_anexo
-CREATE TABLE IF NOT EXISTS `estatuto_anexo` (
-    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-    `id_estatuto` int(10) unsigned NOT NULL,
-    `descricao` varchar(255) NOT NULL,
-    `arquivo` varchar(255) NOT NULL,
-    PRIMARY KEY (`id`),
-    KEY `FK_estatuto_anexo_estatuto` (`id_estatuto`),
-    CONSTRAINT `FK_estatuto_anexo_estatuto` FOREIGN KEY (`id_estatuto`) REFERENCES `estatuto` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+CREATE TABLE `estatuto_anexo` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_estatuto` INT(10) UNSIGNED NOT NULL,
+	`descricao` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`arquivo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`ordem` INT(11) NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `FK_estatuto_anexo_estatuto` (`id_estatuto`) USING BTREE,
+	CONSTRAINT `FK_estatuto_anexo_estatuto` FOREIGN KEY (`id_estatuto`) REFERENCES `db_portal_comcam`.`estatuto` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB;
 
--- Criando estrutura para tabela municipio_associado
+iando estrutura para tabela municipio_associado
 CREATE TABLE `municipio_associado` (
 	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
 	`id_cliente` INT(10) UNSIGNED NOT NULL,

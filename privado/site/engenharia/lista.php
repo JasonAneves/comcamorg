@@ -8,7 +8,7 @@
                         <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;">Informativos</h3>
 
                         <p class="acessibilidade text-center">
-                            <a href="<?= $CAMINHO ?>infraestrutura/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde" style=" border:none;margin-top: 20px" role="button">
+                            <a href="<?= $CAMINHO ?>engenharia-informativos/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde" style=" border:none;margin-top: 20px" role="button">
                                 <i class="fa fa-question" aria-hidden="true" style="color: #000; margin-right: 5px;"></i>Saiba mais
                             </a>
                         </p>
@@ -24,7 +24,7 @@
                         <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;">Projetos</h3>
 
                         <p class="acessibilidade text-center">
-                            <a href="<?= $CAMINHO ?>infraestrutura/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde" style=" border:none;margin-top: 20px" role="button">
+                            <a href="<?= $CAMINHO ?>engenharia-informativos<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde" style=" border:none;margin-top: 20px" role="button">
                                 <i class="fa fa-question" aria-hidden="true" style="color: #000; margin-right: 5px;"></i>Saiba mais
                             </a>
                         </p>

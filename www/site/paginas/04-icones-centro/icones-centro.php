@@ -2,13 +2,13 @@
   <div class="container div-icones-centro acessibilidade">
     <div class="icones-centros">
       <div class="div-icones ico-1" uk-scrollspy="cls: uk-animation-slide-bottom; repeat: false" >
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973">
+        <a href="<?= $CAMINHO ?>transparencia/">
           <div class="div-icone">
             <img src="<?= $CAMINHO ?>/assets/images/transparencia.png" alt="Transpar&ecirc;cia" target="__blank">
             <p class="acessibilidade">Transpar&ecirc;cia</p>
           </div>
         </a>
-        <a href="http://18.229.19.79/pronimtb/index.asp?acao=4&item=5" target="__blank">
+        <a href="<?= $CAMINHO ?>equipe/" target="__blank">
           <div class="div-icone diretoria">
             <img src="<?= $CAMINHO ?>/assets/images/diretoria.png" alt="Diretoria">
             <p class="acessibilidade">Diretoria</p>
@@ -17,7 +17,7 @@
         <a href="<?= $CAMINHO ?>infraestrutura/" target="__blank">
           <div class="div-icone adm-financas">
             <img src="<?= $CAMINHO ?>/assets/images/infra-estrutura.png" alt="Infra-estrutura">
-            <p class="acessibilidade">Infra-estrutura</p>
+            <p class="acessibilidade">Infraestrutura</p>
           </div>
         </a>
         <a href="<?= $CAMINHO ?>estatuto/" target="__blank">
@@ -29,7 +29,7 @@
         <a href="<?= $CAMINHO ?>presidente/" target="__blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/ex-presidente.png" alt="Prefeitos">
-            <p class="acessibilidade">Ex-Presidentes</p>
+            <p class="acessibilidade">Presidentes</p>
           </div>
         </a>
         <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">

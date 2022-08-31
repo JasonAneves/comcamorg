@@ -68,7 +68,7 @@
                                                 <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;"><?= ($servicos['descricao']) ?></h3>
             
                                                 <p class="acessibilidade text-center">
-                                                    <a href="<?= $CAMINHO ?>copa-comcam/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button">
+                                                    <a href="<?= $CAMINHO ?>comunicacaosocial/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button">
                                                         <i class="fa fa-question" aria-hidden="true" style="color: #000; margin-right: 5px;"></i>Saiba mais
                                                     </a>
                                                 </p>

@@ -68,7 +68,7 @@
                                                 <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;"><?= ($servicos['descricao']) ?></h3>
             
                                                 <p class="acessibilidade text-center">
-                                                    <a href="<?= $CAMINHO ?>copa-comcam/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button">
+                                                    <a href="<?= $CAMINHO ?>estatuto/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button">
                                                         <i class="fa fa-question" aria-hidden="true" style="color: #000; margin-right: 5px;"></i>Saiba mais
                                                     </a>
                                                 </p>
@@ -88,12 +88,12 @@
                             <ul class="pagination pagination-lg">
                                 <?php if ($at > 1) { ?>
                                     <li>
-                                        <a href="<?= $CAMINHO ?>copa-comcam/pagina/1">
+                                        <a href="<?= $CAMINHO ?>estatuto/pagina/1">
                                             <i class="fa fa-angle-double-left"></i>
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="<?= $CAMINHO ?>copa-comcam/pagina/<?= $at - 1 ?>">
+                                        <a href="<?= $CAMINHO ?>estatuto/pagina/<?= $at - 1 ?>">
                                             <i class="fa fa-angle-left"></i>
                                         </a>
                                     </li>
@@ -104,16 +104,16 @@
 
                                 for ($x; $x <= $y; $x++) {
                                     ?>
-                                    <li <?php if ($x == $at) echo "class='active'" ?>><a href="<?= $CAMINHO ?>copa-comcam/pagina/<?= $x ?>"><?= $x ?></a></li>
+                                    <li <?php if ($x == $at) echo "class='active'" ?>><a href="<?= $CAMINHO ?>estatuto/pagina/<?= $x ?>"><?= $x ?></a></li>
                                 <?php } ?>	
                                 <?php if ($at < $totalPag) { ?>		  
                                     <li>
-                                        <a href="<?= $CAMINHO ?>copa-comcam/pagina/<?= $at + 1 ?>">
+                                        <a href="<?= $CAMINHO ?>estatuto/pagina/<?= $at + 1 ?>">
                                             <i class="fa fa-angle-right"></i>
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="<?= $CAMINHO ?>copa-comcam/pagina/<?= $totalPag ?>">
+                                        <a href="<?= $CAMINHO ?>estatuto/pagina/<?= $totalPag ?>">
                                             <i class="fa fa-angle-double-right"></i>
                                         </a>
                                     </li>

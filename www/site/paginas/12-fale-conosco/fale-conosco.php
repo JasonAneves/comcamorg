@@ -47,7 +47,7 @@ if (!empty($_POST)) {
         $headers = "COMCAM - Email enviado do formulário Fale Conosco";
 
         $mensagem = $html;
-        $destino[0]['email'] = "pauloasmoro@gmail.com";
+        $destino[0]['email'] = $clienteEmail[0]['email'];
         $destino[0]['nome'] = "nome";
         $destino[0]['telefone'] = "telefone";
         $destino[0]['mensagem'] = "mensagem";
