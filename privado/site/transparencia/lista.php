@@ -1,0 +1,203 @@
+<style>
+    .card-header{
+    width: 660px;
+    border-radius: 10px;
+    cursor: pointer;
+    
+}
+
+.collapse-subcategoria{
+    cursor: pointer;
+}
+
+.card-header h3{
+    margin-left: 57px;
+}
+
+.fa-transparencia:before {
+    content: "\f019";
+    font-size: 22px;
+    margin-right: 14px;
+}
+
+.card-body p{
+    font-family: 'Roboto' sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    padding: 7px 15px;
+    margin: 0;
+    margin-left: 40px;
+    border-bottom: solid 1px #e6e6e6;
+}
+
+.card-transparencias p{
+    width: 370px;
+    position: relative;
+    right: 88px;
+}
+
+
+.collapse-subcategoria {
+    width: 330px;
+    border-radius: 10px;
+    margin-left: 25px;
+    width: 420px;
+}   
+.card-body {
+    width: 68%;
+    border-radius: 10px;
+    margin-left: 45px;
+}   
+
+.container-transparencias{
+    height: 100vh;
+}
+
+.titulo-transparencia{
+    font: normal normal 900 42px/57px Segoe UI;
+    letter-spacing: 0px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+
+@media(max-width: 600px){
+    .card-header{
+        width: 530px;
+    }
+}
+
+@media(max-width: 420px) {
+    .collapse-subcategoria {
+        width: 297px;
+    }
+    .card-header {
+        width: 362px;
+    }
+    .card-header h3 {
+        margin-left: 17px;
+    }
+    .card-body p {
+        margin-left: -32px;
+    }
+}
+
+
+</style>
+
+
+<?php
+
+$qrytransparenciaGeral = Conexao::chamar()->prepare("SELECT * FROM transparencia_categoria
+                                                                            WHERE id_cliente = :id_cliente
+                                                                            AND status_registro = :status_registro
+                                                                            ORDER BY  id DESC");
+$qrytransparenciaGeral->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
+$qrytransparenciaGeral->bindValue("status_registro", 'A', PDO::PARAM_STR);
+$qrytransparenciaGeral->execute();
+$buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
+
+
+
+?>
+
+
+
+<div class="container container-transparencias">
+    <div class="titulo-transparencia">
+        transparenciaS
+    </div>
+    <div id="accordion">
+
+        <?php foreach ($buscatransparencias as $indexdownlaod => $transparencia) {  ; 
+            $qrytransparenciasAnexos = Conexao::chamar()->prepare("SELECT * FROM transparencia
+                                                                            WHERE id_cliente = :id_cliente
+                                                                            AND status_registro = :status_registro
+                                                                            AND id_categoria = :id_categoria
+                                                                            ORDER BY  id DESC");
+            $qrytransparenciasAnexos->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
+            $qrytransparenciasAnexos->bindValue("status_registro", 'A', PDO::PARAM_STR);
+            $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
+            $qrytransparenciasAnexos->execute();
+            $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
+            
+            ?>
+
+            <div class="card" style="border: none;">
+                <?php
+                $qrySubCategoria = Conexao::chamar()->prepare("SELECT * FROM transparencia_subcategoria
+                                                            WHERE id_categoria = :id_categoria
+                                                            AND status_registro = :status_registro
+                                                            ORDER BY  id DESC");
+                $qrySubCategoria->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
+                $qrySubCategoria->bindValue("status_registro", 'A', PDO::PARAM_STR);
+                $qrySubCategoria->execute();
+                $buscasubCategoria = $qrySubCategoria->fetchAll(PDO::FETCH_ASSOC);
+
+
+                ?>
+
+                <div class="card-header" style=" background: transparent;" data-toggle="collapse" id="heading<?= $indexdownlaod ?>" data-target="#collapse_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0">
+                    <h3 class="mb-0">
+                        <i class="fa fa-folder-open" aria-hidden="true"></i>
+                        <?= $transparencia['descricao'] ?>
+                </div>
+
+                <div id="collapse_<?= $indexdownlaod ?>" class="collapse" aria-labelledby="heading0" data-parent="#accordion" style="">
+                    <div class="card-body">
+                        <div class="card">
+                            <?php
+
+                           
+                                foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { 
+                                    if ($anexos['id_subcategoria'] == "") { ?>
+                                
+                                    <div class="card-body card-transparencias">
+                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
+                                            <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
+                                        </a>
+                                    </div>
+
+                                <?php  }
+                            }
+                            foreach ($buscasubCategoria as $indexSubcategoria => $subcategoria) {
+                                ?>
+                                <div class="card-header collapse-subcategoria" data-toggle="collapse" data-target="#collapse0_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0_<?= $indexdownlaod ?>" id="heading0_<?= $indexdownlaod ?>">
+                                    <h3 class="mb-0">
+                                        <i class="fa fa-folder-open" aria-hidden="true"></i>
+                                        <?= $subcategoria['descricao'] ?>
+                                    </h3>
+                                </div>
+                            
+                            <?php }
+
+                            $qrytransparenciasAnexos = Conexao::chamar()->prepare("SELECT * FROM transparencia
+                                                                            WHERE id_cliente = :id_cliente
+                                                                            AND status_registro = :status_registro
+                                                                            AND id_categoria = :id_categoria
+                                                                            AND id_subcategoria IS NOT NULL
+                                                                            ORDER BY  id DESC");
+                            $qrytransparenciasAnexos->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
+                            $qrytransparenciasAnexos->bindValue("status_registro", 'A', PDO::PARAM_STR);
+                            $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
+                            $qrytransparenciasAnexos->execute();
+                            $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
+                                
+                            ?>
+                            <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion" style="">
+                                <?php foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { ?>
+                                    <div class="card-body">
+                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
+                                            <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
+                                        </a>
+                                    </div>
+                                <?php } ?>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+    </div>
+</div>

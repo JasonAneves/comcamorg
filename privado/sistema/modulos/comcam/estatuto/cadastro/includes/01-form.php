@@ -16,7 +16,6 @@
                 </div>
                 <div class="col-sm-12 form-group">
                     <div class="row" style="display:flex; align-items:end;">
-                        
                     </div>
                 </div>
             </div>
@@ -24,7 +23,7 @@
         <div class="card-form">
             <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Anexos Relacionados</span></div>
             <div class="card-form-body">
-                <?php include "$root/privado/sistema/classes/galerias/anexo.php"; ?>
+                <?php  include "$root/privado/sistema/classes/galerias/anexo.php";  ?>
             </div>
         </div>
         <?php include "03-button.php"; ?>

@@ -62,7 +62,7 @@
                                 ?>
                                 <div class="col-md-4">
                                     <a href="<?= $CAMINHO ?>procuradoriajuridica/<?= $servicos['id'] ?>">
-                                        <div class="thumbnail" style="">
+                                        <div class="thumbnail">
                                             <!-- <img src="<?= $foto ?>" class="foto-servico-lista img-responsive" style="margin-top: 20px;max-height: 180px"/> -->
                                             <div class="caption">
                                                 <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;"><?= ($servicos['titulo']) ?></h3>

@@ -529,6 +529,7 @@ function pag($d) {
         "engenharia" => "engenharia/lista.php",
         "engenharia-informativos" => "engenharia/informativos/lista.php",
         "engenharia-projetos" => "engenharia/projetos/lista.php",
+        "transparencia" => "transparencia/lista.php"
     );
     if (array_key_exists(trim($d), $ar)) {
         return $ar[$d];
