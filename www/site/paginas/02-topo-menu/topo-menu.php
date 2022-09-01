@@ -12,8 +12,9 @@
             </div>
             <div class="dropdown collapse navbar-collapse no-padding" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav menu-topo-nav">
-                    <li class="dropdown home hidden-xs hidden-sm ">
-                        <a href=" <?= $CAMINHO ?>"><img src="<?= $CAMINHO ?>/assets/images/home.png"></img></a>
+                     <li class="acessbilidade dropdown">
+                        <a href="<?= $CAMINHO ?>estatuto/" class="acessbilidade"> ESTATUTO
+                        </a>
                     </li>
 
                     <li class="acessbilidade dropdown">
@@ -33,10 +34,10 @@
                         </a>
                     </li>
 
-                    <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>galeria-fotos/">FOTOS
+                    <!-- <li class="dropdown">
+                        <a href="<?= $CAMINHO ?>eventos/">FOTOS
                         </a>
-                    </li>
+                    </li> -->
 
                     <li class="dropdown">
                         <a href="<?= $CAMINHO ?>links/">LINKS
@@ -47,7 +48,7 @@
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="<?= $CAMINHO ?>tv-turismo">MUNICIPIOS
+                        <a href="<?= $CAMINHO ?>municipios-associados">MUNICIPIOS
                         </a>
                     </li>
                     <li class="dropdown">

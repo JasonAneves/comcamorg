@@ -26,6 +26,12 @@
                     </div>
                 </div>
             </div>
+            <div class="card-form">
+            <div class="card-form-topico"><span><i class="fa fa-chevron-right" aria-hidden="true"></i> Anexos Relacionados</span></div>
+            <div class="card-form-body">
+                <?php  include "$root/privado/sistema/classes/galerias/anexo.php";  ?>
+            </div>
+        </div>
         </div>
 
 

@@ -61,17 +61,12 @@
                                 // }
                                 ?>
                                 <div class="col-md-4">
-                                    <a href="<?= $CAMINHO ?>procuradoriajuridica/<?= $servicos['id'] ?>">
+                                    <a href="<?= $CAMINHO ?>procuradoria-juridica/<?= $servicos['id'] ?>">
                                         <div class="thumbnail">
                                             <!-- <img src="<?= $foto ?>" class="foto-servico-lista img-responsive" style="margin-top: 20px;max-height: 180px"/> -->
                                             <div class="caption">
                                                 <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;"><?= ($servicos['titulo']) ?></h3>
             
-                                                <p class="acessibilidade text-center">
-                                                    <a href="<?= $CAMINHO ?>procuradoriajuridica/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button">
-                                                        <i class="fa fa-question" aria-hidden="true" style="color: #000; margin-right: 5px;"></i>Saiba mais
-                                                    </a>
-                                                </p>
                                             </div>
                                         </div>
                                     </a>

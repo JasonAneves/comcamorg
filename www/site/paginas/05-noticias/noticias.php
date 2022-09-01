@@ -148,7 +148,6 @@ if (count($noticiaUltimas) > 0) {
             </div>
         </div>
     </div>
-    <?php if (count($vetor_ultimas) > 3) { ?>
         <div class="botao-ver-todos-eventos">
             <a href="<?= $CAMINHO ?>noticias/">
                 <div class="ver-todo botao col-xs-3 col-lg-3 alinha-center acessibilidade">
@@ -156,5 +155,4 @@ if (count($noticiaUltimas) > 0) {
             </a>
         </div>
         </div>
-    <?php } ?>
 </section>

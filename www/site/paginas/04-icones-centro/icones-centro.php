@@ -4,71 +4,71 @@
       <div class="div-icones ico-1" uk-scrollspy="cls: uk-animation-slide-bottom; repeat: false" >
         <a href="<?= $CAMINHO ?>transparencia/">
           <div class="div-icone">
-            <img src="<?= $CAMINHO ?>/assets/images/transparencia.png" alt="Transpar&ecirc;cia" target="__blank">
+            <img src="<?= $CAMINHO ?>/assets/images/transparencia.png" alt="Transpar&ecirc;cia" target="_blank">
             <p class="acessibilidade">Transpar&ecirc;cia</p>
           </div>
         </a>
-        <a href="<?= $CAMINHO ?>equipe/" target="__blank">
+        <a href="<?= $CAMINHO ?>diretoria/" target="_blank">
           <div class="div-icone diretoria">
             <img src="<?= $CAMINHO ?>/assets/images/diretoria.png" alt="Diretoria">
             <p class="acessibilidade">Diretoria</p>
           </div>
         </a>
-        <a href="<?= $CAMINHO ?>infraestrutura/" target="__blank">
+        <a href="<?= $CAMINHO ?>infraestrutura/" target="_blank">
           <div class="div-icone adm-financas">
             <img src="<?= $CAMINHO ?>/assets/images/infra-estrutura.png" alt="Infra-estrutura">
             <p class="acessibilidade">Infraestrutura</p>
           </div>
         </a>
-        <a href="<?= $CAMINHO ?>estatuto/" target="__blank">
+        <a href="<?= $CAMINHO ?>estatuto/" target="_blank">
           <div class="div-icone servicos">
             <img src="<?= $CAMINHO ?>/assets/images/estatuto.png" alt="Estatuto">
             <p class="acessibilidade">Estatuto</p>
           </div>
         </a>
-        <a href="<?= $CAMINHO ?>presidente/" target="__blank">
+        <a href="<?= $CAMINHO ?>presidente/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/ex-presidente.png" alt="Prefeitos">
             <p class="acessibilidade">Presidentes</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>prefeitos/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/prefeitos.png" alt="Concursos">
             <p class="acessibilidade">Prefeitos</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>comunicacaosocial/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/comunicacao.png" alt="Comunicação Social">
             <p class="acessibilidade">Comunicação Social</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>equipe/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/secretaria.png" alt="Secretaria Executiva">
             <p class="acessibilidade">Secretaria Executiva</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="<?= $CAMINHO ?>procuradoria-juridica/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/procuradoria.png" alt="Procuradoria Jurídica">
             <p class="acessibilidade">Procuradoria Jurídica</p>
           </div>
         </a>
-        <a href="<?= $CAMINHO ?>informativo/" target="__blank">
+        <a href="<?= $CAMINHO ?>informativo/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/informativos.png" alt="Informativos">
             <p class="acessibilidade">Informativos</p>
           </div>
         </a>
-        <a href="<?= $CAMINHO ?>telefone/" target="__blank">
+        <a href="<?= $CAMINHO ?>telefone/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/telefone.png" alt="Telefones Úteis">
             <p class="acessibilidade">Telefones Úteis</p>
           </div>
         </a>
-        <a href="http://www.ingadigital.com.br/transparencia/?id_cliente=11973&sessao=b054603368csb0" target="__blank">
+        <a href="http://webmail.comcam.com.br/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/webmail.png" alt="Webmail">
             <p class="acessibilidade">Webmail</p>

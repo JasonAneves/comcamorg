@@ -129,7 +129,27 @@ CREATE TABLE IF NOT EXISTS `controle_menu` (
     CONSTRAINT `FK_controle_menu_controle_menu` FOREIGN KEY (`id_menu`) REFERENCES `controle_menu` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
 
--- Inserindo dados para a tabela controle_menu
+-- Copiando estrutura do banco de dados para db_portal_comcam
+CREATE DATABASE IF NOT EXISTS `db_portal_comcam` /*!40100 DEFAULT CHARACTER SET utf8 */;
+USE `db_portal_comcam`;
+
+-- Copiando estrutura para tabela db_portal_comcam.controle_menu
+CREATE TABLE IF NOT EXISTS `controle_menu` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_menu` int(10) unsigned DEFAULT NULL,
+  `descricao` varchar(255) NOT NULL,
+  `pasta` varchar(255) DEFAULT NULL,
+  `icone` varchar(255) DEFAULT NULL,
+  `link` varchar(255) DEFAULT NULL,
+  `ordem` int(11) NOT NULL,
+  `mapa_site` char(1) NOT NULL DEFAULT '0',
+  `status_registro` char(1) NOT NULL DEFAULT 'A',
+  PRIMARY KEY (`id`),
+  KEY `fk_menu_menu_idx` (`id_menu`),
+  CONSTRAINT `FK_controle_menu_controle_menu` FOREIGN KEY (`id_menu`) REFERENCES `controle_menu` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8;
+
+-- Copiando dados para a tabela db_portal_comcam.controle_menu: ~35 rows (aproximadamente)
 /*!40000 ALTER TABLE `controle_menu` DISABLE KEYS */;
 INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `link`, `ordem`, `mapa_site`, `status_registro`) VALUES
 	(1, NULL, 'Configurações', '', 'fa fa-cogs', NULL, 2, '0', 'A'),
@@ -167,7 +187,15 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
 	(33, 11, 'Engenharia', 'engenharia/', 'fa fa-users', NULL, 10, '0', 'A'),
 	(35, 33, 'Informativo', 'engenharia/informativos/', 'fa fa-users', NULL, 1, '0', 'A'),
 	(36, 33, 'Projetos', 'engenharia/projeto/', 'fa fa-users', NULL, 2, '0', 'A'),
-	(37, 33, 'Solitação de Projetos', 'engenharia/acesso-restrito/', 'fa fa-users', NULL, 3, '0', 'A');
+	(37, 33, 'Solitação de Projetos', 'engenharia/acesso-restrito/', 'fa fa-users', NULL, 3, '0', 'A'),
+	(38, 33, 'Procuradoria-Jurídica', 'comcam/procuradoria-juridica', 'fa fa-users', NULL, 8, '0', 'A'),
+	(39, 33, 'Diretoria', 'comcam/diretoria', 'fa fa-users', NULL, 9, '0', 'A');
+/*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
+
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
 
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
 
@@ -6761,6 +6789,22 @@ CREATE TABLE IF NOT EXISTS `procuradoria_juridica` (
     KEY `FK_procuradoria_juridica_cliente` (`id_cliente`),
     CONSTRAINT `FK_procuradoria_juridica_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE `procuradoria_juridica_anexo` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`id_procuradoria` INT(11) UNSIGNED NOT NULL,
+	`ordem` INT(11) NULL DEFAULT NULL,
+	`descricao` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`arquivo` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `id_procuradoria` (`id_procuradoria`) USING BTREE,
+	CONSTRAINT `FK_procuradoria_juridica_anexo_procuradoria_juridica` FOREIGN KEY (`id_procuradoria`) REFERENCES `db_portal_comcam`.`procuradoria_juridica` (`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=3
+;
+
 
 
 CREATE TABLE `video` (

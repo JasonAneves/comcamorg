@@ -24,7 +24,7 @@ if (count($buscaLinks) > 0) {
                 <?php } ?>
             </div>
             <div class="botao-ver-todos-eventos">
-                <a href="<?= $CAMINHO ?>agenda-eventos/">
+                <a href="<?= $CAMINHO ?>links/">
                     <div class="ver-todo botao col-xs-3 col-lg-5 alinha-center acessibilidade">
                     ACESSAR OUTROS LINKS
                 </a>
