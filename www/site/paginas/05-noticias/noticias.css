@@ -94,8 +94,6 @@
     left: 60px;
 }
 
-.noticia {}
-
 .imagem-geral img {
     width: 90%;
     transition: 0.5s ease-out;
@@ -160,6 +158,7 @@
 
 .ultimas-cards{
     transition: 0.5s ease-out;
+    height: 300px;
 }
 
 

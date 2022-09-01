@@ -16,7 +16,7 @@ if (count($objMunicipios) > 0) {
 
     <section class="municipio-geral">
         <div class="container">
-            <div class="titulo-municipios">
+            <div class="titulo-municipios" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">
                 <h1>Municípios da Região de&nbsp;</h1>
                 <h2>Campo Mourão</h2>
             </div>

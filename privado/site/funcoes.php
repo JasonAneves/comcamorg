@@ -457,7 +457,7 @@ function pag($d) {
         "artigos-categoria" => "artigos/lista.php",
         "visualiza-artigo" => "artigos/visualiza_artigo.php",
         "visualiza" => "artigos/visualiza.php",
-        "procuradoriajuridica" => "procuradoriajuridica/lista.php",
+        "procuradoria-juridica" => "procuradoria-juridica/lista.php",
         "comunicacaosocial" => "comunicacaosocial/lista.php",
         "estatuto" => "estatuto/lista.php",
         "links" => "links/lista.php",
@@ -529,7 +529,9 @@ function pag($d) {
         "engenharia" => "engenharia/lista.php",
         "engenharia-informativos" => "engenharia/informativos/lista.php",
         "engenharia-projetos" => "engenharia/projetos/lista.php",
-        "transparencia" => "transparencia/lista.php"
+        "transparencia" => "transparencia/lista.php",
+        "prefeitos" => "prefeitos/lista.php",
+        "diretoria" => "diretoria/lista.php"
     );
     if (array_key_exists(trim($d), $ar)) {
         return $ar[$d];

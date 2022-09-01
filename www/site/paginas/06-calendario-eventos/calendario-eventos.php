@@ -36,13 +36,11 @@ $contador = 5;
             </a>
         <?php } ?>
     </div>
-    <?php if (count($objEvento) > 7) { ?>
         <div class="botao-ver-todos-eventos">
             <a href="<?= $CAMINHO ?>eventos/">
                 <div class="ver-todo botao col-xs-3 col-lg-3 alinha-center acessibilidade">
                     ACESSAR TODOS OS EVENTOS
             </a>
         </div>
-    <?php } ?>
     </div>
 </section>

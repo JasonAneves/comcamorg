@@ -13,6 +13,8 @@ $BuscaVideos = $qryVideo->fetchAll(PDO::FETCH_ASSOC);
 
 $contador = 5;
 
+
+if (count($BuscaVideos) > 0) {
 ?>
 
 
@@ -74,6 +76,7 @@ $contador = 5;
     </div>
 </section>
 
+<?php } ?>
 
 
 
