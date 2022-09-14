@@ -28,32 +28,23 @@ if (count($BuscaVideos) > 0) {
             <div class="titulo-desc">
                 <span>Galeria de Videos</span>
             </div>
-            <div class="descricao-galeria">
+            <!-- <div class="descricao-galeria">
                 <p>Cras malesuada, felis placerat convallis suscipit, quam sapien molestie ligula, vel pulvinar eros diam quis massa. Morbi velit ante, sodales</p>
-            </div>
+            </div> -->
         </div>
         <div class="block col-lg-10">
             <div class="block_content" id="game_highlights">
                 <div class="leftcol">
                     <div class="highlight_ctn">
                         <div class="highlight_overflow">
-
                             <div id="highlight_player_area">
-
                                 <div class="highlight_player_item highlight_movie"> <iframe src="https://www.youtube.com/embed/<?= parse_yturl($BuscaVideos[0]['link']); ?>" frameborder="0" allowfullscreen></iframe> </div>
-
                             </div>
-
                             <div id="highlight_strip">
-
-
                             <?php foreach ($BuscaVideos as $value ) {  ?>
-
                                 <div class="highlight_strip_item" uk-scrollspy="cls: uk-animation-fade; delay: <?= $contador++ ?>00; repeat: false">
-
                                     <a href="https://img.youtube.com/vi/<?= parse_yturl($value['link']) ?>/default.jpg" class="movie"><img src="https://img.youtube.com/vi/<?= parse_yturl($value['link']) ?>/default.jpg" class="teste"></a>
                                     <p><?= $value['titulo'] ?></p>
-
                                 </div>
                                 <?php } ?>
                             </div>
@@ -62,11 +53,8 @@ if (count($BuscaVideos) > 0) {
                 </div>
 
             </div>
-
             <div style="clear: both;"></div>
-
         </div>
-
     </div>
     <div class="botao-ver-todos-videos">
         <a href="<?= $CAMINHO ?>galeria-videos/">
@@ -114,7 +102,7 @@ if (count($BuscaVideos) > 0) {
 
                 var movieWidth = 630;
 
-                var movieHeight = 481;
+                var movieHeight = 480;
 
                 var movieFrame = 0;
 

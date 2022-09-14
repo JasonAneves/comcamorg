@@ -54,7 +54,7 @@ if ($id) {
                     <small><?=$registro['chapeu']?></small>
                 </div>
                 <?php if (count($fotoArtigo['id']) > 0) { ?>
-                <a href="<?= $img ?>" data-toggle="lightbox" data-gallery="quem_somos_fotos" data-title="<?= $fotoArtigo['legenda'] ?>">
+                <a href="<?= $img ?>" data-lightbox="example-set" data-gallery="quem_somos_fotos" data-title="<?= $fotoArtigo['legenda'] ?>">
                     <img style="width: 100%; height: 360px; object-fit: contain; margin: 15px auto; display: block; padding: 4px; background-color: #fff; border: 1px solid #ddd; border-radius: 4px;" src="<?= $img ?>"/>
                 </a>
                 <?php } ?>
@@ -83,7 +83,7 @@ if ($id) {
                             $img = !empty($foto['foto']) ? $CAMINHOIMG . "/"  . $foto['foto'] : $CAMINHOIMGCSS . "/sem_foto.jpg";
                     ?>
                         <div class="col-lg-2 col-md-3 col-sm-3 col-xs-12">
-                            <a href="<?= $img ?>" data-toggle="lightbox" data-gallery="quem_somos_fotos" data-title="<?= $foto['legenda'] ?>">
+                            <a href="<?= $img ?>" data-lightbox="example-set" data-gallery="quem_somos_fotos" data-title="<?= $foto['legenda'] ?>">
                                 <img src="<?= $img ?>" class="img-thumbnail foto-galeria" alt="<?= $foto['legenda'] ?>"/>
                             </a>
                         </div>
@@ -102,15 +102,25 @@ if ($id) {
                     <div class="panel-body">
                         <?php
                         $videos = Conexao::chamar()->query("SELECT * FROM {$tabela}_video WHERE id_artigo = $registro[id] ORDER BY id DESC");
-                        foreach ($videos->fetchAll(PDO::FETCH_ASSOC) as $video) {
+                        foreach ($videos->fetchAll(PDO::FETCH_ASSOC) as $indexVideo => $video) {
                             $link = video($video['link']);
-                            ?>
-
-                            <a href="<?=$link['embed']?>" data-toggle="lightbox" data-gallery="quem_somos_videos" data-title="<?=$link['title']?>">
-                                <img src="<?=$link['img']?>" class="img-thumbnail foto-galeria" />
+                        ?>
+        
+                            <a href="<?= $link['embed'] ?>" class="col-lg-4" data-target="#basicModal_<?= $indexVideo ?>" data-toggle="modal" data-gallery="quem_somos_videos" data-title="<?= $link['title'] ?>">
+                                <img src="<?= $link['img'] ?>" class="img-thumbnail foto-galeria" />
+                                <p><?= $video['titulo'] ?></p>
                             </a>
-                            <?php
-                          }
+                            <div class="modal fade testemodal" id="basicModal_<?= $indexVideo ?>" tabindex="-1" role="dialog" aria-labelledby="basicModal_<?= $indexVideo ?>" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body video-galeria">
+                                            <iframe id="youriframeid" src="<?= $link['embed'] ?>" frameborder="0" allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php
+                        }
                         ?>
                     </div>
                 </div>
