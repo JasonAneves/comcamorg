@@ -50,7 +50,7 @@
 }   
 
 .container-transparencias{
-    height: 100vh;
+    height: auto;
 }
 
 .titulo-transparencia{
@@ -58,6 +58,10 @@
     letter-spacing: 0px;
     text-align: center;
     padding: 20px 0;
+}
+
+.card-header{
+    background: transparent;
 }
 
 
