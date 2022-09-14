@@ -50,7 +50,7 @@
 }   
 
 .container-downloads{
-    height: 100vh;
+    height: auto;
 }
 
 .titulo-download{

@@ -149,7 +149,7 @@ CREATE TABLE IF NOT EXISTS `controle_menu` (
   CONSTRAINT `FK_controle_menu_controle_menu` FOREIGN KEY (`id_menu`) REFERENCES `controle_menu` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8;
 
--- Copiando dados para a tabela db_portal_comcam.controle_menu: ~35 rows (aproximadamente)
+-- Copiando dados para a tabela db_portal_comcam.controle_menu: ~38 rows (aproximadamente)
 /*!40000 ALTER TABLE `controle_menu` DISABLE KEYS */;
 INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `link`, `ordem`, `mapa_site`, `status_registro`) VALUES
 	(1, NULL, 'Configurações', '', 'fa fa-cogs', NULL, 2, '0', 'A'),
@@ -191,6 +191,11 @@ INSERT INTO `controle_menu` (`id`, `id_menu`, `descricao`, `pasta`, `icone`, `li
 	(38, 33, 'Procuradoria-Jurídica', 'comcam/procuradoria-juridica', 'fa fa-users', NULL, 8, '0', 'A'),
 	(39, 33, 'Diretoria', 'comcam/diretoria', 'fa fa-users', NULL, 9, '0', 'A');
 /*!40000 ALTER TABLE `controle_menu` ENABLE KEYS */;
+
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
 
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
 /*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;

@@ -57,9 +57,9 @@
 	if (isset($compartilhamento)) {
 	?>
 
-		<title><?= utf8_encode($compartilhamento['titulo']) ?></title>
+		<title><?= $compartilhamento['titulo'] ?></title>
 		<meta property="og:image" content="<?= $compartilhamento['foto'] ?>" />
-		<meta property="og:title" content="<?= utf8_encode($compartilhamento['titulo']) ?>" />
+		<meta property="og:title" content="<?= $compartilhamento['titulo'] ?>" />
 		<meta property="og:description" content="<?= resumo_artigo($compartilhamento['artigo'], 300) ?>" />
 
 	<?

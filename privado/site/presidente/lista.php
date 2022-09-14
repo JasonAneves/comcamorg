@@ -42,7 +42,7 @@
                     $limit = $max * ($at - 1);
 
                     try {
-                        $qx = Conexao::chamar()->prepare("SELECT * FROM {$tabela} WHERE status_registro = :status_registro AND id_cliente = :id_cliente $and ORDER BY id DESC LIMIT $limit,$max");
+                        $qx = Conexao::chamar()->prepare("SELECT * FROM {$tabela} WHERE status_registro = :status_registro AND id_cliente = :id_cliente $and ORDER BY id DESC");
                         $qx->bindValue(":status_registro", "A", PDO::PARAM_STR);
                         $qx->bindValue(":id_cliente", $cliente, PDO::PARAM_STR);
                         $qx->execute();
@@ -63,7 +63,7 @@
                                         <h3 class="acessibilidade" style="font-size: 16px; text-align: center; color: black;">Email: <?= $servicos['email'] ?></h3>
                                         <p class="acessibilidade text-center">
 
-                                            <!-- <a href="<?= $CAMINHO ?>noticias/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button"> -->
+                                            <!-- <a href="<?= $CAMINHO ?>presidente/<?= $servicos['id'] ?>" class="acessibilidade btn btn-default btn-padrao-verde"  style=" border:none;margin-top: 20px"  role="button"> -->
                                             <!-- <i class="fa fa-question" aria-hidden="true" style="color: #000; margin-right: 5px;"></i>Saiba mais -->
                                             <!-- </a> -->
                                         </p>
@@ -83,12 +83,12 @@
                         <ul class="pagination pagination-lg">
                             <?php if ($at > 1) { ?>
                                 <li>
-                                    <a href="<?= $CAMINHO ?>noticias/pagina/1">
+                                    <a href="<?= $CAMINHO ?>presidente/pagina/1">
                                         <i class="fa fa-angle-double-left"></i>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="<?= $CAMINHO ?>noticias/pagina/<?= $at - 1 ?>">
+                                    <a href="<?= $CAMINHO ?>presidente/pagina/<?= $at - 1 ?>">
                                         <i class="fa fa-angle-left"></i>
                                     </a>
                                 </li>
@@ -99,16 +99,16 @@
 
                             for ($x; $x <= $y; $x++) {
                             ?>
-                                <li <?php if ($x == $at) echo "class='active'" ?>><a href="<?= $CAMINHO ?>noticias/pagina/<?= $x ?>"><?= $x ?></a></li>
+                                <li <?php if ($x == $at) echo "class='active'" ?>><a href="<?= $CAMINHO ?>presidente/pagina/<?= $x ?>"><?= $x ?></a></li>
                             <?php } ?>
                             <?php if ($at < $totalPag) { ?>
                                 <li>
-                                    <a href="<?= $CAMINHO ?>noticias/pagina/<?= $at + 1 ?>">
+                                    <a href="<?= $CAMINHO ?>presidente/pagina/<?= $at + 1 ?>">
                                         <i class="fa fa-angle-right"></i>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="<?= $CAMINHO ?>noticias/pagina/<?= $totalPag ?>">
+                                    <a href="<?= $CAMINHO ?>presidente/pagina/<?= $totalPag ?>">
                                         <i class="fa fa-angle-double-right"></i>
                                     </a>
                                 </li>

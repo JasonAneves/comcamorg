@@ -60,7 +60,7 @@ if ($id) {
                 <?php } ?>
                 <h1 style="font-size: 1.5em; font-weight: 600;" class="acessibilidade text-left"><?= $registro['titulo'] ?></h1>
                 <?= formataArtigo($registro['artigo']) ?>
-                <h1 style="font-size: 1.5em; font-weight: 600;" class="acessibilidade text-left"><?= $registro['link_aplicativo'] ?></h1>
+                <a style="font-size: 1.5em; font-weight: 600;" target="_blank" href="<?= $registro['link_aplicativo'] ?>" class="acessibilidade text-left"><?= $registro['link_aplicativo'] ?></a>
                 <?php echo ($registro['fonte']) ? ("Fonte: ".'<i><b>'.$registro['fonte']).'</b></i>' : ''; ?>
                 
             </div>

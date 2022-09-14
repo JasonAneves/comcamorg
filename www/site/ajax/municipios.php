@@ -18,7 +18,7 @@ try {
 
     foreach ($cidades->fetchAll(PDO::FETCH_ASSOC) AS $municipio )
     {
-        ?><option value="<?= $municipio['id'] ?>"><?= utf8_encode($municipio['nome']) ?></option><?
+        ?><option value="<?= $municipio['id'] ?>"><?= $municipio['nome'] ?></option><?
     }
 
 }

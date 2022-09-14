@@ -100,15 +100,25 @@ if ($id) {
                     <div class="panel-body">
                         <?php
                         $videos = Conexao::chamar()->query("SELECT * FROM {$tabela}_video WHERE id_artigo = $registro[id] ORDER BY id DESC");
-                        foreach ($videos->fetchAll(PDO::FETCH_ASSOC) as $video) {
+                        foreach ($videos->fetchAll(PDO::FETCH_ASSOC) as $indexVideo => $video) {
                             $link = video($video['link']);
-                            ?>
-
-                            <a href="<?=$link['embed']?>" data-toggle="lightbox" data-gallery="quem_somos_videos" data-title="<?=$link['title']?>">
-                                <img src="<?=$link['img']?>" class="img-thumbnail foto-galeria" />
+                        ?>
+        
+                            <a href="<?= $link['embed'] ?>" class="col-lg-4" data-target="#basicModal_<?= $indexVideo ?>" data-toggle="modal" data-gallery="quem_somos_videos" data-title="<?= $link['title'] ?>">
+                                <img src="<?= $link['img'] ?>" class="img-thumbnail foto-galeria" />
+                                <p><?= $video['titulo'] ?></p>
                             </a>
-                            <?php
-                          }
+                            <div class="modal fade testemodal" id="basicModal_<?= $indexVideo ?>" tabindex="-1" role="dialog" aria-labelledby="basicModal_<?= $indexVideo ?>" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body video-galeria">
+                                            <iframe id="youriframeid" src="<?= $link['embed'] ?>" frameborder="0" allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php
+                        }
                         ?>
                     </div>
                 </div>

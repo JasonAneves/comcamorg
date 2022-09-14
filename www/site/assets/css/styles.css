@@ -165,3 +165,42 @@ input{
 	font-size: 20px !important;
 }
 
+
+
+
+.teste2 {
+	position: relative;
+}
+
+#interno {
+	background-attachment: fixed;
+}
+
+#interno {
+	width: 100%;
+	background: #000;
+	background-size: cover;
+	position: relative;
+}
+
+.video-galeria iframe {
+	width: 770px;
+	height: 530px;
+}
+
+.modal-content {
+	width: 794px !important;
+background: transparent !important;
+right: 160px;
+top: 100px;
+}
+
+.modal.show .modal-dialog {
+	display: flex;
+	justify-content: center;
+}
+
+.painel-tv p{
+	font-size: 14px;
+}
+

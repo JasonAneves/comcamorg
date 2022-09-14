@@ -22,7 +22,8 @@
     .modal-content {
         width: 794px !important;
         background: transparent !important;
-        right: 50px;
+        right: 50px; 
+        top: 20vh;
     }
 
     .modal.show .modal-dialog {
@@ -30,8 +31,9 @@
         justify-content: center;
     }
 
-    .painel-tv p{
+    .painel-tv p {
         font-size: 14px;
+        text-align: center;
     }
 </style>
 <section id="interno" class="d-flex flex-column justify-content-center">
@@ -56,7 +58,7 @@ if ($verificaVideos > 0) {
                     $link = video($video['link']);
                 ?>
 
-                    <a href="<?= $link['embed'] ?>" class="col-lg-4" data-target="#basicModal_<?= $indexVideo ?>" data-toggle="modal" data-gallery="quem_somos_videos" data-title="<?= $link['title'] ?>">
+                    <a href="<?= $link['embed'] ?>" class="col-lg-3" data-target="#basicModal_<?= $indexVideo ?>" data-toggle="modal" data-gallery="quem_somos_videos" data-title="<?= $link['title'] ?>">
                         <img src="<?= $link['img'] ?>" class="img-thumbnail foto-galeria" />
                         <p><?= $video['titulo'] ?></p>
                     </a>
@@ -79,4 +81,4 @@ if ($verificaVideos > 0) {
 
 
 <?php
-}
+} ?>

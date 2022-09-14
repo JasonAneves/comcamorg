@@ -62,7 +62,7 @@ if ($url[$ii]) {
             <div class="titulo">
                 <h1 style="padding: 0 0 62px;">Conheça nossa equipe!</h1>
             </div>
-            <div class="cards"style=" display: flex;flex-wrap: wrap;justify-content: center;">
+            <div class="cards" style=" display: flex;flex-wrap: wrap;justify-content: center;">
                 <?php foreach ($cargo as $card) {
                     $objCargo = Conexao::chamar()->prepare("SELECT descricao FROM {$tabela}_cargo WHERE id = :id AND status_registro = :status_registro");
                     $objCargo->bindValue(":id", $card['id_cargo'], PDO::PARAM_INT);
@@ -70,11 +70,12 @@ if ($url[$ii]) {
                     $objCargo->execute();
                     $cargo = $objCargo->fetch(PDO::FETCH_ASSOC); ?>
 
-                    <div class="card-geral col-lg-3 no-padding" style="max-height: 520px; text-align: center;margin: 0px 10px 10px 9px;">
+                    <div class="card-geral col-lg-3 no-padding" style="max-height: 570px; text-align: center;margin: 0px 10px 10px 9px;">
                         <div class="foto-card">
                             <img src="<?= $CAMINHOIMG . "/" . $card['foto'] ?>" alt="" style=" width: 200px;border-radius: 50%; height: 200px; border: solid 5px #fff;">
                         </div>
                         <div class="titulo-card" style="padding: 18px;">
+                            <h1>Nome: <?= $card['nome'] ?></h1>
                             <h1>Cargo: <?= $cargo['descricao'] ?></h1>
                             <h1>Telefone: <?= $card['telefone'] ?></h1>
                             <h1>Ramal: <?= $card['ramal'] ?></h1>
