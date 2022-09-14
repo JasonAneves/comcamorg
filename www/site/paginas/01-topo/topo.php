@@ -2,7 +2,6 @@
     <div class="container topo-logo">
         <div class="topo-logo-busca">
             <div class="logo-carlopolis col-lg- col-md-4"  uk-scrollspy="cls: uk-animation-slide-left; delay: 500; repeat: false">
->
                 <a href="<?= $CAMINHO ?>">
                     <img src="<?= $CAMINHO ?>/assets/images/logo-comcam.svg" alt="COMCAM">
                 </a>
@@ -27,7 +26,6 @@
                 </div>
             </div>
         </div>
-
     </div>
     <div class="barra-progresso">
         <svg class="progress-circle svg-content"  width="100%" height="100%" viewBox="-1 -1 102 102">
