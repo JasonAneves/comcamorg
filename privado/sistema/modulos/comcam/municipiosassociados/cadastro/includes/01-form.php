@@ -61,7 +61,7 @@
                         <label for="prefeito_sexo" class="control-label">Sexo do Prefeito</label>
                         <div class="form-check">
                             <?php if($object['prefeito_sexo'] == ""){ ?>
-                                <input type="radio" name="prefeito_sexo" id="masculino" value="M" checked>
+                                <input type="radio" name="prefeito_sexo" id="masculino" value="M" checked />
                                 <label for="masculino">Masculino</label>
                             <?php } else { ?>
                                 <input type="radio" name="prefeito_sexo" id="masculino" value="M" <?php echo ($object['prefeito_sexo'] == "M") ? "checked" : null; ?>>
@@ -106,14 +106,14 @@
                             <label for="vice_sexo" class="control-label">Sexo do Vice Prefeito</label>
                             <div class="form-check">
                             <?php if($object['vice_sexo'] == ""){ ?>
-                                <input type="radio" name="vice_sexo" id="masculino" value="M" checked>
+                                <input type="radio" name="vice_sexo" id="masculino_vice" value="M" checked>
                                 <label for="masculino">Masculino</label>
                             <?php } else { ?>
-                                <input type="radio" name="vice_sexo" id="masculino" value="M" <?php echo ($object['vice_sexo'] == "M") ? "checked" : null; ?>>
+                                <input type="radio" name="vice_sexo" id="masculino_vice" value="M" <?php echo ($object['vice_sexo'] == "M") ? "checked" : null; ?>>
                                 <label for="masculino">Masculino</label>
                             <?php }?>
-                            <input type="radio" name="vice_sexo" id="feminino" value="F" <?php echo ($object['vice_sexo'] == "F") ? "checked" : null; ?>>
-                            <label for="feminino">Feminino</label>
+                            <input type="radio" name="vice_sexo" id="feminino_vice" value="F" <?php echo ($object['vice_sexo'] == "F") ? "checked" : null; ?>>
+                            <label for="feminino_vice">Feminino</label>
                         </div>
                 </div>
 
