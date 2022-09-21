@@ -51,11 +51,10 @@
                              $qx->bindValue(":status_registro", "A", PDO::PARAM_STR);
                              $qx->bindValue(":id_cliente", $cliente, PDO::PARAM_STR);
                              $qx->execute();
- 
                              $ajustaClearBoth = 0;
                              foreach ($qx->fetchAll(PDO::FETCH_ASSOC) as $servicos) {
  
-                                 $ft = Conexao::chamar()->query("SELECT foto FROM {$tabela} ORDER BY id DESC LIMIT 1")->fetch();
+                                 $ft = Conexao::chamar()->query("SELECT foto FROM {$tabela} WHERE id_cargo = $servicos[id]  ORDER BY id DESC LIMIT 1")->fetch();
                                  if (!empty($ft['foto'])){
  
                                      $foto = $CAMINHOIMG . "/" .   $ft['foto'];

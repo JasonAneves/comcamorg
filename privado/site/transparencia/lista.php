@@ -1,92 +1,94 @@
 <style>
-    .card-header{
-    width: 660px;
-    border-radius: 10px;
-    cursor: pointer;
-    
-}
-
-.collapse-subcategoria{
-    cursor: pointer;
-}
-
-.card-header h3{
-    margin-left: 57px;
-}
-
-.fa-transparencia:before {
-    content: "\f019";
-    font-size: 22px;
-    margin-right: 14px;
-}
-
-.card-body p{
-    font-family: 'Roboto' sans-serif;
-    font-size: 21px;
-    font-weight: 600;
-    padding: 7px 15px;
-    margin: 0;
-    margin-left: 40px;
-    border-bottom: solid 1px #e6e6e6;
-}
-
-.card-transparencias p{
-    width: 370px;
-    position: relative;
-    right: 88px;
-}
-
-
-.collapse-subcategoria {
-    width: 330px;
-    border-radius: 10px;
-    margin-left: 25px;
-    width: 420px;
-}   
-.card-body {
-    width: 68%;
-    border-radius: 10px;
-    margin-left: 45px;
-}   
-
-.container-transparencias{
-    height: auto;
-}
-
-.titulo-transparencia{
-    font: normal normal 900 42px/57px Segoe UI;
-    letter-spacing: 0px;
-    text-align: center;
-    padding: 20px 0;
-}
-
-.card-header{
-    background: transparent;
-}
-
-
-@media(max-width: 600px){
-    .card-header{
-        width: 530px;
-    }
-}
-
-@media(max-width: 420px) {
-    .collapse-subcategoria {
-        width: 297px;
-    }
     .card-header {
-        width: 362px;
+        width: 660px;
+        border-radius: 10px;
+        cursor: pointer;
+
     }
+
+    .collapse-subcategoria {
+        cursor: pointer;
+    }
+
     .card-header h3 {
-        margin-left: 17px;
+        margin-left: 57px;
     }
+
+    .fa-transparencia:before {
+        content: "\f019";
+        font-size: 22px;
+        margin-right: 14px;
+    }
+
     .card-body p {
-        margin-left: -32px;
+        font-family: 'Roboto'sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        padding: 7px 15px;
+        margin: 0;
+        margin-left: 40px;
+        border-bottom: solid 1px #e6e6e6;
     }
-}
+
+    .card-transparencias p {
+        width: 370px;
+        position: relative;
+        right: 88px;
+    }
 
 
+    .collapse-subcategoria {
+        width: 330px;
+        border-radius: 10px;
+        margin-left: 25px;
+        width: 420px;
+    }
+
+    .card-body {
+        width: 68%;
+        border-radius: 10px;
+        margin-left: 45px;
+    }
+
+    .container-transparencias {
+        height: auto;
+    }
+
+    .titulo-transparencia {
+        font: normal normal 900 42px/57px Segoe UI;
+        letter-spacing: 0px;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    .card-header {
+        background: transparent;
+    }
+
+
+    @media(max-width: 600px) {
+        .card-header {
+            width: 530px;
+        }
+    }
+
+    @media(max-width: 420px) {
+        .collapse-subcategoria {
+            width: 297px;
+        }
+
+        .card-header {
+            width: 362px;
+        }
+
+        .card-header h3 {
+            margin-left: 17px;
+        }
+
+        .card-body p {
+            margin-left: -32px;
+        }
+    }
 </style>
 
 
@@ -109,11 +111,11 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
 
 <div class="container container-transparencias">
     <div class="titulo-transparencia">
-        transparenciaS
+        Transparência
     </div>
     <div id="accordion">
 
-        <?php foreach ($buscatransparencias as $indexdownlaod => $transparencia) {  ; 
+        <?php foreach ($buscatransparencias as $indexdownlaod => $transparencia) {;
             $qrytransparenciasAnexos = Conexao::chamar()->prepare("SELECT * FROM transparencia
                                                                             WHERE id_cliente = :id_cliente
                                                                             AND status_registro = :status_registro
@@ -124,8 +126,9 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
             $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
             $qrytransparenciasAnexos->execute();
             $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
-            
-            ?>
+
+
+        ?>
 
             <div class="card" style="border: none;">
                 <?php
@@ -152,17 +155,26 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
                         <div class="card">
                             <?php
 
-                           
-                                foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { 
-                                    if ($anexos['id_subcategoria'] == "") { ?>
-                                
+
+                            foreach ($buscatransparenciaAnexos as $anexo) {
+
+
+                                $qryAnexo = Conexao::chamar()->prepare("SELECT * FROM transparencia_anexo
+                                                                    WHERE id_transparencia = :id_transparencia
+                                                                    ORDER BY  id DESC");
+                                $qryAnexo->bindValue("id_transparencia", $anexo['id'], PDO::PARAM_STR);
+                                $qryAnexo->execute();
+                                $buscaAnexo = $qryAnexo->fetchAll(PDO::FETCH_ASSOC);
+
+                                foreach ($buscaAnexo as $indexAnexos => $anexos) { ?>
+
                                     <div class="card-body card-transparencias">
                                         <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>
 
-                                <?php  }
+                                <?php    }
                             }
                             foreach ($buscasubCategoria as $indexSubcategoria => $subcategoria) {
                                 ?>
@@ -172,7 +184,7 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
                                         <?= $subcategoria['descricao'] ?>
                                     </h3>
                                 </div>
-                            
+
                             <?php }
 
                             $qrytransparenciasAnexos = Conexao::chamar()->prepare("SELECT * FROM transparencia
@@ -186,7 +198,7 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
                             $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
                             $qrytransparenciasAnexos->execute();
                             $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
-                                
+
                             ?>
                             <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion" style="">
                                 <?php foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { ?>

@@ -144,7 +144,7 @@ if ($id) {
                             <?php } ?>
                     </p>
                     <p class="nome">
-                        <?= $registro['vice'] ?>
+                        <?= $registro['prefeito'] ?>
                     </p>
                 </div>
             </div>
@@ -162,7 +162,7 @@ if ($id) {
                             <?php } ?>
                     </p>
                     <p class="nome">
-                        <?= $registro['prefeito'] ?>
+                        <?= $registro['vice'] ?>
                     </p>
                 </div>
             </div>

@@ -17,7 +17,7 @@
             </a>
         </div>
         <div class="col-md-4">
-            <a href="<?= $CAMINHO ?>engenharia-informativos/">
+            <a href="<?= $CAMINHO ?>engenharia-projetos/">
                 <div class="thumbnail" style="height: 370px">
                     <img src="<?= $CAMINHO ?>/assets/images/gestao-de-projetos.png" alt="Projetos" style="height: 220px;max-width: 220px;object-fit: cover;">
                     <div class="caption">
