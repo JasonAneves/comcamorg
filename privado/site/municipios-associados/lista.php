@@ -46,7 +46,7 @@
                          $limit = $max * ($at - 1);
  
                          try {
-                             $qx = Conexao::chamar()->prepare("SELECT * FROM {$tabela} WHERE status_registro = :status_registro AND id_cliente = :id_cliente $and ORDER BY id DESC LIMIT $limit,$max");
+                             $qx = Conexao::chamar()->prepare("SELECT * FROM {$tabela} WHERE status_registro = :status_registro AND id_cliente = :id_cliente $and ORDER BY id DESC");
                              $qx->bindValue(":status_registro", "A", PDO::PARAM_STR);
                              $qx->bindValue(":id_cliente", $cliente, PDO::PARAM_STR);
                              $qx->execute();
@@ -82,45 +82,6 @@
                          } catch (PDOException $e) {
  
                              echo $e->getMessage();
-                         }
- 
-                         if ($total > $max) {
-                             ?>
-                             <ul class="pagination pagination-lg">
-                                 <?php if ($at > 1) { ?>
-                                     <li>
-                                         <a href="<?= $CAMINHO ?>noticias/pagina/1">
-                                             <i class="fa fa-angle-double-left"></i>
-                                         </a>
-                                     </li>
-                                     <li>
-                                         <a href="<?= $CAMINHO ?>noticias/pagina/<?= $at - 1 ?>">
-                                             <i class="fa fa-angle-left"></i>
-                                         </a>
-                                     </li>
-                                 <?php } ?>
-                                 <?php
-                                 $x = $at <= 3 ? 1 : $at - 2;
-                                 $y = $at >= $totalPag - 2 ? $totalPag : $at + 2;
- 
-                                 for ($x; $x <= $y; $x++) {
-                                     ?>
-                                     <li <?php if ($x == $at) echo "class='active'" ?>><a href="<?= $CAMINHO ?>noticias/pagina/<?= $x ?>"><?= $x ?></a></li>
-                                 <?php } ?>	
-                                 <?php if ($at < $totalPag) { ?>		  
-                                     <li>
-                                         <a href="<?= $CAMINHO ?>noticias/pagina/<?= $at + 1 ?>">
-                                             <i class="fa fa-angle-right"></i>
-                                         </a>
-                                     </li>
-                                     <li>
-                                         <a href="<?= $CAMINHO ?>noticias/pagina/<?= $totalPag ?>">
-                                             <i class="fa fa-angle-double-right"></i>
-                                         </a>
-                                     </li>
-                                 <?php } ?>
-                             </ul>
-                             <?php
                          }
                      }
                  }
