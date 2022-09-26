@@ -10,7 +10,7 @@
          <?php
              try {
                  $tabela = "municipio_associado";
-                 $titulo = "Municipios Associados";
+                 $titulo = "Municípios Associados";
  
                  if ($_POST['busca'] == 'true') {
  
