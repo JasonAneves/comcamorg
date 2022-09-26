@@ -23,7 +23,9 @@ $clienteLog = $qryClienteLog->fetch(PDO::FETCH_ASSOC);
                 Última atualização do site: <?= formata_data_hora($clienteLog['data_acesso']) ?>
             </div>
             <div class="rodape-logo">
-                <img src="<?= $CAMINHO ?>/assets/images/inga.svg" alt="">
+                <a href="http://ingadigital.com.br/" target="_blank">
+                <img src="<?= $CAMINHO ?>/assets/images/inga.svg" alt="Inga Digital">
+                </a>
             </div>
         </div>
     </div>
