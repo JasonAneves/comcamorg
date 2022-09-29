@@ -175,7 +175,6 @@ $buscaDownloads = $qryDownloadGeral->fetchAll(PDO::FETCH_ASSOC);
                             $buscaDownloadAnexos = $qryDownloadsAnexos->fetchAll(PDO::FETCH_ASSOC);
                             foreach ($buscaDownloadAnexos as $indexAnexos => $anexos) { ?>
                                 <div id="collapse0_<?= $indexAnexos ?>" class="collapse collapse-download" aria-labelledby="heading0_<?= $indexAnexos ?>" data-parent="#accordion" style="">
-
                                     <div class="card-bodys">
                                         <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-download" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
