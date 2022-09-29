@@ -95,85 +95,77 @@
 <?php
 
 $qrytransparenciaGeral = Conexao::chamar()->prepare("SELECT * FROM transparencia_categoria
-                                                                            WHERE id_cliente = :id_cliente
-                                                                            AND status_registro = :status_registro
-                                                                            ORDER BY  id DESC");
+                                                     WHERE id_cliente = :id_cliente
+                                                     AND status_registro = :status_registro
+                                                     ORDER BY  id DESC");
 $qrytransparenciaGeral->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
 $qrytransparenciaGeral->bindValue("status_registro", 'A', PDO::PARAM_STR);
 $qrytransparenciaGeral->execute();
 $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
 
-
-
+$qryTransparenciaSemCategoria = Conexao::chamar()->prepare("SELECT * FROM transparencia
+                                                            WHERE id_cliente = :id_cliente
+                                                            AND status_registro = :status_registro
+                                                            ORDER BY  id DESC");
+$qryTransparenciaSemCategoria->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
+$qryTransparenciaSemCategoria->bindValue("status_registro", 'A', PDO::PARAM_STR);
+$qryTransparenciaSemCategoria->execute();
+$buscatransparenciaSemCategoria = $qryTransparenciaSemCategoria->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
-
 
 <div class="container container-transparencias">
     <div class="titulo-transparencia">
         Transparência
     </div>
     <div id="accordion">
-
         <?php foreach ($buscatransparencias as $indexdownlaod => $transparencia) {;
-            $qrytransparenciasAnexos = Conexao::chamar()->prepare("SELECT * FROM transparencia
-                                                                            WHERE id_cliente = :id_cliente
-                                                                            AND status_registro = :status_registro
-                                                                            AND id_categoria = :id_categoria
-                                                                            ORDER BY  id DESC");
+            $qrytransparenciasAnexos = Conexao::chamar()->prepare(" SELECT * FROM transparencia
+                                                                    WHERE id_cliente = :id_cliente
+                                                                    AND status_registro = :status_registro
+                                                                    AND id_categoria = :id_categoria
+                                                                    ORDER BY  id DESC");
             $qrytransparenciasAnexos->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
             $qrytransparenciasAnexos->bindValue("status_registro", 'A', PDO::PARAM_STR);
             $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
             $qrytransparenciasAnexos->execute();
             $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
-
-
         ?>
-
             <div class="card" style="border: none;">
                 <?php
-                $qrySubCategoria = Conexao::chamar()->prepare("SELECT * FROM transparencia_subcategoria
-                                                            WHERE id_categoria = :id_categoria
-                                                            AND status_registro = :status_registro
-                                                            ORDER BY  id DESC");
+                $qrySubCategoria = Conexao::chamar()->prepare(" SELECT * FROM transparencia_subcategoria
+                                                                WHERE id_categoria = :id_categoria
+                                                                AND status_registro = :status_registro
+                                                                ORDER BY  id DESC");
                 $qrySubCategoria->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
                 $qrySubCategoria->bindValue("status_registro", 'A', PDO::PARAM_STR);
                 $qrySubCategoria->execute();
                 $buscasubCategoria = $qrySubCategoria->fetchAll(PDO::FETCH_ASSOC);
-
-
                 ?>
-
                 <div class="card-header" style=" background: transparent;" data-toggle="collapse" id="heading<?= $indexdownlaod ?>" data-target="#collapse_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0">
                     <h3 class="mb-0">
                         <i class="fa fa-folder-open" aria-hidden="true"></i>
                         <?= $transparencia['descricao'] ?>
                 </div>
-
-                <div id="collapse_<?= $indexdownlaod ?>" class="collapse" aria-labelledby="heading0" data-parent="#accordion" style="">
+                <div id="collapse_<?= $indexdownlaod ?>" class="collapse" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion" style="">
                     <div class="card-body">
                         <div class="card">
                             <?php
-
-
                             foreach ($buscatransparenciaAnexos as $anexo) {
-
-
-                                $qryAnexo = Conexao::chamar()->prepare("SELECT * FROM transparencia_anexo
-                                                                    WHERE id_transparencia = :id_transparencia
-                                                                    ORDER BY  id DESC");
+                                $qryAnexo = Conexao::chamar()->prepare("SELECT * FROM transparencia_anexo ta
+                                                                        LEFT JOIN transparencia tc 
+                                                                        ON ta.id_transparencia = tc.id
+                                                                        WHERE ta.id_transparencia = :id_transparencia
+                                                                        AND tc.id_subcategoria IS NULL
+                                                                        ORDER BY  ta.id DESC");
                                 $qryAnexo->bindValue("id_transparencia", $anexo['id'], PDO::PARAM_STR);
                                 $qryAnexo->execute();
                                 $buscaAnexo = $qryAnexo->fetchAll(PDO::FETCH_ASSOC);
-
                                 foreach ($buscaAnexo as $indexAnexos => $anexos) { ?>
-
                                     <div class="card-body card-transparencias">
                                         <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>
-
                                 <?php    }
                             }
                             foreach ($buscasubCategoria as $indexSubcategoria => $subcategoria) {
@@ -184,32 +176,29 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
                                         <?= $subcategoria['descricao'] ?>
                                     </h3>
                                 </div>
-
                             <?php }
-
                             $qrytransparenciasAnexos = Conexao::chamar()->prepare("SELECT * FROM transparencia
-                                                                            WHERE id_cliente = :id_cliente
-                                                                            AND status_registro = :status_registro
-                                                                            AND id_categoria = :id_categoria
-                                                                            AND id_subcategoria IS NOT NULL
-                                                                            ORDER BY  id DESC");
+                                                                                   WHERE id_cliente = :id_cliente
+                                                                                   AND status_registro = :status_registro
+                                                                                   AND id_categoria = :id_categoria
+                                                                                   AND id_subcategoria IS NOT NULL
+                                                                                   ORDER BY  id DESC");
                             $qrytransparenciasAnexos->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
                             $qrytransparenciasAnexos->bindValue("status_registro", 'A', PDO::PARAM_STR);
                             $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
                             $qrytransparenciasAnexos->execute();
                             $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
-
                             ?>
-                            <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion" style="">
-                                <?php foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { ?>
-                                    <div class="card-body">
+                            <?php foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { ?>
+                                <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion_<?= $indexdownlaod ?>" style="">
+
+                                    <div class="card-body_<?= $indexdownlaod ?>">
                                         <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>
-                                <?php } ?>
-                            </div>
-
+                                </div>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>
