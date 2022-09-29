@@ -170,7 +170,7 @@ $buscatransparenciaSemCategoria = $qryTransparenciaSemCategoria->fetchAll(PDO::F
                             }
                             foreach ($buscasubCategoria as $indexSubcategoria => $subcategoria) {
                                 ?>
-                                <div class="card-header collapse-subcategoria" data-toggle="collapse" data-target="#collapse0_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0_<?= $indexdownlaod ?>" id="heading0_<?= $indexdownlaod ?>">
+                                <div class="card-header collapse-subcategoria" data-toggle="collapse" data-target="#collapse0_<?= $indexSubcategoria  ?>" aria-expanded="false" aria-controls="collapse0_<?= $indexSubcategoria  ?>" id="heading0_<?= $indexSubcategoria  ?>">
                                     <h3 class="mb-0">
                                         <i class="fa fa-folder-open" aria-hidden="true"></i>
                                         <?= $subcategoria['descricao'] ?>
@@ -181,7 +181,6 @@ $buscatransparenciaSemCategoria = $qryTransparenciaSemCategoria->fetchAll(PDO::F
                                                                                    WHERE id_cliente = :id_cliente
                                                                                    AND status_registro = :status_registro
                                                                                    AND id_categoria = :id_categoria
-                                                                                   AND id_subcategoria IS NOT NULL
                                                                                    ORDER BY  id DESC");
                             $qrytransparenciasAnexos->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
                             $qrytransparenciasAnexos->bindValue("status_registro", 'A', PDO::PARAM_STR);
@@ -190,9 +189,8 @@ $buscatransparenciaSemCategoria = $qryTransparenciaSemCategoria->fetchAll(PDO::F
                             $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
                             ?>
                             <?php foreach ($buscatransparenciaAnexos as $indexAnexos => $anexos) { ?>
-                                <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion_<?= $indexdownlaod ?>" style="">
-
-                                    <div class="card-body_<?= $indexdownlaod ?>">
+                                <div id="collapse0_<?= $indexAnexos ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexAnexos ?>" data-parent="#accordion_<?= $indexAnexos ?>" style="">
+                                    <div class="card-body_<?= $indexAnexos ?>">
                                         <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
