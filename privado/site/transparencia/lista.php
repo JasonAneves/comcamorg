@@ -103,22 +103,8 @@ $qryTransparenciaSemCategoria->bindValue("status_registro", 'A', PDO::PARAM_STR)
 $qryTransparenciaSemCategoria->execute();
 $buscatransparenciaSemCategoria = $qryTransparenciaSemCategoria->fetchAll(PDO::FETCH_ASSOC);
 
-$indice = 0;
-while ($indice < count($buscatransparenciaSemCategoria)) {
-    $arquivo = Conexao::chamar()->prepare("SELECT arquivo, 
-                                                  descricao
-                                            FROM transparencia_anexo
-                                            WHERE id_transparencia = :id_transparencia 
-                                        ORDER BY ordem ");
-    $arquivo->bindValue("id_transparencia", $buscatransparenciaSemCategoria[$indice]['id'], PDO::PARAM_STR);
-    $arquivo->execute();
 
-    $buscatransparenciaSemCategoriaFoto = $arquivo->fetch(PDO::FETCH_ASSOC);
-    $vetor_destaque[$indice]['descricao'] = $buscatransparenciaSemCategoriaFoto['descricao'];
-    $vetor_destaque[$indice]['arquivo'] = $buscatransparenciaSemCategoriaFoto['arquivo'];
-    $indice++;
-}
-var_dump($vetor_destaque);
+
 
 $qrytransparenciaGeral = Conexao::chamar()->prepare("SELECT * FROM transparencia_categoria
                                                      WHERE id_cliente = :id_cliente
@@ -148,6 +134,7 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
             $qrytransparenciasAnexos->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
             $qrytransparenciasAnexos->execute();
             $buscatransparenciaAnexos = $qrytransparenciasAnexos->fetchAll(PDO::FETCH_ASSOC);
+
         ?>
             <div class="card" style="border: none;">
                 <?php
@@ -169,7 +156,7 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
                     <div class="card-body">
                         <div class="card">
                             <?php
-                            foreach ($buscatransparenciaAnexos as $anexo) {
+                            foreach ($buscatransparenciaAnexos as $indexAnexo => $anexo) {
                                 $qryAnexo = Conexao::chamar()->prepare("SELECT * FROM transparencia_anexo ta
                                                                         LEFT JOIN transparencia tc 
                                                                         ON ta.id_transparencia = tc.id
@@ -179,34 +166,50 @@ $buscatransparencias = $qrytransparenciaGeral->fetchAll(PDO::FETCH_ASSOC);
                                 $qryAnexo->bindValue("id_transparencia", $anexo['id'], PDO::PARAM_STR);
                                 $qryAnexo->execute();
                                 $buscaAnexo = $qryAnexo->fetchAll(PDO::FETCH_ASSOC);
-                                foreach ($buscaAnexo as $indexAnexos => $anexos) { ?>
-                                    <div class="card-body card-transparencias">
-                                        <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
-                                            <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
-                                        </a>
-                                    </div>
-                                <?php    }
-                            }
-                            foreach ($buscasubCategoria as $indexSubcategoria => $subcategoria) {
-                                ?>
-                                <div class="card-header collapse-subcategoria" data-toggle="collapse" data-target="#collapse0_<?= $indexSubcategoria ?>" aria-expanded="false" aria-controls="collapse0_<?= $indexSubcategoria ?>" id="heading0_<?= $indexSubcategoria ?>">
+                                foreach ($buscaAnexo as $indexAnexo => $anexo) { ?>
+                                
+                                <div class="card-body card-transparencias">
+                                    <a href="<?= $CAMINHOANEXO ?>/<?= $anexo['arquivo'] ?>" target="_blank">
+                                        <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexo['descricao']; ?></p>
+                                    </a>
+                                </div>
+                            <?php } }
+                            foreach ($buscasubCategoria as $indexSubCategoria => $subcategoria) {
+                            ?>
+                                <div class="card-header collapse-subcategoria" data-toggle="collapse" data-target="#collapse0_<?= $indexdownlaod ?>" aria-expanded="false" aria-controls="collapse0_<?= $indexdownlaod ?>" id="heading0_<?= $indexdownlaod ?>">
                                     <h3 class="mb-0">
                                         <i class="fa fa-folder-open" aria-hidden="true"></i>
                                         <?= $subcategoria['descricao'] ?>
                                     </h3>
                                 </div>
-                            <?php }
-                            ?>
-                            <?php foreach ($vetor_destaque as $indexAnexos => $anexos) {
-                                 ?>
-                                <div id="collapse0_<?= $indexAnexos ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexAnexos ?>" data-parent="#accordion_<?= $indexAnexos ?>" style="">
-                                    <div class="card-body_<?= $indexAnexos ?>">
+                                <?php
+                                $qrytransparenciaGeral = Conexao::chamar()->prepare(" SELECT * FROM transparencia
+                                                                    WHERE id_cliente = :id_cliente
+                                                                    AND status_registro = :status_registro
+                                                                    AND id_categoria = :id_categoria
+                                                                                        ORDER BY  id DESC");
+                                $qrytransparenciaGeral->bindValue("id_cliente", $idCliente, PDO::PARAM_STR);
+                                $qrytransparenciaGeral->bindValue("status_registro", 'A', PDO::PARAM_STR);
+                                $qrytransparenciaGeral->bindValue("id_categoria", $transparencia['id'], PDO::PARAM_STR);
+                                $qrytransparenciaGeral->execute();
+                                $buscaAnexo = $qrytransparenciaGeral->fetch(PDO::FETCH_ASSOC);
+                                $arquivo = Conexao::chamar()->prepare("SELECT *
+                                                                        FROM transparencia_anexo
+                                                                        WHERE id_transparencia = :id_transparencia 
+                                                                    ORDER BY ordem ");
+                                $arquivo->bindValue("id_transparencia", $buscaAnexo['id'], PDO::PARAM_STR);
+                                $arquivo->execute();
+                                $buscatransparencia = $arquivo->fetchAll(PDO::FETCH_ASSOC);
+                                foreach ($buscatransparencia as $indexTransparencia => $anexos)
+                                ?>
+                                <div id="collapse0_<?= $indexdownlaod ?>" class="collapse collapse-transparencia" aria-labelledby="heading0_<?= $indexdownlaod ?>" data-parent="#accordion_<?= $indexdownlaod ?>" style="">
+                                    <div class="card-body_<?= $indexdownlaod ?>">
                                         <a href="<?= $CAMINHOANEXO ?>/<?= $anexos['arquivo'] ?>" target="_blank">
                                             <p><i class="fa fa-transparencia" aria-hidden="true"></i><?= $anexos['descricao']; ?></p>
                                         </a>
                                     </div>
                                 </div>
-                            <?php } ?>
+                            <?php  } ?>
                         </div>
                     </div>
                 </div>
