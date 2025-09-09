@@ -11,9 +11,6 @@ $objMunicipios = $qryMunicipios->fetchAll(PDO::FETCH_ASSOC);
 
 if (count($objMunicipios) > 0) {
 ?>
-
-    ?>
-
     <section class="municipio-geral">
         <div class="container">
             <div class="titulo-municipios" uk-scrollspy="cls: uk-animation-slide-top; delay: 600; repeat: false">

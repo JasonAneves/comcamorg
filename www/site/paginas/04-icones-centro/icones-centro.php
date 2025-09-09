@@ -68,7 +68,7 @@
             <p class="acessibilidade">Telefones Úteis</p>
           </div>
         </a>
-        <a href="http://webmail.comcam.com.br/" target="_blank">
+        <a href="http://webmail.comcam.org.br/" target="_blank">
           <div class="div-icone seguranca">
             <img src="<?= $CAMINHO ?>assets/images/webmail.png" alt="Webmail">
             <p class="acessibilidade">Webmail</p>

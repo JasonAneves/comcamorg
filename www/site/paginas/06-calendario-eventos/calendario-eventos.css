@@ -228,6 +228,7 @@
     background: #104f97;
     -webkit-transform: scale(1);
     transform: scale(1);
+    border-radius: 7px;
   }
   
   .botao-ver-todos-eventos {
@@ -243,6 +244,7 @@
     letter-spacing: 0.75px;
     color: #fff;
     letter-spacing: 1.99px;
+    text-decoration: none;
   }
 
 

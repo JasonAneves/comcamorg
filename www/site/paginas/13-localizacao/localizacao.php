@@ -8,11 +8,16 @@
             <img src="<?= $CAMINHO ?>/assets/images/logo-comcam.svg" alt="">
             <div class="infos">
                 <li><i class="fa fa-map-marker" aria-hidden="true"></i>
-                    Rua Marcelino Alves de Alcântara, 133 - CEP 86650-000 - Santo Inácio - Paraná</li>
-                <li><i class="fa fa-phone" aria-hidden="true"></i>
-                    (44) 3352-1222</li>
-                <li><i class="fa fa-envelope" aria-hidden="true"></i>
-                    prefeitura@santoinacio.pr.gov.br</li>
+                    <?= $configuracao['endereco'] ?> - <?= $configuracao['bairro'] ?> - Campo Mourão -<?= $configuracao['cep'] ?>
+                </li>
+                <li>
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                    <?= $configuracao['telefone'] ?> <?= $configuracao['telefone2'] ?>
+                </li>
+                <li>
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                    <?= $configuracao['email'] ?>
+                </li>
             </div>
         </div>
     </div>

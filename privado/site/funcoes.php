@@ -428,12 +428,12 @@ function video($link) {
 
         $id = idVideo($link);
 
-        $hash = ("http://youtube.com/get_video_info?video_id=$id");
+        $hash = ("https://youtube.com/get_video_info?video_id=$id");
         parse_str($hash, $arr);
         if(!empty($arr['iurl'])) $img = $arr['iurl'];
         else if(!empty($id)) $img = "https://img.youtube.com/vi/$id/0.jpg";
         else $img = "";
-        $embed = "http://www.youtube.com/embed/$id";
+        $embed = "https://www.youtube.com/embed/$id";
 
     }
 

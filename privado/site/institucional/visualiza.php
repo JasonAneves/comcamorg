@@ -48,7 +48,7 @@ if ($id) {
         }
     ?>
         <div class="box-visualizacao container" style="margin-top: 20px; min-height: 80vh">
-            <a href="<?= $CAMINHO ?>roteiro_turisticos" class="acessibilidade btn btn-success pull-right hidden-xs btn-padrao-verde">Ver Todas</a>
+            <a href="<?= $CAMINHO ?>institucional" class="acessibilidade btn btn-success pull-right hidden-xs btn-padrao-verde">Voltar</a>
             <div class="acessibilidade artigo-completo">
                 <div class="acessibilidade chapeu" style="padding: 5px; font-weight: 600;">
                     <small><?=$registro['chapeu']?></small>
